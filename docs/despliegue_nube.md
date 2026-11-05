@@ -17,7 +17,7 @@ Servicio gratuito, sin tarjeta. Publica la aplicación desde un repositorio de G
 ```powershell
 git init
 git add .
-git commit -m "PIMS Privacy Assistant"
+git commit -m "Agente de Auditoría UNSA para GESTITEL"
 git branch -M main
 git remote add origin https://github.com/<usuario>/pims-privacy-assistant.git
 git push -u origin main

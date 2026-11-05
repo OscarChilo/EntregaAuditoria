@@ -1,4 +1,4 @@
-# PIMS Privacy Assistant
+# Agente de Auditoría UNSA para GESTITEL
 
 Aplicación con IA para la gestión de privacidad según **ISO/IEC 27701:2025**:
 

@@ -1,4 +1,4 @@
-"""Interfaz web de PIMS Privacy Assistant.
+"""Interfaz web de Agente de Auditoría UNSA para GESTITEL.
 
 Pestañas:
   1. Evaluar política (SK-01)  — una solicitud a Gemini por evaluación
@@ -32,7 +32,7 @@ PLAN_SIMULACION = RAIZ / "simulacion" / "plan_AUD-2026-001.json"
 POLITICAS_EJEMPLO = ["Protección de Datos Personales - UNSA.pdf", "Política de Privacidad - Infounsa.pdf"]
 REVISION = ["Pendiente", "Confirmado", "Reclasificado a N", "Reclasificado a O", "Reclasificado a M", "Descartado"]
 
-st.set_page_config(page_title="PIMS Privacy Assistant", page_icon="🛡️", layout="wide")
+st.set_page_config(page_title="Agente de Auditoría UNSA para GESTITEL", page_icon="🛡️", layout="wide")
 
 
 # ---------- configuración y acceso ----------
@@ -116,7 +116,7 @@ def selector_modelo(clave_widget: str) -> str:
 
 # ---------- encabezado ----------
 
-st.title("🛡️ PIMS Privacy Assistant")
+st.title("🛡️ Agente de Auditoría UNSA para GESTITEL")
 st.caption("Evaluación de privacidad y auditoría interna del PIMS con IA · ISO/IEC 27701:2025 · Los resultados son "
            "propuestas que el equipo auditor debe revisar: **no certifican cumplimiento**.")
 if not clave:

@@ -1,4 +1,4 @@
-# Medición contra la clave de la simulación
+# Medición contra la clave de los archivos sintéticos
 
 Ejecución: `ejecucion3_20261027-193724_AUD-2026-001`
 

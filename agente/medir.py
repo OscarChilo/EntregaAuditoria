@@ -43,7 +43,7 @@ def main() -> int:
         res = {row["Código de requisito"]: row for row in csv.DictReader(f)}
     sembrados, aceptables = leer_clave(Path(a.clave))
 
-    l = ["# Medición contra la clave de la simulación", "", f"Ejecución: `{carpeta.name}`", "",
+    l = ["# Medición contra la clave de los archivos sintéticos", "", f"Ejecución: `{carpeta.name}`", "",
          "> Sesgo declarado: la misma IA redactó los documentos, la clave y las skills. Medición por requisito.", "",
          "## 1. Vacíos sembrados", "", "| Clave | Requisito | Esperado | Resultado del agente | Detectado | Clasificación exacta | Alerta del verificador | Evidencia encontrada (agente) |",
          "|---|---|---|---|---|---|---|---|"]

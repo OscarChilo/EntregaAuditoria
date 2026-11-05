@@ -4,3 +4,8 @@ __pycache__/
 *.key
 .streamlit/secrets.toml
 .claude/
+
+# Documentos de la entrega: se guardan solo en local, no en GitHub
+docs/*.docx
+docs/*.pdf
+docs/*.png

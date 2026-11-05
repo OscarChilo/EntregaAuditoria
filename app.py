@@ -54,7 +54,7 @@ if clave:
     os.environ["GEMINI_API_KEY"] = clave
 password = _secreto("APP_PASSWORD")
 if password and not st.session_state.get("autenticado"):
-    st.title("🛡️ PIMS — acceso")
+    st.title("🛡️ Agente de Auditoría UNSA para GESTITEL — acceso")
     intento = st.text_input("Contraseña de la aplicación", type="password")
     if intento and hmac.compare_digest(intento, password):
         st.session_state["autenticado"] = True

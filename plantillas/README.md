@@ -1,4 +1,4 @@
-# Plantillas del agente de evidencias y auditoría
+# Plantillas del Agente de Auditoría UNSA para GESTITEL
 
 Formatos que usa el agente para entregar sus resultados. Están **calcados de los campos del módulo Auditorías de GESTITEL** (Anexo 02, tablas `core_audit`, `core_auditchecklistitem`, `core_auditfinding` y `core_auditactionplan`) y de lo que pide la cláusula 9.2.2 de ISO/IEC 27701:2025, para que lo producido se pueda cargar en unsa.27k.pe campo por campo.
 

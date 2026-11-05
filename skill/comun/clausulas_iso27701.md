@@ -8,7 +8,7 @@
 
 - Son **paráfrasis en español** de los requisitos de las cláusulas 4 a 10, con sus elementos verificables. No reproducen el texto de la norma: para citarla textualmente se recurre al PDF.
 - Complementa al catálogo del Anexo A (`skill/sk01/catalogo_iso27701.md`, 78 controles). Juntos cubren **las cláusulas 4–10 y el Anexo A**, con orientaciones seleccionadas del Anexo B. No cubren las cláusulas 1–3 ni los Anexos C–F.
-- Lo usa el agente de evidencias y auditoría (SK-02 a SK-04). **No** lo usa SK-01, que evalúa políticas públicas.
+- Lo usa el Agente de Auditoría UNSA para GESTITEL (SK-02 a SK-04). **No** lo usa SK-01, que evalúa políticas públicas.
 - Las columnas «Evidencia típica» y «Módulo GESTITEL» son **metodología del equipo** (ayudas para buscar evidencia), no requisitos de la norma.
 
 ## 1. Convenciones

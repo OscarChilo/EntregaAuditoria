@@ -57,7 +57,7 @@ def informe(carpeta: Path, plan: dict, resultados: list[dict], hallazgos: list[d
     c = conteos(resultados)
     cl = {k: sum(1 for h in hallazgos if h["clasificacion"] == k) for k in "NOM"}
     l = [f"# Informe de auditoría interna del PIMS — {plan['codigo']}", "",
-         "> **Borrador generado por el agente de evidencias y auditoría.** Debe revisarlo y aprobarlo el auditor "
+         "> **Borrador generado por el Agente de Auditoría UNSA para GESTITEL.** Debe revisarlo y aprobarlo el auditor "
          f"líder. Verificación automática: {n_obs} observaciones (ver `verificacion.md`).", "",
          "| | |", "|---|---|",
          f"| Auditoría | {plan['codigo']} — {plan['nombre']} |", f"| Tipo | {'Interna' if plan['tipo'] == 'I' else 'Externa'} |",

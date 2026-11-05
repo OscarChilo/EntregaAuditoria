@@ -1,4 +1,4 @@
-"""Agente de evidencias y auditoría del PIMS: orquesta SK-02, SK-03 y SK-04 sobre un conjunto de evidencias.
+"""Agente de Auditoría UNSA para GESTITEL: orquesta SK-02, SK-03 y SK-04 sobre un conjunto de evidencias.
 
 Uso (desde la raíz del proyecto):
   python -m agente.auditar <plan.json> <carpeta de evidencias> [--etiqueta ...] [--modelo ...] [--seco]
@@ -28,7 +28,7 @@ from conexion.config import MODELOS, MODELO_ACTIVO  # noqa: E402
 DIR_SKILL = RAIZ / "skill"
 ARCH_AGENTE = RAIZ / "agente" / "agente_auditoria_pims.md"
 PAUSA = 4  # segundos entre llamadas (límite de 15 solicitudes por minuto)
-AGENTE_VERSION = "0.2"  # 0.2: Anexo A completo (78 controles, con A.2 y A.3 parafraseados) y 9 lotes
+AGENTE_VERSION = "0.2.1"  # 0.2: Anexo A completo (78 controles, A.2 y A.3 parafraseados), 9 lotes · 0.2.1: nombre del agente
 
 
 def _leer(*rutas: Path) -> str:
@@ -38,7 +38,7 @@ def _leer(*rutas: Path) -> str:
 
 def instrucciones(skill: str) -> str:
     d = DIR_SKILL / skill
-    return "Eres el Agente de Evidencias y Auditoría del PIMS.\n\n" + _leer(
+    return "Eres el Agente de Auditoría UNSA para GESTITEL.\n\n" + _leer(
         ARCH_AGENTE, *[d / n for n in ("SKILL.md", "criterios.md", "formato_resultado.md") if (d / n).exists()])
 
 

@@ -3,7 +3,7 @@
 Conjunto de 14 documentos **ficticios** que simulan la información documentada del PIMS de la Universidad Nacional de San Agustín de Arequipa. Sirven para:
 
 1. cargar datos sintéticos en la plataforma GESTITEL (unsa.27k.pe), módulo Gestión Documental, en coordinación con los demás grupos;
-2. probar el Agente de Auditoría UNSA para GESTITEL con documentos cuyo contenido conocemos.
+2. probar el agente de evidencias y auditoría con documentos cuyo contenido conocemos.
 
 Cada documento lleva el rótulo **«DOCUMENTO SINTÉTICO — SIMULACIÓN ACADÉMICA»**. No son documentos oficiales de la UNSA; las personas, cargos, resoluciones, correos (`@unsa-simulada.example`) y cifras son inventados. No contienen datos personales reales.
 

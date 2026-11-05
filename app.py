@@ -177,7 +177,7 @@ with tab1:
 # ---------- 2. Agente de auditoría ----------
 
 with tab2:
-    st.subheader("Agente de Auditoría UNSA para GESTITEL")
+    st.subheader("Agente de evidencias y auditoría")
     with st.expander("▶ Ejecutar una auditoría nueva", expanded=False):
         plan = json.loads(PLAN_SIMULACION.read_text(encoding="utf-8"))
         origen2 = st.radio("Evidencias", ["Evidencias de demostración (14 documentos simulados)", "Subir documentos"],

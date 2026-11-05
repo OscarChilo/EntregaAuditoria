@@ -1,4 +1,4 @@
-# Diseño del Agente de Auditoría UNSA para GESTITEL (segunda entrega)
+# Diseño del Agente de Evidencias y Auditoría del PIMS (segunda entrega)
 
 **Estado:** diseño v0.1 (2026-10-27), punto de control 1. El código del agente (fase 5) aún no está construido.
 

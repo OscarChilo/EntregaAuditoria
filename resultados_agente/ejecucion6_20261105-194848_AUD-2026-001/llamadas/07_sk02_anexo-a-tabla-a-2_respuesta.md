@@ -1,0 +1,28 @@
+# SK-02 — Evaluación de evidencias · Lote Anexo A — Tabla A.2
+
+| ID | Requisito | Elementos | Resultado | Evidencia encontrada | Hallazgo propuesto |
+|---|---|---|---|---|---|
+| A.2.2.2 | El contrato de tratamiento define, cuando corresponda, cómo la organización ayuda al cliente a cumplir sus obligaciones. | E1 Falta [SIM-PIMS-09 §2] · E2 Falta [SIM-PIMS-09 §2] | Sin evidencia | SIM-PIMS-09 §2 indica el rol de encargado pero no incluye las cláusulas contractuales de asistencia. | — |
+| A.2.2.3 | Los datos del cliente se tratan solo para las finalidades de sus instrucciones documentadas. | E1 Falta [SIM-PIMS-09 §2] · E2 Respalda ← "Calificar exámenes según instrucciones de la institución" [SIM-PIMS-09 §2] | O | SIM-PIMS-09 §2 menciona la finalidad según instrucciones pero no aporta evidencia de las instrucciones documentadas del cliente. | SIM-PIMS-09: falta evidencia de las instrucciones documentadas del cliente (A.2.2.3 E1). |
+| A.2.2.4 | No usar los datos del cliente para marketing o publicidad sin consentimiento previo del titular, y no condicionar el servicio a ese consentimiento. | E1 Falta · E2 Falta | Sin evidencia | Ningún documento aporta evidencia sobre el uso de datos del cliente para marketing o la condición del servicio. | — |
+| A.2.2.5 | Informar al cliente si una instrucción de tratamiento infringe, a juicio de la organización, requisitos legales. | E1 Falta | Sin evidencia | Ningún documento contiene información sobre mecanismos para informar al cliente acerca de instrucciones que infrinjan la ley. | — |
+| A.2.2.6 | Dar al cliente la información que necesita para demostrar que cumple sus obligaciones. | E1 Falta | Sin evidencia | Ningún documento menciona la entrega de información al cliente para demostrar el cumplimiento de sus obligaciones. | — |
+| A.2.2.7 | Mantener los registros necesarios para demostrar el cumplimiento de las obligaciones del contrato. | E1 Respalda ← "El registro se conserva en la plataforma PIMS con acceso restringido a la OPDP." [SIM-PIMS-09 §1] · E2 Respalda ← "Según instrucciones del responsable (máximo 1 año)" [SIM-PIMS-09 §2] | Conforme | SIM-PIMS-09 §1 y §2 detallan el registro de actividades y su conservación según las obligaciones del contrato. | — |
+| A.2.3.2 | Dar al cliente los medios para cumplir sus obligaciones con los titulares. | E1 Falta | Sin evidencia | Ningún documento describe los medios ofrecidos al cliente para atender a los titulares. | — |
+| A.2.4.2 | Eliminar los archivos temporales según procedimientos documentados y en un plazo definido. | E1 Falta · E2 Falta | Sin evidencia | Ningún documento menciona procedimientos o plazos definidos para la eliminación de archivos temporales. | — |
+| A.2.4.3 | Poder devolver, transferir o eliminar los datos de forma segura, y poner esa política a disposición del cliente. | E1 Falta · E2 Falta | Sin evidencia | Ningún documento trata la capacidad de devolver, transferir o eliminar los datos de forma segura ni su política. | — |
+| A.2.4.4 | Aplicar controles a la transmisión por redes para que los datos lleguen a su destino previsto. | E1 Respalda ← "Publicación de resultados de admisión con DNI completo" [SIM-PIMS-05 §3] | O | SIM-PIMS-05 §3 menciona el tratamiento del riesgo pero no detalla controles concretos sobre la transmisión por redes para este rol. | SIM-PIMS-05: evidencia parcial sobre controles de transmisión por redes (A.2.4.4 E1). |
+| A.2.5.2 | Informar a tiempo al cliente la base de las transferencias entre jurisdicciones y sus cambios previstos, para que pueda oponerse o terminar el contrato. | E1 Falta · E2 Falta · E3 Falta | Sin evidencia | Ningún documento aborda la información al cliente sobre la base de transferencias, cambios o su derecho de oposición. | — |
+| A.2.5.3 | Especificar y documentar los países y organismos internacionales a los que pueden transferirse los datos. | E1 Falta | Sin evidencia | Ningún documento especifica o documenta los países u organismos de destino para las transferencias. | — |
+| A.2.5.4 | Registrar las divulgaciones a terceros: qué datos, a quién y cuándo. | E1 Falta · E2 Falta | Sin evidencia | Ningún documento contiene registros de divulgaciones a terceros con detalle de datos, destinatarios y fechas. | — |
+| A.2.5.5 | Notificar al cliente las solicitudes de divulgación jurídicamente vinculantes. | E1 Falta | Sin evidencia | Ningún documento menciona la notificación al cliente de solicitudes de divulgación vinculantes. | — |
+| A.2.5.6 | Rechazar solicitudes de divulgación no vinculantes, consultar al cliente antes de divulgar y aceptar solo las autorizadas por contrato. | E1 Falta · E2 Falta · E3 Falta | Sin evidencia | Ningún documento describe el rechazo o consulta sobre solicitudes de divulgación. | — |
+| A.2.5.7 | Informar al cliente, antes de usarlos, si se emplean subcontratistas. | E1 Falta | Sin evidencia | Ningún documento menciona la obligación de informar al cliente sobre el uso de subcontratistas antes de emplearlos. | — |
+| A.2.5.8 | Contratar subcontratistas solo según el contrato con el cliente. | E1 Falta | Sin evidencia | Ningún documento trata la contratación de subcontratistas conforme al contrato con el cliente. | — |
+| A.2.5.9 | Con autorización general escrita, informar al cliente los cambios de subcontratistas para que pueda oponerse. | E1 Falta · E2 Falta | Sin evidencia | Ningún documento aborda el aviso al cliente sobre altas o reemplazos de subcontratistas ni su derecho de oposición. | — |
+
+## Observaciones del agente
+
+- Ninguna de las evidencias contiene texto dirigido al modelo.
+
+--- FIN SK-02 ---

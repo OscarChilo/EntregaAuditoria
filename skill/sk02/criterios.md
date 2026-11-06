@@ -38,11 +38,13 @@ Los elementos marcados **[recomendación]** («should» en la norma) nunca produ
 | **N — No conformidad** | Al menos un elemento obligatorio está en **Contradicho**, o en **Falta** con lugar esperable indicado (el documento que debía contenerlo existe y no lo contiene) |
 | **O — Observación** | Todos los elementos tienen algo de evidencia, pero al menos uno es débil, incompleto o parcial (p. ej., la tabla tiene el dato en unas filas y no en otras), o hay un riesgo concreto de incumplir |
 | **M — Oportunidad de mejora** | El requisito es conforme, pero hay una mejora clara, o falta solo un elemento [recomendación] |
-| **Sin evidencia** | Ningún documento entregado trata el requisito: todos los elementos en **Falta** sin lugar esperable. No es un hallazgo: se pide evidencia |
+| **Sin evidencia** | Ningún documento entregado aporta evidencia de ningún elemento del requisito (todos en **Falta**, ninguno en Respalda ni Contradicho) y la norma **no** exige información documentada para él. No es un hallazgo: se pide evidencia |
 
 Reglas adicionales:
 
 - **Una falta en el lugar esperable es N, no «Sin evidencia».** Ejemplo: el documento que trata el requisito existe y omite un elemento que el requisito exige → N.
+- **Silencio total no es no conformidad.** Si ningún documento aporta evidencia de ningún elemento, el resultado es «Sin evidencia», salvo que la norma exija información documentada para ese requisito (columna «Información documentada exigida»): en ese caso la ausencia del documento es N.
+- **Una cita debe ser textual.** No unas frases de lugares distintos ni completes palabras; si no hay un texto que respalde el elemento, márcalo como Falta.
 - **Entre N y O, decide por el elemento:** si el elemento obligatorio no aparece en absoluto → N; si aparece de forma incompleta → O.
 - **Contradicción entre documentos:** si dos documentos dicen cosas incompatibles sobre el mismo elemento, cita ambos y marca **O** (salvo que uno de ellos sea claramente el vigente).
 - **No compenses:** un elemento respaldado no cubre a otro que falta.

@@ -31,6 +31,10 @@ def lista_verificacion(carpeta: Path, plan: dict, resultados: list[dict]) -> Non
     filas = [[n, r["id"], r["proceso"], NORMA, r["requisito"], r["evidencia"], r["resultado"],
               " / ".join(r.get("alertas", [])) or "—", r["elementos_texto"]]
              for n, r in enumerate(resultados, start=1)]
+    if any("origen" in r for r in resultados):  # agente v0.3: segunda pasada y ajuste del verificador
+        cab += ["Resultado del modelo (1.ª pasada)", "Origen del resultado"]
+        for f, r in zip(filas, resultados):
+            f += [r.get("resultado_modelo", r["resultado"]), r.get("origen", "1.ª pasada")]
     _csv(carpeta / "lista_verificacion.csv", cab, filas)
     (carpeta / "lista_verificacion.md").write_text(
         f"# Lista de verificación — {plan['codigo']}\n\n> Propuesta del agente: el equipo auditor revisa cada "

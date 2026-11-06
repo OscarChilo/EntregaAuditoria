@@ -11,16 +11,25 @@ from google.genai import errors, types
 ESPERAS_503 = [30, 60, 120]  # segundos entre reintentos ante "503 UNAVAILABLE"
 
 
-def generar(instrucciones: str, contenido: str | list[str], modelo: str) -> dict:
+def generar(instrucciones: str, contenido: str | list[str], modelo: str,
+            temperatura: float | None = None, esquema_json: dict | None = None) -> dict:
     """Una única llamada a generate_content. `contenido` puede ser una lista de bloques
     (p. ej., conocimiento y documento), que se envían como partes separadas del mismo mensaje.
+    Opcionales (agente v0.4): `temperatura` y `esquema_json` (la respuesta llega como JSON con ese esquema).
+    Sin ellos, la llamada es igual que antes (SK-01 y el chat no los usan).
     Devuelve texto, motivo de fin y uso de tokens."""
     client = genai.Client()
 
     limite_salida = client.models.get(model=modelo).output_token_limit
+    extra = {}
+    if temperatura is not None:
+        extra["temperature"] = temperatura
+    if esquema_json is not None:
+        extra |= {"response_mime_type": "application/json", "response_json_schema": esquema_json}
     config = types.GenerateContentConfig(
         system_instruction=instrucciones,
         max_output_tokens=limite_salida,
+        **extra,
     )
     intentos = []
     for espera in ESPERAS_503 + [None]:

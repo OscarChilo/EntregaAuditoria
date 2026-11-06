@@ -59,6 +59,15 @@ def main() -> int:
         l.append(f"| {s['id']} | {s['req']} | {s['esperado']}{' (o ' + s['aceptable'] + ')' if s['aceptable'] else ''} "
                  f"| {obt} | {'sí' if ok else 'no'} | {'sí' if obt == s['esperado'] else 'no'} | {alerta} "
                  f"| {(r.get('Evidencia encontrada') or '')[:160]} |")
+    PRIMERA = "Resultado del modelo (1.ª pasada)"
+    if any(PRIMERA in r for r in res.values()):  # agente v0.3: comparar con la primera pasada
+        det1 = sum(res.get(s["req"], {}).get(PRIMERA) in (s["esperado"], s["aceptable"]) for s in sembrados)
+        l += ["", f"**Solo con la primera pasada del modelo:** {det1} de {len(sembrados)} detectados. "
+              f"La diferencia se debe a la segunda pasada y al ajuste del verificador (columna «Origen del resultado»).", "",
+              "| Clave | Requisito | 1.ª pasada | Resultado final | Origen |", "|---|---|---|---|---|"]
+        l += [f"| {s['id']} | {s['req']} | {res.get(s['req'], {}).get(PRIMERA, '—')} | "
+              f"{res.get(s['req'], {}).get('Resultado propuesto', '—')} | {res.get(s['req'], {}).get('Origen del resultado', '—')} |"
+              for s in sembrados]
     reqs_sembrados = {s["req"] for s in sembrados}
     posibles_fp = [(i, r["Resultado propuesto"], r["Evidencia encontrada"]) for i, r in res.items()
                    if r["Resultado propuesto"] in ("N", "O") and i not in reqs_sembrados and i not in aceptables]

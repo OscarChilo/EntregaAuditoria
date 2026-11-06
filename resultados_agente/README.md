@@ -59,3 +59,69 @@ Las respuestas originales (`llamadas/*_respuesta.md`) no se modificaron: las dos
 
 **Lectura:** el agente es más fiable en las cláusulas del sistema de gestión que en los controles del Anexo A, donde tiende a aceptar evidencia general como suficiente. La revisión humana guiada por las alertas sigue siendo necesaria. Las ejecuciones 1 y 2 se conservan con su alcance original (57 requisitos) y se reprocesan sin cambios.
 
+## 7. Ejecución 4 — segunda pasada y resultado ajustado (agente v0.3)
+
+| | Ejecución 4 (`ejecucion4_20261105-013023_AUD-2026-001`) |
+|---|---|
+| Cambios | Segunda pasada de SK-02 sobre las filas con alerta (`skill/sk02/revision.md`) y **resultado ajustado por el verificador** (un «Conforme» o «M» apoyado en citas que no están en el documento se recalcula tratando esos elementos como «Falta») |
+| Llamadas | 14 (9 reutilizadas tras un corte de internet; se reanudó con `--reanudar`) |
+| Filas revisadas en la segunda pasada | 39 · cambiaron respecto de la primera pasada: 26 |
+| Vacíos sembrados detectados | **9 de 13** (primera pasada de esta misma ejecución: 6 de 13) |
+| Resultados finales | Conforme 36 · N 52 · O 14 · M 2 · Sin evidencia 4 |
+| Posibles falsos positivos | **56** (ejecución 3: 21): 30 vienen de la primera pasada del modelo, 15 de la segunda pasada (9 eran «Sin evidencia» y pasaron a N) y 11 del ajuste del verificador |
+
+**Lectura:** las mejoras recuperaron 3 vacíos sembrados (6.2, A.1.4.8 y 9.2.2), pero también convirtieron en no conformidad requisitos que los documentos tratan con citas parafraseadas (p. ej., 6.1.2, cuyo documento no tiene vacíos) y controles que ningún documento trata (Tablas A.2 y A.3), que deberían quedar como «Sin evidencia». Hay que equilibrar detección y precisión antes de adoptar la v0.3 como versión por defecto.
+
+
+## 8. Ejecución 5 — citas aproximadas y regla de ausencia total (agente v0.3.1)
+
+| | Ejecución 5 (`ejecucion5_20261105-074150_AUD-2026-001`) |
+|---|---|
+| Cambios | El verificador acepta **citas aproximadas** (≥ 85 % de las palabras en orden, con un bloque continuo de al menos la mitad) y aplica la **regla de ausencia total**: si el modelo no encontró evidencia de ningún elemento y la norma no exige información documentada, el resultado es «Sin evidencia», no «N» |
+| Llamadas | 13 (se reanudó varias veces con `--reanudar` por errores 503 del modelo y un corte de conexión; empezó a las 07:41 y terminó a las 17:38) |
+| Filas revisadas en la segunda pasada | 2 llamadas de revisión |
+| Vacíos sembrados detectados | **8 de 13** · clasificación exacta 7 de 13 (primera pasada: 5 de 13) |
+| Resultados finales | Conforme 40 · N 12 · O 12 · M 0 · Sin evidencia 44 |
+| Posibles falsos positivos | **15** (ejecución 4: 56; ejecución 3: 21) |
+| Hallazgos (SK-03 v0.1) | 13 propuestos, todos N; 3 filas mal formadas descartadas por el verificador (quedan 10) y 12 resultados N/O sin hallazgo |
+
+**Lectura:** la v0.3.1 redujo los falsos positivos de 56 a 15 con una detección similar (8 frente a 9; con una sola ejecución la diferencia no es concluyente). El punto débil pasó a ser SK-03: con tablas Markdown y agrupación libre, el modelo omitió resultados y rompió filas.
+
+## 9. Ejecución 6 — temperatura 0,2 y SK-03 en JSON (agente v0.4)
+
+| | Ejecución 6 (`ejecucion6_20261105-194848_AUD-2026-001`) |
+|---|---|
+| Cambios | **Temperatura 0,2** en todas las llamadas y **SK-03 v0.2**: el programa arma un hallazgo por cada resultado N/O/M (número, clasificación, requisito y fecha) y el modelo solo redacta, en JSON con esquema fijo |
+| Llamadas | 12, sin errores 503 (19:48 a 19:51) |
+| Filas revisadas en la segunda pasada | 12 · cambiaron: 8 |
+| Vacíos sembrados detectados | **4 de 13** · clasificación exacta 4 de 13 (primera pasada: 3 de 13) |
+| Resultados finales | Conforme 43 · N 7 · O 19 · M 1 · Sin evidencia 37 |
+| Posibles falsos positivos | **21** (ejecución 5: 15) |
+| Hallazgos (SK-03 v0.2) | **27 de 27** resultados N/O/M redactados en una sola llamada, sin filas mal formadas; 6 citas para revisar y 1 responsable que no figura en los documentos |
+
+**Lectura:** el cambio de SK-03 funcionó (cobertura completa, sin errores de formato). La detección bajó a 4 de 13: SK-02 no cambió en esta versión salvo la temperatura, y el modelo calificó como «Conforme» requisitos que en la ejecución 5 marcó N u O. Con una sola ejecución no se puede separar el efecto de la temperatura de la variación normal del modelo (con la v0.1, las ejecuciones 1 y 2 dieron 9 y 4 de 13).
+
+## 10. Ejecución 7 — temperatura baja solo en SK-03 (agente v0.4.1)
+
+| | Ejecución 7 (`ejecucion7_20261105-195436_AUD-2026-001`) |
+|---|---|
+| Cambios | SK-02 y SK-04 vuelven a la temperatura del modelo; la temperatura 0,2 queda solo en la redacción de SK-03 (JSON) |
+| Llamadas | 14, sin errores 503 (19:54 a 19:57) |
+| Filas revisadas en la segunda pasada | 31 · cambiaron: 23 |
+| Requisitos con resultado | 107 de 108 (A.3.4 quedó sin fila en la respuesta del lote; el verificador lo registra) |
+| Vacíos sembrados detectados | **8 de 13** · clasificación exacta 5 de 13 (primera pasada: 3 de 13) |
+| Resultados finales | Conforme 33 · N 14 · O 19 · M 1 · Sin evidencia 39 |
+| Posibles falsos positivos | **22** (ejecución 5: 15; ejecución 6: 21) |
+| Hallazgos (SK-03 v0.2) | **34 de 34** resultados N/O/M redactados en una sola llamada; 11 citas de la evidencia para revisar (abreviadas con «[…]» o tomadas de otro documento) |
+
+**Lectura:** al devolver SK-02 a la temperatura del modelo, la detección volvió a 8 de 13, como en la ejecución 5; la caída de la ejecución 6 fue compatible con el efecto de la temperatura baja, aunque con pocas ejecuciones no se puede descartar la variación del modelo. SK-03 v0.2 mantuvo la cobertura completa. Los falsos positivos (22) quedan entre los de la ejecución 3 (21) y la 5 (15).
+
+### Resumen de las ejecuciones
+
+| Ejecución | Agente | Detectados | Exactos | Posibles falsos positivos | Hallazgos redactados / resultados N-O-M |
+|---|---|---|---|---|---|
+| 3 | v0.2 | 7 de 13 | — | 21 | 29 (agrupados) |
+| 4 | v0.3 | 9 de 13 | 6 | 56 | 65 |
+| 5 | v0.3.1 | 8 de 13 | 7 | 15 | 10 de 24 |
+| 6 | v0.4 | 4 de 13 | 4 | 21 | 27 de 27 |
+| 7 | v0.4.1 | 8 de 13 | 5 | 22 | 34 de 34 |

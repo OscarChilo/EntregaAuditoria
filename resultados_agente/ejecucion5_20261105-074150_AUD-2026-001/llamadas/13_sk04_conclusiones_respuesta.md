@@ -1,0 +1,18 @@
+## Resumen ejecutivo
+
+La presente auditoría interna (AUD-2026-001) verificó la conformidad del Sistema de Gestión de Información de Privacidad (PIMS) de la Universidad Nacional de San Agustín de Arequipa frente a los requisitos de las cláusulas 4 a 10 y los 78 controles del Anexo A de la norma ISO/IEC 27701:2025. Sobre un total de 108 requisitos verificados exclusivamente mediante revisión documental, se registraron 40 conformidades, 12 hallazgos clasificados como no conformidad (N), 12 oportunidades de mejora (O), 0 requerimientos de mejora obligatoria (M) y 44 requisitos sin evidencia. Los temas más críticos identificados corresponden a la falta de formalización y aprobación en el plan de tratamiento de riesgos (SIM-PIMS-05), deficiencias en las entradas y elementos de la revisión por la dirección y el programa de auditoría interna, así como la ausencia de contratos formales de encargo con proveedores (A.1.2.7).
+
+## Conclusiones
+
+- **Conformidad parcial con los criterios:** Según la evidencia documental revisada, el PIMS de la Universidad Nacional de San Agustín de Arequipa demuestra un nivel de implementación inicial, pero presenta brechas significativas que impiden declarar el cumplimiento total de los criterios de la norma ISO/IEC 27701:2025.
+- **Deficiencias en la gobernanza y asignación de responsabilidades:** Se evidenció que el documento organizativo SIM-PIMS-03 no asigna explícitamente la responsabilidad de informar a la alta dirección sobre el desempeño del PIMS, incumpliendo el requisito 5.3 (H-01). Asimismo, existen vacíos en la medición del desempeño (9.1, H-06) y en los contenidos del programa de auditoría interna (9.2.2, H-07).
+- **Gestión de riesgos y tratamiento incompletos:** El plan de tratamiento de riesgos y los controles de privacidad se encuentran en estado de borrador o pendientes de aprobación formal en SIM-PIMS-05, lo que afecta directamente el cumplimiento del requisito 6.1.1 (H-02) y la gestión de proveedores (A.1.2.7, H-10).
+- **Eficacia de los procesos de soporte y mejora:** Se identificaron debilidades en la verificación de eficacia de la formación (7.2, H-05), en la gestión de incidentes de seguridad y privacidad (A.3.11, H-12), en la concienciación por funciones (A.3.17, H-13) y en el registro de la verificación de eficacia para las acciones correctivas (10.2, H-09). Adicionalmente, el acta de revisión por la dirección omite elementos de entrada obligatorios (9.3.2, H-08).
+
+## Limitaciones
+
+- **Ausencia de muestreo en campo y entrevistas:** La presente auditoría se limitó estrictamente a una revisión documental sobre los documentos proporcionados, sin realizar entrevistas al personal ni muestreo o verificación en campo en los procesos del alcance (admisión, matrícula, bienestar, personal, biblioteca, bolsa de trabajo y Centro de Idiomas).
+- **Alto volumen de requisitos sin evidencia:** Se identificó un total de 44 requisitos sin evidencia documental aportada (incluyendo diversas secciones de las cláusulas y del Anexo A, tales como 6.3, 7.4 y múltiples controles de las series A.1, A.2 y A.3), lo que limita la capacidad de evaluar su conformidad real.
+- **Naturaleza de la propuesta:** Los resultados, hallazgos y conclusiones presentados en este informe han sido propuestos por un agente de inteligencia artificial (AEA-PIMS) y constituyen únicamente una base preliminar que debe ser revisada, validada y ajustada por el equipo auditor interno competente.
+
+--- FIN SK-04 ---

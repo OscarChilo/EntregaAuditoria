@@ -1,6 +1,6 @@
 # Anexo A de ISO/IEC 27701:2025 — Tablas A.2 y A.3 con paráfrasis y elementos
 
-**Versión:** 0.1 · **Estado:** leído visualmente por la IA (Claude) en el PDF el 2026-10-27; **pendiente de comprobación humana** (V-23 y V-24, §3).
+**Versión:** 0.1.1 · **Estado:** leído visualmente por la IA (Claude) el 2026-10-27 y **comprobado por el equipo** (V-23 y V-24, §3; confirmación expresa del 2026-11-05).
 
 **Fuente:** ISO/IEC 27701:2025(en), páginas impresas 17–20 (= PDF 23–26).
 
@@ -78,9 +78,10 @@ Objetivo de la tabla: asegurar la seguridad del tratamiento de datos personales.
 
 | ID | Qué comprobar | Página PDF | Estado |
 |---|---|---|---|
-| V-23 | Tabla A.2: IDs, títulos y paráfrasis de A.2.2.2–A.2.5.9 | 23–24 | Pendiente (solo lectura de IA) |
-| V-24 | Tabla A.3: IDs, títulos y paráfrasis de A.3.3–A.3.31 | 24–26 | Pendiente (solo lectura de IA) |
+| V-23 | Tabla A.2: IDs, títulos y paráfrasis de A.2.2.2–A.2.5.9 | 23–24 | ☑ Equipo — comprobado, 2026-11-05 |
+| V-24 | Tabla A.3: IDs, títulos y paráfrasis de A.3.3–A.3.31 | 24–26 | ☑ Equipo — comprobado, 2026-11-05 |
 
 ## 4. Historial
 
 - **v0.1** (2026-10-27): primera versión.
+- **v0.1.1** (2026-11-05): registra V-23 y V-24 como comprobadas por el equipo. No cambian paráfrasis ni elementos.

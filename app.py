@@ -231,9 +231,14 @@ with tab2:
         with sub1:
             solo_alertas = st.checkbox("Mostrar solo filas con alerta del verificador")
             vista = [f for f in filas if not solo_alertas or f.get("Alerta del verificador", "—") != "—"]
-            st.dataframe([{k: f[k] for k in ("Código de requisito", "Requisito", "Resultado propuesto",
-                                              "Alerta del verificador", "Evidencia encontrada")} for f in vista],
-                         use_container_width=True, hide_index=True)
+            columnas = ["Código de requisito", "Requisito", "Resultado propuesto", "Alerta del verificador",
+                        "Evidencia encontrada"]
+            if filas and "Origen del resultado" in filas[0]:  # agente v0.3: segunda pasada y ajuste
+                columnas[3:3] = ["Resultado del modelo (1.ª pasada)", "Origen del resultado"]
+                sp = meta.get("segunda_pasada", {})
+                st.caption(f"Segunda pasada: {sp.get('filas_revisadas', 0)} filas observadas revisadas; "
+                           f"{sp.get('cambiaron', 0)} cambiaron de resultado respecto de la primera pasada.")
+            st.dataframe([{k: f[k] for k in columnas} for f in vista], use_container_width=True, hide_index=True)
             with st.expander("Detalle de elementos y citas"):
                 st.dataframe([{k: f[k] for k in ("Código de requisito", "Elementos (detalle)")} for f in vista],
                              use_container_width=True, hide_index=True)

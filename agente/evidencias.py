@@ -6,15 +6,26 @@ from pathlib import Path
 from motor import documento
 
 RE_CODIGO = re.compile(r"^\|\s*Código\s*\|\s*([A-Za-z0-9._-]+)\s*\|", re.M)
+RE_CLAVE = re.compile(r"^#\s*Clave de la simulación|vacíos sembrados", re.M | re.I)
+
+
+def _es_clave(ruta: Path, texto: str = "") -> bool:
+    """La clave de la simulación (respuestas esperadas) nunca debe llegar al agente ni al modelo."""
+    return "clave" in [p.lower() for p in ruta.resolve().parts] or bool(RE_CLAVE.search(texto))
 
 
 def cargar(carpeta: Path) -> list[dict]:
-    """Documentos .md, .txt y .pdf de la carpeta (sin README), con código, título y texto."""
+    """Documentos .md, .txt y .pdf de la carpeta (sin README), con código, título y texto.
+    Se niega a leer la clave de la simulación: carpetas llamadas «clave» o archivos con su encabezado."""
+    if _es_clave(carpeta):
+        raise ValueError("La carpeta de evidencias es la de la clave de la simulación: el agente no puede leerla.")
     docs = []
     for ruta in sorted(carpeta.iterdir()):
         if ruta.suffix.lower() not in documento.FORMATOS or ruta.stem.lower() == "readme":
             continue
         texto = "\n".join(documento.extraer_paginas(str(ruta)))
+        if _es_clave(ruta, texto):
+            raise ValueError(f"{ruta.name} contiene la clave de la simulación: el agente no puede leerla.")
         m = RE_CODIGO.search(texto)
         t = re.search(r"^#\s+(.+)$", texto, re.M)
         docs.append({"codigo": m.group(1) if m else ruta.stem, "titulo": t.group(1).strip() if t else ruta.stem,

@@ -41,7 +41,7 @@ def generar(instrucciones: str, contenido: str | list[str], modelo: str,
             # Solo se reintenta la saturación temporal (503); una cuota agotada (429) no.
             if e.code != 503 or espera is None:
                 return {"error": f"{e.code} {e.status} - {e.message}", "modelo": modelo,
-                        "intentos": intentos}
+                        "intentos_fallidos": intentos}
             time.sleep(espera)
 
     cand = r.candidates[0] if r.candidates else None

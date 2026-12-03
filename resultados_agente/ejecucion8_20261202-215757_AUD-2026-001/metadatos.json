@@ -1,0 +1,510 @@
+{
+  "plan": {
+    "codigo": "AUD-2026-001",
+    "tipo": "I",
+    "nombre": "Auditoría interna del PIMS 2026",
+    "organizacion": "Universidad Nacional de San Agustín de Arequipa (evidencias de demostración simuladas)",
+    "objetivo": "Verificar la conformidad del PIMS con ISO/IEC 27701:2025 antes de la revisión por la dirección",
+    "alcance": "Procesos del alcance del PIMS (SIM-PIMS-01 v3.1): admisión, matrícula y registro académico, bienestar universitario, gestión de personal, gestión de la investigación, bolsa de trabajo y seguimiento de egresados, y exámenes del Centro de Idiomas para instituciones en convenio (rol de encargado); revisión documental",
+    "criterios": "Cláusulas 4 a 10 y controles del Anexo A de ISO/IEC 27701:2025 (los 78 controles); política SIM-PIMS-02",
+    "inicio": "2026-11-09",
+    "fin": "2026-11-20",
+    "auditor_lider": "Ing. Rosa Ficticia Mamani, Jefa de la OPDP (según SIM-PIMS-12 v3.1)",
+    "equipo": "Analista de la OPDP y un especialista de la OTI, con apoyo del agente de evidencias y auditoría",
+    "destinatarios": "Comité de Privacidad y Seguridad de la Información y dueños de proceso",
+    "anexo_a": "completo"
+  },
+  "modelo": "gemini-3.5-flash-lite",
+  "documentos": [
+    {
+      "codigo": "SIM-PIMS-01",
+      "titulo": "Contexto y alcance del Sistema de Gestión de Información de Privacidad (PIMS)",
+      "archivo": "SIM-PIMS-01_contexto_y_alcance_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-02",
+      "titulo": "Política de privacidad de la información",
+      "archivo": "SIM-PIMS-02_politica_de_privacidad_interna_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-03",
+      "titulo": "Roles, responsabilidades y autoridades del PIMS",
+      "archivo": "SIM-PIMS-03_roles_y_responsabilidades_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-04",
+      "titulo": "Metodología de evaluación de riesgos de privacidad",
+      "archivo": "SIM-PIMS-04_metodologia_riesgos_privacidad_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-05",
+      "titulo": "Plan de tratamiento de riesgos y declaración de aplicabilidad",
+      "archivo": "SIM-PIMS-05_tratamiento_riesgos_y_SoA_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-06",
+      "titulo": "Objetivos de privacidad 2026 e indicadores",
+      "archivo": "SIM-PIMS-06_objetivos_de_privacidad_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-07",
+      "titulo": "Programa de capacitación y concienciación en privacidad",
+      "archivo": "SIM-PIMS-07_capacitacion_y_concienciacion_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-08",
+      "titulo": "Procedimiento de control de la información documentada del PIMS",
+      "archivo": "SIM-PIMS-08_control_de_informacion_documentada_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-09",
+      "titulo": "Registro de actividades de tratamiento de datos personales",
+      "archivo": "SIM-PIMS-09_registro_de_actividades_de_tratamiento_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-10",
+      "titulo": "Procedimiento de atención de solicitudes ARCO-P",
+      "archivo": "SIM-PIMS-10_procedimiento_ARCO-P_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-11",
+      "titulo": "Procedimiento de gestión de incidentes de seguridad y privacidad",
+      "archivo": "SIM-PIMS-11_gestion_de_incidentes_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-12",
+      "titulo": "Programa de auditoría interna del PIMS 2026",
+      "archivo": "SIM-PIMS-12_programa_de_auditoria_interna_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-13",
+      "titulo": "Acta de revisión por la dirección del PIMS 2026",
+      "archivo": "SIM-PIMS-13_acta_revision_por_la_direccion_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-14",
+      "titulo": "Registro de no conformidades y acciones correctivas del PIMS",
+      "archivo": "SIM-PIMS-14_registro_no_conformidades_v3.1_2026.md"
+    }
+  ],
+  "requisitos": 108,
+  "lotes": [
+    [
+      "Cláusulas 4 y 5",
+      [
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4",
+        "5.1",
+        "5.2",
+        "5.3"
+      ]
+    ],
+    [
+      "Cláusula 6",
+      [
+        "6.1.1",
+        "6.1.2",
+        "6.1.3",
+        "6.2",
+        "6.3"
+      ]
+    ],
+    [
+      "Cláusulas 7 y 8",
+      [
+        "7.1",
+        "7.2",
+        "7.3",
+        "7.4",
+        "7.5.1",
+        "7.5.2",
+        "7.5.3",
+        "8.1",
+        "8.2",
+        "8.3"
+      ]
+    ],
+    [
+      "Cláusulas 9 y 10",
+      [
+        "9.1",
+        "9.2.1",
+        "9.2.2",
+        "9.3.1",
+        "9.3.2",
+        "9.3.3",
+        "10.1",
+        "10.2"
+      ]
+    ],
+    [
+      "Anexo A — Tabla A.1 (2 y 3)",
+      [
+        "A.1.2.2",
+        "A.1.2.3",
+        "A.1.2.4",
+        "A.1.2.5",
+        "A.1.2.6",
+        "A.1.2.7",
+        "A.1.2.8",
+        "A.1.2.9",
+        "A.1.3.2",
+        "A.1.3.3",
+        "A.1.3.4",
+        "A.1.3.5",
+        "A.1.3.6",
+        "A.1.3.7",
+        "A.1.3.8",
+        "A.1.3.9",
+        "A.1.3.10",
+        "A.1.3.11"
+      ]
+    ],
+    [
+      "Anexo A — Tabla A.1 (4 y 5)",
+      [
+        "A.1.4.2",
+        "A.1.4.3",
+        "A.1.4.4",
+        "A.1.4.5",
+        "A.1.4.6",
+        "A.1.4.7",
+        "A.1.4.8",
+        "A.1.4.9",
+        "A.1.4.10",
+        "A.1.5.2",
+        "A.1.5.3",
+        "A.1.5.4",
+        "A.1.5.5"
+      ]
+    ],
+    [
+      "Anexo A — Tabla A.2",
+      [
+        "A.2.2.2",
+        "A.2.2.3",
+        "A.2.2.4",
+        "A.2.2.5",
+        "A.2.2.6",
+        "A.2.2.7",
+        "A.2.3.2",
+        "A.2.4.2",
+        "A.2.4.3",
+        "A.2.4.4",
+        "A.2.5.2",
+        "A.2.5.3",
+        "A.2.5.4",
+        "A.2.5.5",
+        "A.2.5.6",
+        "A.2.5.7",
+        "A.2.5.8",
+        "A.2.5.9"
+      ]
+    ],
+    [
+      "Anexo A — Tabla A.3 (3 a 17)",
+      [
+        "A.3.3",
+        "A.3.4",
+        "A.3.5",
+        "A.3.6",
+        "A.3.7",
+        "A.3.8",
+        "A.3.9",
+        "A.3.10",
+        "A.3.11",
+        "A.3.12",
+        "A.3.13",
+        "A.3.14",
+        "A.3.15",
+        "A.3.16",
+        "A.3.17"
+      ]
+    ],
+    [
+      "Anexo A — Tabla A.3 (18 a 31)",
+      [
+        "A.3.18",
+        "A.3.19",
+        "A.3.20",
+        "A.3.21",
+        "A.3.22",
+        "A.3.23",
+        "A.3.24",
+        "A.3.25",
+        "A.3.26",
+        "A.3.27",
+        "A.3.28",
+        "A.3.29",
+        "A.3.30",
+        "A.3.31"
+      ]
+    ]
+  ],
+  "llamadas": [
+    {
+      "n": 1,
+      "skill": "SK-02",
+      "lote": "Cláusulas 4 y 5",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 30956,
+        "salida": 2442,
+        "razonamiento": null,
+        "total": 33398
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 2,
+      "skill": "SK-02",
+      "lote": "Cláusula 6",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 30895,
+        "salida": 2234,
+        "razonamiento": null,
+        "total": 33129
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 3,
+      "skill": "SK-02",
+      "lote": "Cláusulas 7 y 8",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 31095,
+        "salida": 2725,
+        "razonamiento": null,
+        "total": 33820
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 4,
+      "skill": "SK-02",
+      "lote": "Cláusulas 9 y 10",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 31040,
+        "salida": 2253,
+        "razonamiento": null,
+        "total": 33293
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 5,
+      "skill": "SK-02",
+      "lote": "Anexo A — Tabla A.1 (2 y 3)",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 32087,
+        "salida": 2744,
+        "razonamiento": null,
+        "total": 34831
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 6,
+      "skill": "SK-02",
+      "lote": "Anexo A — Tabla A.1 (4 y 5)",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 31311,
+        "salida": 1887,
+        "razonamiento": null,
+        "total": 33198
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 7,
+      "skill": "SK-02",
+      "lote": "Anexo A — Tabla A.2",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 31757,
+        "salida": 1316,
+        "razonamiento": null,
+        "total": 33073
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 8,
+      "skill": "SK-02",
+      "lote": "Anexo A — Tabla A.3 (3 a 17)",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 31543,
+        "salida": 2377,
+        "razonamiento": null,
+        "total": 33920
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 9,
+      "skill": "SK-02",
+      "lote": "Anexo A — Tabla A.3 (18 a 31)",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 31268,
+        "salida": 1402,
+        "razonamiento": null,
+        "total": 32670
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 10,
+      "skill": "SK-02",
+      "lote": "seguimiento",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 31493,
+        "salida": 912,
+        "razonamiento": null,
+        "total": 32405
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 11,
+      "skill": "SK-02",
+      "lote": "revision 1",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 34319,
+        "salida": 3132,
+        "razonamiento": null,
+        "total": 37451
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 12,
+      "skill": "SK-02",
+      "lote": "revision 2",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 32046,
+        "salida": 1545,
+        "razonamiento": null,
+        "total": 33591
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 13,
+      "skill": "SK-03",
+      "lote": "hallazgos",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 29681,
+        "salida": 6454,
+        "razonamiento": null,
+        "total": 36135
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 14,
+      "skill": "SK-04",
+      "lote": "conclusiones",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 4967,
+        "salida": 719,
+        "razonamiento": null,
+        "total": 5686
+      },
+      "intentos_fallidos": [],
+      "error": null
+    }
+  ],
+  "seco": false,
+  "fecha": "2026-12-02T21:57:57",
+  "agente_version": "0.5.0",
+  "anexo_a": "completo",
+  "versiones": {
+    "sk02": "0.3",
+    "sk03": "0.2",
+    "sk04": "0.1"
+  },
+  "bd": {
+    "archivos": [
+      "BD-PIMS-UNSA_esquema_y_semillas_PostgreSQL.sql",
+      "BD-PIMS-UNSA_datos_institucionales_PostgreSQL.sql",
+      "BD-PIMS-UNSA_simulacion_2019-2026_PostgreSQL.sql"
+    ],
+    "por_verificar": [
+      "HAL-2025-001",
+      "HAL-2025-002",
+      "HAL-2025-003",
+      "HAL-2025-E01",
+      "HAL-2025-E02"
+    ],
+    "reglas": {
+      "HAL-2025-001": "EN PLAZO",
+      "HAL-2025-E02": "NO EFICAZ"
+    },
+    "documentos_comparados": 14
+  },
+  "temperatura": {
+    "SK-03": 0.2,
+    "SK-02 y SK-04": "la del modelo"
+  },
+  "segunda_pasada": {
+    "filas_revisadas": 24,
+    "cambiaron": 12
+  },
+  "sk03": {
+    "esperados": 35,
+    "redactados": 33,
+    "llamadas": 2
+  },
+  "seguimiento": {
+    "HAL-2025-001": "EN PLAZO",
+    "HAL-2025-002": "NO EFICAZ",
+    "HAL-2025-003": "NO EFICAZ",
+    "HAL-2025-E01": "NO EFICAZ",
+    "HAL-2025-E02": "NO EFICAZ"
+  },
+  "hallazgos_reabren": {
+    "HAL-2026-004": "HAL-2025-003",
+    "HAL-2026-011": "HAL-2025-002"
+  },
+  "conteos": {
+    "Conforme": 36,
+    "N": 10,
+    "O": 20,
+    "M": 2,
+    "Sin evidencia": 40
+  },
+  "hallazgos": {
+    "N": 11,
+    "O": 20,
+    "M": 2
+  },
+  "observaciones": 90,
+  "reprocesado": "2026-12-02T22:20:03"
+}

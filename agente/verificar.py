@@ -98,6 +98,9 @@ def sk02(texto: str, finish: str | None, lote: list[dict], docs: dict[str, str],
     rx = re.compile("|".join(re.escape(i) for i in esperados))
     vistas, resultados = {}, []
     for c in filas(texto, rx):
+        if len(c) == 5 and c[3].strip() in RESULTADOS:  # falta una celda: la última trae la evidencia y el hallazgo
+            _obs(obs, paso, "formato", f"{c[0]}: la fila tiene 5 columnas; la última se usa como evidencia y como hallazgo")
+            c = c + [c[4] if c[3].strip() in ("N", "O", "M") else "—"]
         if len(c) < 6:
             _obs(obs, paso, "formato", f"{c[0]}: la fila tiene {len(c)} columnas en lugar de 6")
             continue
@@ -171,6 +174,16 @@ def resultado_por_reglas(elementos: list[dict], rec: set[str]) -> str:
     if any(e["estado"] == "Respalda" for e in elementos):
         return "O"
     return "Sin evidencia"
+
+
+def resultado_seguimiento(fila: dict) -> tuple[str, str]:
+    """Agente v0.5.1, filas de seguimiento: las citas «Respalda» no verificables cuentan como «Falta» y el resultado
+    se recalcula siempre con las reglas de criterios.md §4 (así un «O» con todos los elementos en «Falta» pasa a N)."""
+    els = [dict(e, estado="Falta") if e["codigo"] in fila.get("no_literales", []) and e["estado"] == "Respalda" else e
+           for e in fila["elementos"]]
+    nuevo = resultado_por_reglas(els, fila.get("rec", set()))
+    return nuevo, ("" if nuevo == fila["resultado"] else
+                   f"recalculado por reglas ({fila['resultado']} → {nuevo}): citas no verificables o resultado incoherente")
 
 
 def resultado_ajustado(fila: dict) -> tuple[str, str]:

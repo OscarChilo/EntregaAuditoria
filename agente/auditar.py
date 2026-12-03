@@ -31,12 +31,13 @@ from conexion.config import MODELOS, MODELO_ACTIVO  # noqa: E402
 DIR_SKILL = RAIZ / "skill"
 ARCH_AGENTE = RAIZ / "agente" / "agente_auditoria_pims.md"
 PAUSA = 4  # segundos entre llamadas (límite de 15 solicitudes por minuto)
-AGENTE_VERSION = "0.5.0"  # 0.2: Anexo A completo y 9 lotes · 0.3: segunda pasada y resultado ajustado ·
+AGENTE_VERSION = "0.5.1"  # 0.2: Anexo A completo y 9 lotes · 0.3: segunda pasada y resultado ajustado ·
 #                         0.3.1: citas aproximadas toleradas y regla de ausencia total ·
 #                         0.4: temperatura 0,2 y SK-03 v0.2 (un hallazgo por resultado N/O/M, respuesta JSON) ·
 #                         0.4.1: la temperatura 0,2 solo en SK-03; SK-02 y SK-04 con la del modelo ·
 #                         0.5: paso E — BD-PIMS-UNSA: seguimiento de hallazgos anteriores, comparación entre
-#                              versiones, programa plurianual, códigos HAL-AAAA-NNN y carga en la BD (C2–C8)
+#                              versiones, programa plurianual, códigos HAL-AAAA-NNN y carga en la BD (C2–C8) ·
+#                         0.5.1: segunda pasada también para las filas de seguimiento y su resultado por reglas
 TAM_REVISION = 15  # filas por llamada en la segunda pasada
 TEMPERATURA = 0.2  # v0.4: todas las llamadas · desde la v0.4.1: solo la redacción de SK-03
 
@@ -223,6 +224,7 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
     v04 = version(meta.get("agente_version", "0")) >= version("0.4")  # temperatura y SK-03 en JSON
     v041 = version(meta.get("agente_version", "0")) >= version("0.4.1")  # temperatura baja solo en SK-03
     v05 = version(meta.get("agente_version", "0")) >= version("0.5")  # paso E: BD-PIMS-UNSA
+    v051 = version(meta.get("agente_version", "0")) >= version("0.5.1")  # segunda pasada del seguimiento
     bd = abrir_bd(plan) if v05 else None
     comparaciones, pendientes, bloque_sk02 = [], [], bloque_docs
     if bd:
@@ -238,7 +240,7 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
     if v04 and not a.reprocesar:
         meta["temperatura"] = {"SK-03": TEMPERATURA, "SK-02 y SK-04": "la del modelo"} if v041 else TEMPERATURA
 
-    def llamar(skill: str, nombre: str, partes: list[str], extra: Path | None = None,
+    def llamar(skill: str, nombre: str, partes: list[str], extra: Path | list[Path] | None = None,
                esquema: dict | None = None) -> dict | None:
         nonlocal n_llamada
         n_llamada += 1
@@ -259,9 +261,9 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
                                      "finish_reason": finish, "finish_reason_inferido": not fin.exists()})
             aviso(f"[{n_llamada}] {skill} · {nombre} · respuesta reutilizada")
             return {"texto": texto, "finish_reason": finish}
-        instr = instrucciones(skill.lower().replace("-", "")) + (
-            f"\n\n===== ARCHIVO: {extra.relative_to(RAIZ).as_posix()} =====\n{extra.read_text(encoding='utf-8')}"
-            if extra else "")
+        extras = extra if isinstance(extra, list) else [extra] if extra else []
+        instr = instrucciones(skill.lower().replace("-", "")) + "".join(
+            f"\n\n===== ARCHIVO: {x.relative_to(RAIZ).as_posix()} =====\n{x.read_text(encoding='utf-8')}" for x in extras)
         (carpeta / "llamadas" / f"{base}_enviado.md").write_text(
             f"# Instrucciones\n\n{instr}\n\n# Mensaje\n\n" + "\n\n".join(partes), encoding="utf-8")
         tam = len(instr) + sum(len(p) for p in partes)
@@ -317,9 +319,7 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
             v = verificar.sk02(r["texto"], r["finish_reason"], reqs_seg, textos, "SK-02 · seguimiento", tolerancia=True)
             observaciones += v["observaciones"]
             citas += [dict(c, paso="seguimiento") for c in v["citas"]]
-            for f in v["resultados"]:
-                res, motivo = verificar.resultado_ajustado(f)
-                filas_seg.append(dict(f, resultado=res, resultado_modelo=f["resultado"], origen=motivo or "1.ª pasada"))
+            filas_seg = v["resultados"]
     if a.seco:
         if v04:
             llamar("SK-03", "hallazgos", mensaje_sk03_v02(plan, [], bloque_docs), esquema=verificar.ESQUEMA_SK03)
@@ -364,6 +364,27 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
         resultados = finales
         meta["segunda_pasada"] = {"filas_revisadas": len(observadas),
                                   "cambiaron": sum(1 for f in resultados if f["resultado"] != f["resultado_modelo"])}
+    # 1 ter. Filas de seguimiento: segunda pasada (v0.5.1) y resultado final
+    if filas_seg and v051:
+        por_seg = {r["id"]: r for r in reqs_seg}
+        obs_seg = [(por_seg[f["id"]], f) for f in filas_seg if f["alertas"] or f.get("no_literales")]
+        if obs_seg:
+            r = llamar("SK-02", "revision seguimiento", mensaje_revision(plan, obs_seg, bloque_sk02),
+                       extra=[DIR_SKILL / "sk02" / "revision.md", DIR_SKILL / "sk02" / "seguimiento.md"])
+            if "error" in r:
+                guardar_meta()
+                return {"ok": False, "mensaje": f"Error: {r['error']}", "carpeta": carpeta}
+            v = verificar.sk02(r["texto"], r["finish_reason"], [q for q, _ in obs_seg], textos,
+                               "SK-02 · segunda pasada del seguimiento", tolerancia=True)
+            observaciones += v["observaciones"]
+            citas += [dict(c, paso="segunda pasada del seguimiento") for c in v["citas"]]
+            nuevas = {f["id"]: f for f in v["resultados"]}
+            filas_seg = [nuevas.get(f["id"], f) for f in filas_seg]
+    finales_seg = []
+    for f in filas_seg:
+        res, motivo = verificar.resultado_seguimiento(f) if v051 else verificar.resultado_ajustado(f)
+        finales_seg.append(dict(f, resultado=res, resultado_modelo=f["resultado"], origen=motivo or "1.ª pasada"))
+    filas_seg = finales_seg
     salidas.lista_verificacion(carpeta, plan, resultados)
 
     # 2. SK-03 con los resultados N, O y M
@@ -391,6 +412,10 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
                        mensaje_sk03_v02(plan, pedir, bloque_docs), esquema=verificar.ESQUEMA_SK03)
             if "error" in r:
                 if a.reprocesar and intento > 1:  # la ejecución original no necesitó la segunda llamada
+                    n_llamada -= 1  # no existió: la numeración de las llamadas siguientes no cambia
+                    observaciones.append({"paso": "SK-03", "regla": "reproceso",
+                                          "detalle": f"{len(pedir)} hallazgos sin redacción: la ejecución original "
+                                                     "no tenía esas filas (se recuperaron al reprocesar)"})
                     break
                 guardar_meta()
                 return {"ok": False, "mensaje": f"Error: {r['error']}", "carpeta": carpeta}

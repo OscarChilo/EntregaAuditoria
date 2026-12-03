@@ -17,7 +17,7 @@ Servicio gratuito, sin tarjeta. Publica la aplicación desde un repositorio de G
 ```powershell
 git init
 git add .
-git commit -m "Agente de Auditoría UNSA para GESTITEL"
+git commit -m "Agente de Auditoría del PIMS-UNSA"
 git branch -M main
 git remote add origin https://github.com/<usuario>/pims-privacy-assistant.git
 git push -u origin main
@@ -53,7 +53,7 @@ APP_PASSWORD = "su-contraseña"
 
 - Al abrir el enlace, la aplicación debe pedir la contraseña.
 - En **Auditoría** y **Evaluar política** se ven las ejecuciones de demostración incluidas en el repositorio.
-- Una evaluación nueva consume cuota de Gemini (1 solicitud por política, unas 11 por auditoría, 1 por pregunta del chat).
+- Una evaluación nueva consume cuota de Gemini (1 solicitud por política, unas 12 por auditoría, 1 por pregunta del chat).
 
 ## 4. Tenga en cuenta
 

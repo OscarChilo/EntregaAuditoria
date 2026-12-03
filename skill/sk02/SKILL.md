@@ -1,7 +1,7 @@
 ---
 id: SK-02
 nombre: Evaluación de evidencias de auditoría
-version: 0.2
+version: 0.3
 marco_de_referencia: ISO/IEC 27701:2025 (cláusulas 4–10 y Anexo A)
 archivos:
   criterios: criterios.md
@@ -64,3 +64,4 @@ Una tabla con una fila por requisito, en el formato de `formato_resultado.md`, t
 - **v0.1** (2026-10-27): primera versión.
 - **v0.1.1** (2026-10-27): la plantilla de filas trae los códigos de los elementos («E1 ? · E2 ?») y el formato pide no copiar su descripción. Motivo: en la ejecución 1, los lotes del Anexo A y de las cláusulas 9–10 escribieron la definición del elemento en lugar de su estado. Cambio solo de formato: no cambia criterios ni resultados esperados.
 - **v0.2** (2026-11-05): segunda pasada sobre las filas observadas por el verificador (`revision.md`); regla de silencio total («Sin evidencia» salvo información documentada exigida) y exigencia de citas textuales en `criterios.md` §4. Motivo: la ejecución 4 mostró «Conforme» con citas inventadas y no conformidades sobre controles que ningún documento trata. Reglas generales: no dependen de los documentos de la simulación.
+- **v0.3** (2026-12-02): paso E. Bloque de cambios respecto de la versión anterior como contexto (`criterios.md` §7: no es evidencia; marca las regresiones) y lote de seguimiento de hallazgos anteriores (`seguimiento.md`, ISO 19011 6.7). Reglas generales: no nombran ningún vacío de la simulación.

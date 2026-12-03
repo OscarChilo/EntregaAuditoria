@@ -49,7 +49,7 @@ Reglas adicionales:
 - **Contradicción entre documentos:** si dos documentos dicen cosas incompatibles sobre el mismo elemento, cita ambos y marca **O** (salvo que uno de ellos sea claramente el vigente).
 - **No compenses:** un elemento respaldado no cubre a otro que falta.
 
-## 5. Evidencia encontrada (columna para GESTITEL)
+## 5. Evidencia encontrada (columna para el Sistema PIMS-UNSA)
 
 - Una o dos frases, en tercera persona, con el código de los documentos: «DOC-01 §3 define el procedimiento y sus responsables; no indica la frecuencia de revisión.»
 - No repitas las citas completas: ya están en la columna de elementos.
@@ -58,3 +58,11 @@ Reglas adicionales:
 
 - Solo para N, O o M. Para Conforme o Sin evidencia, escribe «—».
 - Una frase: «{{documento}}: {{qué falta o qué está mal}} ({{ID}} {{elemento}}).»
+
+## 7. Cambios respecto de la versión anterior (regresiones)
+
+Algunas auditorías traen un bloque `<<<CAMBIOS RESPECTO DE LA VERSIÓN ANTERIOR>>>` con el texto que la versión anterior de cada documento tenía y la vigente eliminó o cambió.
+
+- Ese texto **no es evidencia vigente**: no lo cites como «Respalda» ni como «Contradicho». Las citas salen solo de los documentos vigentes.
+- Úsalo para reconocer **regresiones**: si un elemento está en **Falta** o **Contradicho** y la versión anterior sí lo trataba, termina el hallazgo propuesto con «(regresión: la v{{versión anterior}} lo incluía)».
+- Un cambio no es un hallazgo por sí mismo: solo importa si deja sin cubrir un elemento del requisito.

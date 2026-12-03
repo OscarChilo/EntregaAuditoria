@@ -1,0 +1,65 @@
+# Procedimiento de atención de solicitudes ARCO-P
+
+> **DOCUMENTO SINTÉTICO — SIMULACIÓN ACADÉMICA.** Elaborado para el TIF de Auditoría de Sistemas (UNSA, 2026-B). No es un documento oficial de la Universidad Nacional de San Agustín de Arequipa. Unidades, personas, cargos, correos y cifras son ficticios.
+
+| Campo | Valor |
+|---|---|
+| Código | SIM-PIMS-10 |
+| Versión | 1.1 |
+| Fecha de aprobación | 2021-02-26 |
+| Elaborado por | Oficina Universitaria de Informática y Sistemas (OUIS) |
+| Aprobado por | Comité de Seguridad de la Información (CSI) — Acta simulada N.° 0140-2021-CSI |
+| Clasificación | Uso interno |
+
+## 1. Propósito
+
+Definir cómo se atienden las solicitudes de los titulares para ejercer sus derechos de acceso, rectificación, cancelación, oposición y portabilidad (ARCO-P), según los controles A.7.3.6 y A.7.3.9 de ISO/IEC 27701:2019.
+
+## 2. Canales
+
+- **Formulario ARCO-P** en el portal web institucional.
+- **Correo:** seguridad.informacion@unsa-simulada.example.
+- **Presencial:** mesa de partes de la Universidad, con el formato F-ARCO-01.
+
+## 3. Requisitos de la solicitud
+
+1. Nombre completo del titular y documento de identidad (o de su representante, con poder).
+2. Derecho que desea ejercer y descripción de lo que pide.
+3. Datos de contacto para la respuesta.
+4. Documentos que sustenten la rectificación, si corresponde.
+
+## 4. Pasos
+
+| Paso | Responsable | Plazo interno |
+|---|---|---|
+| 1. Registrar la solicitud (se genera un código de seguimiento) | Secretaría General (trámite documentario) | 1 día hábil |
+| 2. Verificar la identidad del solicitante | Secretaría General (trámite documentario) | 2 días hábiles |
+| 3. Derivar al dueño del proceso que trata los datos | Secretaría General (trámite documentario) | 1 día hábil |
+| 4. Atender el derecho (consultar, corregir, suprimir o dejar de tratar los datos) | Dueño del proceso | 5 días hábiles |
+| 5. Responder al titular por el canal que eligió | Secretaría General (trámite documentario) | 1 día hábil |
+| 6. Cerrar la solicitud y registrar la fecha de respuesta | Secretaría General (trámite documentario) | — |
+
+**Plazo interno total:** 10 días hábiles. Si el caso es complejo, se informa al titular el motivo y la nueva fecha antes de que venza el plazo. El registro alerta al responsable cuando faltan 3 días hábiles para el vencimiento (atiende HAL-2020-003).
+
+## 5. Atención por tipo de derecho
+
+- **Acceso:** se informa al titular qué datos suyos trata la Universidad, con qué finalidad y a quién se comunicaron.
+- **Rectificación:** se corrigen los datos inexactos o incompletos con el sustento presentado.
+- **Cancelación:** se suprimen los datos que ya no son necesarios, salvo los que la ley obliga a conservar (p. ej., el historial académico); en ese caso se explica el motivo.
+- **Oposición:** se deja de tratar los datos para la finalidad objetada, salvo obligación legal.
+- **Portabilidad:** a pedido del titular, la Universidad transmite su historial académico directamente a la institución educativa que él indique.
+
+## 6. Comunicación a terceros
+
+Si los datos rectificados o suprimidos se comunicaron a terceros, se les informa el cambio por escrito.
+
+## 7. Registros
+
+Cada solicitud queda registrada con su código, fechas, responsable y respuesta. El indicador de cumplimiento de plazo alimenta el objetivo OBJ-1 (SIM-PIMS-06).
+
+## Historial de cambios
+
+| Versión | Fecha | Cambio |
+|---|---|---|
+| 1.0 | 2019-09-02 | Procedimiento inicial. |
+| 1.1 | 2021-02-26 | Alertas de vencimiento de plazo (HAL-2020-003). |

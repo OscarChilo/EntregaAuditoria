@@ -1,0 +1,22 @@
+codigo,sigla_2022,nivel,depende_de,nombre_2019_2021,nombre_desde_2022,nota
+RECT,RECT,1,—,Rectorado,Rectorado,
+VRA,VRA,1,RECT,Vicerrectorado Académico,Vicerrectorado Académico,
+VRI,VRI,1,RECT,Vicerrectorado de Investigación,Vicerrectorado de Investigación,
+DIGA,DIGA,2,RECT,Dirección General de Administración,Dirección General de Administración,
+SG,SG,2,RECT,Secretaría General,Secretaría General,
+SG-TDA,UTDAU,3,SG,Secretaría General (trámite documentario),Unidad de Trámite Documentario y Atención al Usuario,Antes de 2022 no era unidad propia
+OTI,OTI,2,RECT,Oficina Universitaria de Informática y Sistemas (OUIS),Oficina de Tecnologías de la Información (OTI),Cambio de nombre en 2022
+OTI-SIS,USIRT,3,OTI,—,"Unidad de Sistemas de Información, Redes y Telecomunicaciones",Creada con el ROF 2022
+OTI-INF,UITST,3,OTI,—,Unidad de Infraestructura Tecnológica y Soporte Técnico,Creada con el ROF 2022
+CAL,OGC,2,RECT,Oficina Universitaria de Calidad,Oficina de Gestión de la Calidad,Cambio de nombre en 2022
+CAL-ACR,UAMC,3,CAL,Oficina Universitaria de Calidad (Acreditación),Unidad de Acreditación y Mejora Continua,Ubicación del equipo auditor interno del PIMS
+AJ,OAJ,2,RECT,Oficina Universitaria de Asesoría Legal,Oficina de Asesoría Jurídica,Cambio de nombre en 2022
+PLAN,OPPM,2,RECT,Oficina Universitaria de Planeamiento,"Oficina de Planeamiento, Presupuesto y Modernización",Cambio de nombre en 2022
+OPDP,OPDP,2,RECT,—,Oficina de Protección de Datos Personales (OPDP),CREACIÓN SIMULADA en 2025-04 (no existe en el organigrama real 2022)
+ADM,DA,2,VRA,Dirección Universitaria de Admisión,Dirección de Admisión,
+SAC,DSA,2,VRA,Dirección Universitaria de Formación Académica,Dirección de Servicios Académicos,Correspondencia 2019→2022 por verificar
+BIE,USP,3,DBU,Subdirección de Bienestar Universitario (DIGA),Unidad de Salud y Psicopedagogía,En 2019 dependía de la DIGA; desde 2022 de la Dirección de Bienestar Universitario (VRA)
+EGR,UDEEG,3,DBU,Dirección Universitaria de Desarrollo Estudiantil,"Unidad de Desarrollo Estudiantil, del Egresado y Graduado",
+RRHH,URH,3,DIGA,Subdirección de Recursos Humanos,Unidad de Recursos Humanos,
+INV,DI,2,VRI,Dirección Universitaria de Gestión de la Investigación,Dirección de Investigación,
+CPBS,UCPBS,3,VRI,Oficina Universitaria de Producción de Bienes y Servicios (Centros de Producción),Unidad de Centros de Producción de Bienes y/o Servicios,Incluye el Centro de Idiomas (rol de encargado del tratamiento: A.2)

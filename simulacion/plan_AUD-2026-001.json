@@ -4,12 +4,12 @@
   "nombre": "Auditoría interna del PIMS 2026",
   "organizacion": "Universidad Nacional de San Agustín de Arequipa (evidencias de demostración simuladas)",
   "objetivo": "Verificar la conformidad del PIMS con ISO/IEC 27701:2025 antes de la revisión por la dirección",
-  "alcance": "Procesos del alcance del PIMS (SIM-PIMS-01): admisión, matrícula, bienestar, personal, biblioteca, bolsa de trabajo y Centro de Idiomas; revisión documental",
+  "alcance": "Procesos del alcance del PIMS (SIM-PIMS-01 v3.1): admisión, matrícula y registro académico, bienestar universitario, gestión de personal, gestión de la investigación, bolsa de trabajo y seguimiento de egresados, y exámenes del Centro de Idiomas para instituciones en convenio (rol de encargado); revisión documental",
   "criterios": "Cláusulas 4 a 10 y controles del Anexo A de ISO/IEC 27701:2025 (los 78 controles); política SIM-PIMS-02",
   "inicio": "2026-11-09",
   "fin": "2026-11-20",
-  "auditor_lider": "Auditor líder (por designar)",
-  "equipo": "Equipo auditor interno, con apoyo del agente de evidencias y auditoría",
+  "auditor_lider": "Ing. Rosa Ficticia Mamani, Jefa de la OPDP (según SIM-PIMS-12 v3.1)",
+  "equipo": "Analista de la OPDP y un especialista de la OTI, con apoyo del agente de evidencias y auditoría",
   "destinatarios": "Comité de Privacidad y Seguridad de la Información y dueños de proceso",
   "anexo_a": "completo"
 }

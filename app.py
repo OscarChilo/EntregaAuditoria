@@ -1,8 +1,8 @@
-"""Interfaz web de Agente de Auditoría UNSA para GESTITEL.
+"""Interfaz web de Agente de Auditoría del PIMS-UNSA.
 
 Pestañas:
   1. Evaluar política (SK-01)  — una solicitud a Gemini por evaluación
-  2. Auditoría (agente)        — SK-02 a SK-04, unas 11 solicitudes por auditoría; revisión humana de hallazgos
+  2. Auditoría (agente)        — SK-02 a SK-04, unas 12 solicitudes por auditoría; revisión humana de hallazgos
   3. Chat                      — preguntas sobre una ejecución guardada; una solicitud por pregunta
   4. Acerca de
 
@@ -29,10 +29,10 @@ DIR_RES_SK01 = RAIZ / "resultados"
 DIR_RES_AGENTE = RAIZ / "resultados_agente"
 DIR_SIMULACION = RAIZ / "simulacion" / "documentos"
 PLAN_SIMULACION = RAIZ / "simulacion" / "plan_AUD-2026-001.json"
-POLITICAS_EJEMPLO = ["Protección de Datos Personales - UNSA.pdf", "Política de Privacidad - Infounsa.pdf"]
+POLITICAS_EJEMPLO = ["UNSA_REAL_Politica_de_privacidad_sitio_web_institucional.pdf", "UNSA_REAL_Politica_de_privacidad_portal_Infounsa.pdf"]
 REVISION = ["Pendiente", "Confirmado", "Reclasificado a N", "Reclasificado a O", "Reclasificado a M", "Descartado"]
 
-st.set_page_config(page_title="Agente de Auditoría UNSA para GESTITEL", page_icon="🛡️", layout="wide")
+st.set_page_config(page_title="Agente de Auditoría del PIMS-UNSA", page_icon="🛡️", layout="wide")
 
 
 # ---------- configuración y acceso ----------
@@ -54,7 +54,7 @@ if clave:
     os.environ["GEMINI_API_KEY"] = clave
 password = _secreto("APP_PASSWORD")
 if password and not st.session_state.get("autenticado"):
-    st.title("🛡️ Agente de Auditoría UNSA para GESTITEL — acceso")
+    st.title("🛡️ Agente de Auditoría del PIMS-UNSA — acceso")
     intento = st.text_input("Contraseña de la aplicación", type="password")
     if intento and hmac.compare_digest(intento, password):
         st.session_state["autenticado"] = True
@@ -116,7 +116,7 @@ def selector_modelo(clave_widget: str) -> str:
 
 # ---------- encabezado ----------
 
-st.title("🛡️ Agente de Auditoría UNSA para GESTITEL")
+st.title("🛡️ Agente de Auditoría del PIMS-UNSA")
 st.caption("Evaluación de privacidad y auditoría interna del PIMS con IA · ISO/IEC 27701:2025 · Los resultados son "
            "propuestas que el equipo auditor debe revisar: **no certifican cumplimiento**.")
 if not clave:
@@ -197,8 +197,9 @@ with tab2:
         plan["inicio"] = str(c3.date_input("Inicio", datetime.fromisoformat(plan["inicio"])))
         plan["fin"] = str(c4.date_input("Fin (base de las fechas compromiso)", datetime.fromisoformat(plan["fin"])))
         modelo2 = selector_modelo("modelo_agente")
-        st.caption("Cada auditoría hace unas 11 solicitudes a Gemini (9 de SK-02, 1 de SK-03 y 1 de SK-04) y tarda "
-                   "unos minutos.")
+        st.caption("Cada auditoría hace unas 12 solicitudes a Gemini (9 de SK-02, 1 de seguimiento de hallazgos "
+                   "anteriores, 1 de SK-03 y 1 de SK-04) y tarda unos minutos. Con las evidencias de demostración, el "
+                   "agente también lee la BD-PIMS-UNSA (hallazgos anteriores, versiones, riesgos e incidentes).")
         if st.button("Ejecutar auditoría", disabled=not (clave and evid), type="primary"):
             with st.status("Ejecutando el agente…", expanded=True) as estado:
                 r = auditar(plan, evid, "app", modelo2, aviso=st.write)
@@ -227,7 +228,13 @@ with tab2:
             col.metric(etiqueta, cont.get(k, 0))
         m[5].metric("Con alerta", sum(f.get("Alerta del verificador", "—") != "—" for f in filas))
 
-        sub1, sub2, sub3 = st.tabs(["Lista de verificación", "Hallazgos y revisión", "Planes de acción"])
+        extra = [(n, a) for n, a in (("Seguimiento", "seguimiento.md"), ("Cambios entre versiones", "comparacion_versiones.md"),
+                                    ("Programa plurianual", "programa_auditoria.md")) if (c / a).exists()]
+        sub1, sub2, sub3, *sub_extra = st.tabs(["Lista de verificación", "Hallazgos y revisión", "Planes de acción"]
+                                               + [n for n, _ in extra])
+        for t, (_, a) in zip(sub_extra, extra):  # agente v0.5: BD-PIMS-UNSA
+            with t:
+                st.markdown((c / a).read_text(encoding="utf-8"))
         with sub1:
             solo_alertas = st.checkbox("Mostrar solo filas con alerta del verificador")
             vista = [f for f in filas if not solo_alertas or f.get("Alerta del verificador", "—") != "—"]
@@ -272,9 +279,12 @@ with tab2:
         d4.download_button("Informe de auditoría (.md)", (c / "informe_auditoria.md").read_bytes(),
                            f"informe_{meta['plan']['codigo']}.md")
         d1.download_button("Descargar todo (.zip)", zip_de(c), f"{ver}.zip")
-        d2.download_button("Lista de verificación (CSV para GESTITEL)", (c / "lista_verificacion.csv").read_bytes(),
+        d2.download_button("Lista de verificación (CSV para el Sistema PIMS-UNSA)", (c / "lista_verificacion.csv").read_bytes(),
                            "lista_verificacion.csv")
-        d3.download_button("Hallazgos (CSV para GESTITEL)", (c / "hallazgos.csv").read_bytes(), "hallazgos.csv")
+        d3.download_button("Hallazgos (CSV para el Sistema PIMS-UNSA)", (c / "hallazgos.csv").read_bytes(), "hallazgos.csv")
+        if (c / "carga_BD-PIMS-UNSA.sql").exists():
+            st.download_button("Carga en la BD-PIMS-UNSA (.sql, después de la revisión del equipo)",
+                               (c / "carga_BD-PIMS-UNSA.sql").read_bytes(), f"carga_{meta['plan']['codigo']}.sql")
         if (RAIZ / "simulacion" / "clave" / "clave_simulacion.md").exists() and \
                 meta.get("documentos") and meta["documentos"][0]["codigo"].startswith("SIM-PIMS"):
             if st.button("Medir la precisión del agente con el conjunto de prueba"):
@@ -325,7 +335,7 @@ with tab4:
   ISO/IEC 27701:2025 e identifica posibles vacíos documentales, con cita y ubicación de cada evidencia.
 - **Auditoría:** verifica los documentos de evidencia del PIMS frente a las cláusulas 4–10 y los controles del
   Anexo A, propone hallazgos (no conformidad, observación, oportunidad de mejora) y planes de acción en el formato del
-  módulo Auditorías de GESTITEL, y redacta las conclusiones del informe.
+  módulo Auditorías del Sistema PIMS-UNSA, y redacta las conclusiones del informe.
 - **Chat:** responde preguntas sobre una ejecución guardada, con citas verificadas automáticamente.
 
 **Antes de usar los resultados**

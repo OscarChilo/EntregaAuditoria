@@ -8,6 +8,8 @@ Uso (desde la raíz del proyecto):
 Guarda en resultados_agente/<etiqueta>_<fecha>_<código>/:
   lista_verificacion.md/.csv, hallazgos.md/.csv, plan_accion.md/.csv, informe_auditoria.md,
   verificacion.md, metadatos.json y llamadas/ (lo enviado y la respuesta original de cada llamada).
+  Desde la v0.5, si el código de la auditoría está en la BD-PIMS-UNSA: seguimiento.md/.csv,
+  comparacion_versiones.md, programa_auditoria.md y carga_BD-PIMS-UNSA.sql.
 La clave de la simulación (simulacion/clave/) nunca se lee aquí.
 """
 
@@ -22,16 +24,19 @@ from types import SimpleNamespace
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
-from agente import evidencias, requisitos, salidas, verificar  # noqa: E402
+from agente import evidencias, programa, requisitos, salidas, seguimiento, verificar, versiones  # noqa: E402
+from agente.bd import BD, DIR_BD, anonimizar  # noqa: E402
 from conexion.config import MODELOS, MODELO_ACTIVO  # noqa: E402
 
 DIR_SKILL = RAIZ / "skill"
 ARCH_AGENTE = RAIZ / "agente" / "agente_auditoria_pims.md"
 PAUSA = 4  # segundos entre llamadas (límite de 15 solicitudes por minuto)
-AGENTE_VERSION = "0.4.1"  # 0.2: Anexo A completo y 9 lotes · 0.3: segunda pasada y resultado ajustado ·
+AGENTE_VERSION = "0.5.0"  # 0.2: Anexo A completo y 9 lotes · 0.3: segunda pasada y resultado ajustado ·
 #                         0.3.1: citas aproximadas toleradas y regla de ausencia total ·
 #                         0.4: temperatura 0,2 y SK-03 v0.2 (un hallazgo por resultado N/O/M, respuesta JSON) ·
-#                         0.4.1: la temperatura 0,2 solo en SK-03; SK-02 y SK-04 con la del modelo
+#                         0.4.1: la temperatura 0,2 solo en SK-03; SK-02 y SK-04 con la del modelo ·
+#                         0.5: paso E — BD-PIMS-UNSA: seguimiento de hallazgos anteriores, comparación entre
+#                              versiones, programa plurianual, códigos HAL-AAAA-NNN y carga en la BD (C2–C8)
 TAM_REVISION = 15  # filas por llamada en la segunda pasada
 TEMPERATURA = 0.2  # v0.4: todas las llamadas · desde la v0.4.1: solo la redacción de SK-03
 
@@ -119,18 +124,61 @@ def mensaje_sk03_v02(plan: dict, base: list[dict], bloque_docs: str) -> list[str
             f"({', '.join(b['id'] for b in base)}). Toma los roles responsables de estos documentos:\n\n{bloque_docs}"]
 
 
-def mensaje_sk04(plan: dict, resultados: list[dict], hallazgos: list[dict]) -> list[str]:
+def mensaje_sk04(plan: dict, resultados: list[dict], hallazgos: list[dict], verifs: list[dict] | None = None) -> list[str]:
     c = salidas.conteos(resultados)
     h = ["| N.° | Clasificación | Requisitos | Descripción |", "|---|---|---|---|"]
-    h += [f"| {x['id']} | {x['clasificacion']} | {x['requisitos']} | {x['descripcion']} |" for x in hallazgos]
+    h += [f"| {x.get('codigo') or x['id']} | {x['clasificacion']} | {x['requisitos']}"
+          f"{' (reabre ' + x['reabre'] + ')' if x.get('reabre') else ''} | {x['descripcion']} |" for x in hallazgos]
     sin = [r["id"] for r in resultados if r["resultado"] == "Sin evidencia"]
-    return [contexto(plan),
+    seg = ([("Seguimiento de hallazgos anteriores (ISO 19011 6.7): "
+             + "; ".join(f"{v['codigo']} [{v['etiqueta']}]" for v in verifs))] if verifs else [])
+    return [contexto(plan), *seg,
             "Conteos calculados por el programa: " + ", ".join(f"{k}: {v}" for k, v in c.items())
             + f"; requisitos verificados: {len(resultados)}.",
             "Hallazgos:\n" + "\n".join(h),
             "Requisitos sin evidencia: " + (", ".join(sin) or "ninguno"),
             "Aplica SK-04 y redacta el resumen ejecutivo, las conclusiones y las limitaciones. "
             "En esta auditoría solo hubo revisión documental: no hubo entrevistas ni muestreo en campo."]
+
+
+def _rel(ruta: Path) -> str:
+    try:
+        return ruta.relative_to(RAIZ).as_posix()
+    except ValueError:
+        return str(ruta)
+
+
+def abrir_bd(plan: dict, carpeta_bd: Path = DIR_BD) -> BD | None:
+    """La BD-PIMS-UNSA, si existe y registra la auditoría del plan; si no (p. ej., documentos subidos), None."""
+    try:
+        bd = BD(carpeta_bd)
+    except (FileNotFoundError, ValueError):
+        return None
+    return bd if bd.auditoria(plan["codigo"]) else None
+
+
+def versiones_vigentes(bd: BD | None, docs: list[dict], fecha: str) -> dict[str, str]:
+    """Código -> versión (C6, p. ej., «3.10») de cada documento de evidencia: la registrada en la BD o, si no está,
+    la de su encabezado."""
+    out = {}
+    for d in docs:
+        v = bd.version_vigente(d["codigo"], fecha) if bd else None
+        if v and Path(v["file"]).name == d["archivo"]:
+            out[d["codigo"]] = v["version"]
+        else:
+            m = requisitos.re.search(r"^\|\s*Versión\s*\|\s*([\d.]+)\s*\|", d["texto"], requisitos.re.M)
+            if m:
+                a, _, b = m.group(1).partition(".")
+                out[d["codigo"]] = f"{a}.{(b or '0').ljust(2, '0')}"
+    return out
+
+
+def codigos_hal(plan: dict, hallazgos: list[dict]) -> None:
+    """C4: HAL-AAAA-NNN (interna) o HAL-AAAA-ENN (externa), en orden N, O, M. Se asigna una sola vez."""
+    anio = plan["codigo"][4:8]
+    hallazgos.sort(key=lambda h: verificar.ORDEN[h["clasificacion"]])
+    for n, h in enumerate(hallazgos, start=1):
+        h["codigo"] = f"HAL-{anio}-E{n:02d}" if plan.get("tipo") == "E" else f"HAL-{anio}-{n:03d}"
 
 
 def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | None = None, seco: bool = False,
@@ -174,6 +222,19 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
     v031 = version(meta.get("agente_version", "0")) >= version("0.3.1")  # tolerancia y regla de ausencia
     v04 = version(meta.get("agente_version", "0")) >= version("0.4")  # temperatura y SK-03 en JSON
     v041 = version(meta.get("agente_version", "0")) >= version("0.4.1")  # temperatura baja solo en SK-03
+    v05 = version(meta.get("agente_version", "0")) >= version("0.5")  # paso E: BD-PIMS-UNSA
+    bd = abrir_bd(plan) if v05 else None
+    comparaciones, pendientes, bloque_sk02 = [], [], bloque_docs
+    if bd:
+        comparaciones = versiones.comparar(bd, docs, plan["fin"])
+        if comparaciones:
+            bloque_sk02 = bloque_docs + "\n\n" + versiones.bloque(comparaciones)
+        pendientes = seguimiento.preparar(bd, plan)
+        (carpeta / "comparacion_versiones.md").write_text(versiones.informe(comparaciones, plan), encoding="utf-8")
+        (carpeta / "programa_auditoria.md").write_text(programa.generar(bd, plan["inicio"]), encoding="utf-8")
+        meta["bd"] = {"archivos": [x.name for x in bd.archivos], "por_verificar": [h["codigo"] for h in pendientes],
+                      "reglas": {h["codigo"]: h["regla"] for h in pendientes if h["regla"]},
+                      "documentos_comparados": len(comparaciones)}
     if v04 and not a.reprocesar:
         meta["temperatura"] = {"SK-03": TEMPERATURA, "SK-02 y SK-04": "la del modelo"} if v041 else TEMPERATURA
 
@@ -233,7 +294,7 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
     # 1. SK-02 por lote
     resultados, observaciones, citas = [], [], []
     for nombre, lote in lotes:
-        r = llamar("SK-02", nombre, mensaje_sk02(plan, nombre, lote, bloque_docs))
+        r = llamar("SK-02", nombre, mensaje_sk02(plan, nombre, lote, bloque_sk02))
         if r is None:
             continue
         if "error" in r:
@@ -243,14 +304,30 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
         resultados += v["resultados"]
         observaciones += v["observaciones"]
         citas += v["citas"]
+    # 1 bis. Seguimiento de hallazgos anteriores con acciones cerradas (v0.5; las demás los decide el programa)
+    filas_seg = []
+    reqs_seg = seguimiento.requisitos(pendientes)
+    if reqs_seg:
+        r = llamar("SK-02", "seguimiento", mensaje_sk02(plan, seguimiento.PROCESO, reqs_seg, bloque_sk02),
+                   extra=DIR_SKILL / "sk02" / "seguimiento.md")
+        if r is not None:
+            if "error" in r:
+                guardar_meta()
+                return {"ok": False, "mensaje": f"Error: {r['error']}", "carpeta": carpeta}
+            v = verificar.sk02(r["texto"], r["finish_reason"], reqs_seg, textos, "SK-02 · seguimiento", tolerancia=True)
+            observaciones += v["observaciones"]
+            citas += [dict(c, paso="seguimiento") for c in v["citas"]]
+            for f in v["resultados"]:
+                res, motivo = verificar.resultado_ajustado(f)
+                filas_seg.append(dict(f, resultado=res, resultado_modelo=f["resultado"], origen=motivo or "1.ª pasada"))
     if a.seco:
         if v04:
             llamar("SK-03", "hallazgos", mensaje_sk03_v02(plan, [], bloque_docs), esquema=verificar.ESQUEMA_SK03)
         else:
             llamar("SK-03", "hallazgos", mensaje_sk03(plan, fecha_base, [], bloque_docs))
-        llamar("SK-04", "conclusiones", mensaje_sk04(plan, [], []))
+        llamar("SK-04", "conclusiones", mensaje_sk04(plan, [], [], seguimiento.consolidar(pendientes, [])))
         guardar_meta()
-        return {"ok": True, "mensaje": f"Ensayo en seco: {n_llamada} llamadas preparadas en {carpeta.relative_to(RAIZ)}", "carpeta": carpeta}
+        return {"ok": True, "mensaje": f"Ensayo en seco: {n_llamada} llamadas preparadas en {_rel(carpeta)}", "carpeta": carpeta}
     # 1 bis. Segunda pasada (autocorrección) y resultado ajustado: desde la v0.3 del agente.
     # Las ejecuciones anteriores se reprocesan sin estos pasos, para no cambiar sus resultados.
     mejoras = version(meta.get("agente_version", "0")) >= version("0.3")
@@ -260,7 +337,7 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
         segunda = {}
         for k in range(0, len(observadas), TAM_REVISION):
             grupo = observadas[k:k + TAM_REVISION]
-            r = llamar("SK-02", f"revision {k // TAM_REVISION + 1}", mensaje_revision(plan, grupo, bloque_docs),
+            r = llamar("SK-02", f"revision {k // TAM_REVISION + 1}", mensaje_revision(plan, grupo, bloque_sk02),
                        extra=DIR_SKILL / "sk02" / "revision.md")
             if "error" in r:
                 guardar_meta()
@@ -292,8 +369,21 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
     # 2. SK-03 con los resultados N, O y M
     nmo = [x for x in resultados if x["resultado"] in ("N", "O", "M")]
     hallazgos, planes = [], {}
-    if nmo and v04:
+    verifs = seguimiento.consolidar(pendientes, filas_seg) if bd else []
+    reabrir = [x for x in verifs if x["etiqueta"] == "NO EFICAZ"]
+    if (nmo or reabrir) and v04:
         base = verificar.armar_hallazgos(nmo)
+        for x in reabrir:  # C5: un seguimiento no eficaz reabre el hallazgo; si SK-02 ya tiene el mismo requisito, se une
+            b = next((b for b in base if b["fila"]["id"] == x["requisito"] and not b.get("reabre")), None)
+            if b:
+                b["reabre"] = x["codigo"]
+            else:
+                b = {"id": f"H-{len(base) + 1:02d}", "clasificacion": x["clasificacion_reapertura"],
+                     "requisitos": f"{x['requisito']} (seguimiento de {x['codigo']})",
+                     "fila": dict(x["fila"], id=x["codigo"]), "reabre": x["codigo"], "edicion": x["edicion"],
+                     "requisito_id": x["requisito"]}
+                base.append(b)
+            x["reabierto_como"] = b["id"]
         pedir, intento = base, 0
         while pedir and intento < 2:  # una llamada y, si faltan hallazgos, una más solo con los que faltan
             intento += 1
@@ -311,6 +401,27 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
             pedir = [b for b in pedir if b["id"] in v["faltan"]]
         orden = [b["id"] for b in base]
         hallazgos.sort(key=lambda h: orden.index(h["id"]))
+        if v05:  # C4: requisito de origen, edición, etiqueta del ítem y código HAL estable
+            info = {b["id"]: b for b in base}
+            for h in hallazgos:
+                b = info[h["id"]]
+                h["reabre"] = b.get("reabre")
+                h["requisito_id"] = b.get("requisito_id") or b["fila"]["id"]
+                h["edicion"] = b.get("edicion") or "ISO/IEC 27701:2025"
+                h["etiqueta_item"] = "NO EFICAZ" if b.get("edicion") else salidas.ETIQUETA_C3.get(b["fila"]["resultado"], "NO CUMPLE")
+            codigos_hal(plan, hallazgos)
+            cod = {h["id"]: h["codigo"] for h in hallazgos}
+            for x in verifs:
+                if x.get("reabierto_como"):
+                    x["reabierto_como"] = cod.get(x["reabierto_como"], x["reabierto_como"])
+            orden = [h["id"] for h in hallazgos]
+            if bd:  # C8: en los textos libres solo cargos y unidades
+                personas = bd.personas()
+                for h in hallazgos:
+                    h["descripcion"], h["evidencia"] = anonimizar(h["descripcion"], personas), anonimizar(h["evidencia"], personas)
+                for pl in planes.values():
+                    for k in ("correccion", "accion", "responsable", "eficacia"):
+                        pl[k] = anonimizar(pl[k], personas)
         planes = {i: planes[i] for i in orden if i in planes}
         for b in pedir:
             observaciones.append({"paso": "SK-03", "regla": "cobertura",
@@ -325,16 +436,36 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
         hallazgos, planes = v["hallazgos"], v["planes"]
         observaciones += v["observaciones"]
     salidas.hallazgos_y_planes(carpeta, plan, hallazgos, planes)
+    if bd:
+        personas = bd.personas()
+        for x in verifs:  # C8
+            x["evidencia"] = anonimizar(x["evidencia"], personas)
+        salidas.seguimiento(carpeta, plan, verifs)
 
     # 3. SK-04: conclusiones
-    r = llamar("SK-04", "conclusiones", mensaje_sk04(plan, resultados, hallazgos))
+    r = llamar("SK-04", "conclusiones", mensaje_sk04(plan, resultados, hallazgos, verifs))
     if "error" in r:
         guardar_meta()
         return {"ok": False, "mensaje": f"Error: {r['error']}", "carpeta": carpeta}
-    v = verificar.sk04(r["texto"], r["finish_reason"], {h["id"] for h in hallazgos}, "SK-04")
+    v = verificar.sk04(r["texto"], r["finish_reason"],
+                       {h["id"] for h in hallazgos} | {h.get("codigo", "") for h in hallazgos} | {x["codigo"] for x in verifs}
+                       | {h["codigo"] for h in (bd.hallazgos() if bd else [])}, "SK-04")
     observaciones += v["observaciones"]
 
-    salidas.informe(carpeta, plan, resultados, hallazgos, planes, v["texto"], len(observaciones))
+    if bd:
+        ia = {"modelo": modelo, "agente": meta.get("agente_version"), "documentos": len(docs), "llamadas": n_llamada,
+              "skills": ", ".join(f"SK-{k[2:]} v{x}" for k, x in meta.get("versiones", {}).items()),
+              "temperatura": ("; ".join(f"{k}: {x}" for k, x in meta["temperatura"].items())
+                              if isinstance(meta.get("temperatura"), dict) else str(meta.get("temperatura", "la del modelo")))}
+        salidas.informe(carpeta, plan, resultados, hallazgos, planes, v["texto"], len(observaciones),
+                        verifs=verifs, comparaciones=comparaciones, ia=ia)
+        personas = bd.personas()
+        salidas.carga_bd(carpeta, plan, resultados, verifs, hallazgos, planes, versiones_vigentes(bd, docs, plan["fin"]),
+                         limpiar=lambda t: anonimizar(t, personas))
+        meta["seguimiento"] = {x["codigo"]: x["etiqueta"] for x in verifs}
+        meta["hallazgos_reabren"] = {h["codigo"]: h["reabre"] for h in hallazgos if h.get("reabre")}
+    else:
+        salidas.informe(carpeta, plan, resultados, hallazgos, planes, v["texto"], len(observaciones))
     salidas.verificacion(carpeta, observaciones, citas)
     meta["conteos"] = salidas.conteos(resultados)
     meta["hallazgos"] = {k: sum(1 for h in hallazgos if h["clasificacion"] == k) for k in "NOM"}
@@ -342,7 +473,7 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
     guardar_meta()
     return {"ok": True, "carpeta": carpeta,
             "mensaje": f"Listo: {len(resultados)} requisitos · {meta['conteos']} · hallazgos {meta['hallazgos']} · "
-                       f"{len(observaciones)} observaciones — {carpeta.relative_to(RAIZ)}"}
+                       f"{len(observaciones)} observaciones — {_rel(carpeta)}"}
 
 def main() -> int:
     ap = argparse.ArgumentParser()

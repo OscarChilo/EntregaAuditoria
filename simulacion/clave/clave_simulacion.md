@@ -6,7 +6,11 @@
 >
 > Para reducir el sesgo, los ejemplos de `skill/sk02/criterios.md` y `skill/sk03/SKILL.md` se cambiaron por ejemplos neutros que **no** coinciden con ningún vacío sembrado (una primera redacción sí coincidía con S-02, S-03, S-06 y S-09). Aun así, reglas generales como «una falta en el lugar esperable es N» o «buscar estados provisionales y datos en blanco» se escribieron conociendo la simulación.
 
-**Versión:** 1.0 · **Fecha:** 2026-10-27 · **Documentos:** `simulacion/documentos/SIM-PIMS-01` a `SIM-PIMS-14`
+**Versión:** 1.1 · **Fecha:** 2026-12-02 · **Documentos:** `simulacion/documentos/SIM-PIMS-01` a `SIM-PIMS-14`, versión vigente v3.1 (`…_v3.1_2026.md`)
+>
+> **Cambio 1.1 (paso D):** los documentos se regeneraron para que guarden relación con la historia 2019–2026 de la BD-PIMS-UNSA. Los 13 vacíos y los hallazgos esperados no cambian; varios son ahora **regresiones** de la v3.1 (S-02, S-03, S-06, S-07, S-08, S-10, S-11, S-12): la versión anterior en `documentos/historico/` sí cumplía. La historia completa y la clave del seguimiento están en `clave_historial_2019-2026.md`.
+>
+> **Sesgo adicional del agente v0.5:** SK-02 recibe el texto que cada documento perdió respecto de su versión anterior (`agente/versiones.py`). Es una técnica legítima de auditoría (ISO 19011 6.3.1; ISO/IEC 27701 7.5.2), pero facilita detectar las 8 regresiones sembradas. La medición del paso F debe informar por separado los vacíos que son regresión y los que no (S-01, S-04, S-05, S-09, S-13).
 
 ## 1. Vacíos sembrados (hallazgos esperados)
 

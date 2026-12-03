@@ -12,7 +12,7 @@ from datetime import date, timedelta
 
 RESULTADOS = ["Conforme", "N", "O", "M", "Sin evidencia"]
 CIERRE = {"SK-02": "--- FIN SK-02 ---", "SK-03": "--- FIN SK-03 ---", "SK-04": "--- FIN SK-04 ---"}
-DIAS = {"N": 60, "O": 90, "M": 120}  # plazo propuesto (metodología del equipo, plantillas/plan_accion.md)
+DIAS = {"N": 60, "O": 90, "M": 120}  # plazo propuesto (metodología del equipo, formatos_salida_agente/plan_accion.md)
 RE_ESTADO = re.compile(r"\b([ER]\d+)\s+(Respalda|Falta|Contradicho)\b", re.I)
 RE_CITA = re.compile(r"[\"“«](.+?)[\"”»]")
 RE_REF = re.compile(r"\[([A-Za-z0-9._-]+)(?:\s*§\s*([^\]]*))?\]")
@@ -328,7 +328,7 @@ def sk04(texto: str, finish: str | None, ids_hallazgos: set[str], paso: str) -> 
     obs = []
     if finish != "STOP" or CIERRE["SK-04"] not in texto:
         _obs(obs, paso, "truncamiento", f"Motivo de fin {finish}")
-    for h in sorted(set(re.findall(r"H-\d+", texto)) - ids_hallazgos):
+    for h in sorted(set(re.findall(r"\bH-\d+|HAL-\d{4}-(?:\d{3}|E\d{2})", texto)) - ids_hallazgos):
         _obs(obs, paso, "hallazgos", f"menciona {h}, que no existe")
     for m in PROHIBIDAS.finditer(texto):
         _obs(obs, paso, "afirmacion", f"expresión no permitida: «{m.group(0)}»")

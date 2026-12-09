@@ -173,11 +173,18 @@ Sin clave, la aplicación permite revisar las ejecuciones guardadas, pero no eje
 
 (coherencia de la simulación sin red: documentos SIM-PIMS, BD-PIMS-UNSA y formularios dicen lo mismo, y los vacíos sembrados siguen en su lugar. Correrla después de regenerar los datos.)
 
-> **Cuota de Gemini:** con 28 documentos y las pruebas sobre registros, cada llamada de SK-02 lleva ~47 000 a 52 000 tokens (12 llamadas, ~520 000 por auditoría). `agente/auditar.py` espera lo necesario para no pasar de 150 000 tokens estimados por minuto (el nivel gratuito admite 250 000, pero Google cuenta más tokens que la estimación); una auditoría completa tarda unos minutos más.
+```powershell
+.\.venv\Scripts\python.exe -X utf8 pruebas\prueba_verificador.py
+.\.venv\Scripts\python.exe -X utf8 pruebas\prueba_app.py
+```
+
+(La primera prueba las reglas del verificador de citas. La segunda es una prueba de humo de la interfaz con `AppTest`: acceso con contraseña, pestañas y botón «Ejecutar auditoría» con el agente simulado; no llama a Gemini.)
+
+> **Cuota de Gemini:** con 28 documentos y las pruebas sobre registros, cada llamada de SK-02 lleva ~47 000 a 52 000 tokens estimados (unas 17 llamadas con la segunda pasada y el seguimiento; Google cuenta ≈ 1 millón de tokens de entrada por auditoría). `agente/auditar.py` espera lo necesario para no pasar de 150 000 tokens estimados por minuto (el nivel gratuito admite 250 000, pero Google cuenta más tokens que la estimación); una auditoría completa tarda unos minutos más.
 
 ## Publicar en la nube
 
-Ver `docs/despliegue_nube.md` (Streamlit Community Cloud, gratuito). La clave y la contraseña de la aplicación se configuran como secretos de la plataforma.
+Ver `docs/despliegue_nube.md` (Streamlit Community Cloud, gratuito): repositorio, rama, Python 3.12, secretos y lista de comprobación. La clave y la contraseña de la aplicación se configuran como secretos de la plataforma. La aplicación se probó en un clon limpio con solo `requirements.txt` (2026-12-09).
 
 ## Cuota y datos
 

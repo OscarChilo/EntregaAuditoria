@@ -18,7 +18,9 @@ import hmac
 import io
 import json
 import os
+import re
 import shutil
+import sys
 import tempfile
 import zipfile
 from datetime import date, datetime, time as dtime, timedelta
@@ -27,6 +29,8 @@ from pathlib import Path
 import streamlit as st
 
 RAIZ = Path(__file__).resolve().parent
+if str(RAIZ) not in sys.path:  # los paquetes del proyecto se importan aunque se lance desde otra carpeta
+    sys.path.insert(0, str(RAIZ))
 DIR_RES_SK01 = RAIZ / "resultados"
 DIR_RES_AGENTE = RAIZ / "resultados_agente"
 DIR_SIMULACION = RAIZ / "simulacion" / "documentos"
@@ -42,10 +46,10 @@ st.set_page_config(page_title="Agente de Auditoría del PIMS-UNSA", page_icon="�
 def _secreto(nombre: str) -> str | None:
     if os.environ.get(nombre):
         return os.environ[nombre]
-    rutas = [RAIZ / ".streamlit" / "secrets.toml", Path.home() / ".streamlit" / "secrets.toml"]
-    if not any(r.exists() for r in rutas) and not os.environ.get("STREAMLIT_SHARING_MODE"):
-        return None  # en local sin secrets.toml: evita el aviso «No secrets found»
     try:
+        # Busca secrets.toml en todas las rutas de Streamlit (local y nube) sin el aviso «No secrets found»
+        if not st.secrets.load_if_toml_exists():
+            return None
         return st.secrets.get(nombre)
     except Exception:  # sin secrets.toml en local
         return None
@@ -79,8 +83,12 @@ from motor.evaluar import evaluar  # noqa: E402
 def carpetas(base: Path, excluir_prefijos=("seco",)) -> list[Path]:
     if not base.exists():
         return []
+    def orden(p: Path) -> str:
+        # la fecha del nombre (AAAAMMDD-HHMMSS): en un clon de git todas tienen la misma fecha de modificación
+        m = re.search(r"_(\d{8}-\d{6})_", p.name)
+        return m.group(1) if m else datetime.fromtimestamp(p.stat().st_mtime).strftime("%Y%m%d-%H%M%S")
     return sorted([p for p in base.iterdir() if p.is_dir() and not p.name.startswith(excluir_prefijos)
-                   and (p / "metadatos.json").exists()], key=lambda p: p.stat().st_mtime, reverse=True)
+                   and (p / "metadatos.json").exists()], key=orden, reverse=True)
 
 
 def zip_de(carpeta: Path) -> bytes:
@@ -203,17 +211,19 @@ with tab2:
         plan["inicio"] = str(c3.date_input("Inicio", datetime.fromisoformat(plan["inicio"])))
         plan["fin"] = str(c4.date_input("Fin (base de las fechas compromiso)", datetime.fromisoformat(plan["fin"])))
         modelo2 = selector_modelo("modelo_agente")
-        st.caption("Cada auditoría hace unas 12 solicitudes a Gemini (9 de SK-02, 1 de seguimiento de hallazgos "
-                   "anteriores, 1 de SK-03 y 1 de SK-04) y tarda unos minutos. Con las evidencias de demostración, el "
-                   "agente también lee la BD-PIMS-UNSA (hallazgos anteriores, versiones, riesgos e incidentes).")
-        if st.button("Ejecutar auditoría", disabled=not (clave and evid), type="primary"):
-            with st.status("Ejecutando el agente…", expanded=True) as estado:
-                r = auditar(plan, evid, "app", modelo2, aviso=st.write)
-                estado.update(label=r["mensaje"], state="complete" if r["ok"] else "error")
-            if r["ok"]:
-                if evid != DIR_SIMULACION:  # guardar las evidencias subidas junto a la ejecución
-                    shutil.copytree(evid, r["carpeta"] / "evidencias", dirs_exist_ok=True)
-                st.session_state["agente_ver"] = r["carpeta"].name
+        st.caption("Cada auditoría hace unas 17 solicitudes a Gemini (SK-02 por lotes, segunda pasada, seguimiento de "
+                   "hallazgos anteriores, SK-03 y SK-04) y tarda de 6 a 8 minutos: el agente espera lo necesario para "
+                   "no pasar el límite de tokens por minuto. Con las evidencias de demostración, el agente también lee "
+                   "la BD-PIMS-UNSA (hallazgos anteriores, versiones, riesgos, incidentes y registros del Anexo A).")
+        lanzar = st.button("Ejecutar auditoría", disabled=not (clave and evid), type="primary")
+    if lanzar:  # fuera del expander: st.status es un expander y Streamlit no admite anidarlos
+        with st.status("Ejecutando el agente…", expanded=True) as estado:
+            r = auditar(plan, evid, "app", modelo2, aviso=st.write)
+            estado.update(label=r["mensaje"], state="complete" if r["ok"] else "error")
+        if r["ok"]:
+            if evid != DIR_SIMULACION:  # guardar las evidencias subidas junto a la ejecución
+                shutil.copytree(evid, r["carpeta"] / "evidencias", dirs_exist_ok=True)
+            st.session_state["agente_ver"] = r["carpeta"].name
 
     ejec = carpetas(DIR_RES_AGENTE)
     nombres = [p.name for p in ejec]

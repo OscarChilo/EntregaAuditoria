@@ -9,3 +9,6 @@ __pycache__/
 docs/*.docx
 docs/*.pdf
 docs/*.png
+
+# Lotes del asistente del auditor (se generan al usarlo; contienen correos simulados)
+resultados_asistente/

@@ -1,9 +1,9 @@
 id,username,nombres,apellidos,unidad,cargo_2019_2021,cargo_desde_2022,rol_sistema,rol_pims,desde,hasta
-1,csimulado.huaman,Carlos,Simulado Huamán,OTI,Jefe de la OUIS,Jefe de la OTI,Editor,2019–2022-06: coordinador del PIMS · desde 2022-07: responsable de seguridad de la información (A.3) · miembro del comité,2019-01-02,
-2,lficticia.quispe,Lucía,Ficticia Quispe,SG-TDA,Responsable de trámite documentario,Jefa de la Unidad de Trámite Documentario y Atención al Usuario,Editor,2022-07 a 2025-03: oficial de datos personales por encargo · dueña del proceso de trámite y ARCO-P,2019-01-02,
-3,rficticia.mamani,Rosa,Ficticia Mamani,OPDP,—,Jefa de la OPDP (Oficial de Datos Personales),Administrador,Desde 2025-04: coordinadora del PIMS y oficial de datos personales · miembro del comité,2025-04-01,
+1,csimulado.huaman,Carlos,Simulado Huamán,OTI,Jefe de la OUIS,Jefe de la OTI,Editor,2019–2022-06: coordinador del PIMS y secretario técnico del CSI · desde 2022-07: responsable de seguridad de la información (A.3) · miembro del comité,2019-01-02,
+2,lficticia.quispe,Lucía,Ficticia Quispe,SG-TDA,Responsable de trámite documentario,Jefa de la Unidad de Trámite Documentario y Atención al Usuario,Editor,2022-07 a 2025-03: oficial de datos personales por encargo y secretaria técnica del CPSI · dueña del proceso de trámite y ARCO-P,2019-01-02,
+3,rficticia.mamani,Rosa,Ficticia Mamani,OPDP,—,Jefa de la OPDP (Oficial de Datos Personales),Administrador,Desde 2025-04: coordinadora del PIMS y oficial de datos personales · secretaria técnica del CPSI,2025-04-01,
 4,jsimulado.condori,Jorge,Simulado Condori,OPDP,—,Analista de protección de datos personales,Editor,Registro de actividades de tratamiento · EIPD · ARCO-P,2025-06-02,
-5,asimulada.torres,Ana,Simulada Torres,CAL,Jefa de la Oficina Universitaria de Calidad,Jefa de la Oficina de Gestión de la Calidad,Auditor,Responsable del programa de auditoría (19011 5.4),2019-01-02,
+5,asimulada.torres,Ana,Simulada Torres,CAL,Jefa de la Oficina Universitaria de Calidad,Jefa de la Oficina de Gestión de la Calidad,Auditor,Responsable del programa de auditoría (19011 5.4) · miembro del CSI hasta 2022-06,2019-01-02,
 6,mficticio.flores,Miguel,Ficticio Flores,CAL-ACR,Auditor interno líder,Auditor interno líder,Auditor,Auditor líder de las auditorías internas 2019–2025,2019-01-02,
 7,psimulada.vargas,Patricia,Simulada Vargas,CAL-ACR,Auditora interna,Auditora interna,Auditor,Auditora interna (equipo 2019–2023),2019-01-02,2023-12-31
 8,dficticio.rojas,Diego,Ficticio Rojas,CAL-ACR,—,Auditor interno,Auditor,Auditor interno (equipo desde 2024),2024-01-02,

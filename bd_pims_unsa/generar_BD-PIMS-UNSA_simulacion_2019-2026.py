@@ -381,7 +381,7 @@ def sql():
         ins("core_riskevaluation", ["id", "created_at", "updated_at", "is_deleted", "deleted_at", "risk_code", "risk_owner", "description",
                                     "controlled_probability", "controlled_score", "controlled_severity", "status", "created_by_id",
                                     "deleted_by_id", "updated_by_id", "controlled_impact", "response_strategy", "period_id"],
-            [n, ts(f), ts(f), False, None, cod, dueno_r, desc, p, p * i, severidad(p * i), est, coordinador(f), None, None, i, "M",
+            [n, ts(f), ts(f), False, None, cod, dueno_r, desc, p, p * i, severidad(p * i), est, coordinador(f), None, None, i, "M" if p * i >= 8 else "A",
              periodo[anio]])
 
     o += ["", "-- Secuencias"]

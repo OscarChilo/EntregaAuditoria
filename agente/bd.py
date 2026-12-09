@@ -16,7 +16,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 DIR_BD = RAIZ / "bd_pims_unsa"
-ORDEN_ARCHIVOS = ("esquema_y_semillas", "datos_institucionales", "simulacion_2019-2026")
+ORDEN_ARCHIVOS = ("esquema_y_semillas", "datos_institucionales", "simulacion_2019-2026", "registros_anexo_A")
 
 RE_INSERT = re.compile(r"INSERT INTO pims_unsa\.(\w+) \(([^)]*)\) VALUES \(")
 RE_COPY = re.compile(r"^COPY pims_unsa\.(\w+) \(([^)]*)\) FROM stdin;$", re.M)
@@ -70,6 +70,9 @@ def _valores(sql: str, i: int) -> tuple[list, int]:
                     i = k + 1
                     break
             vals.append("".join(partes))
+            cast = re.match(r"::\w+(\[\])?", sql[i:])  # p. ej., '[...]'::jsonb: se conserva el texto
+            if cast:
+                i += cast.end()
         elif c == "(":  # subconsulta (p. ej., permisos): no se interpreta
             prof, j = 0, i
             while True:

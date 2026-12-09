@@ -16,11 +16,14 @@ Los agentes del PIMS trabajan sobre los documentos **y** sobre los registros de 
 
 **Referencia (no es de la UNSA):** `InformeInformacion/GESTITEL_Referencia_BD_PIMS/` contiene el volcado original, los Anexos 01–06 y la guía de qué tablas lee y escribe el agente.
 
-| `simulacion_2019_2026_datos.py` | **Paso D. Historia 2019–2026** (única fuente): 11 auditorías, hallazgos con continuidad entre años, versiones de los 14 documentos, incidentes, capacitaciones y riesgos | v1.0 (falta el visto bueno del equipo) |
-| `generar_BD-PIMS-UNSA_simulacion_2019-2026.py` → `BD-PIMS-UNSA_simulacion_2019-2026_PostgreSQL.sql` | Valida la historia (C1–C8, versiones citadas, imparcialidad) y genera el `.sql` y `simulacion/clave/clave_historial_2019-2026.md` | Generado: no editar a mano. Probado en PostgreSQL 16 (2026-12-02): 11 auditorías, 71 ítems, 26 hallazgos, 85 versiones, 19 incidentes, 15 capacitaciones, 19 riesgos |
+| `simulacion_2019_2026_datos.py` | **Paso D. Historia 2019–2026** (única fuente): 11 auditorías, hallazgos con continuidad entre años, versiones de los 33 documentos, incidentes, capacitaciones y riesgos | v1.0 (falta el visto bueno del equipo) |
+| `generar_BD-PIMS-UNSA_simulacion_2019-2026.py` → `BD-PIMS-UNSA_simulacion_2019-2026_PostgreSQL.sql` | Valida la historia (C1–C8, versiones citadas, imparcialidad) y genera el `.sql` y `simulacion/clave/clave_historial_2019-2026.md` | Generado: no editar a mano. Probado en PostgreSQL 16 (2026-12-02): 11 auditorías, 71 ítems, 26 hallazgos, 190 versiones (33 documentos; vuelto a probar el 2026-12-09), 19 incidentes, 15 capacitaciones, 37 riesgos (24 del periodo 2026) |
 
-**Orden de carga:** esquema → datos institucionales → simulación 2019–2026.
+| `registros_anexo_a_datos.py` | **Bloque 3 de formularios (2026-12-09).** Registros del Anexo A (única fuente, también de SIM-PIMS-21 a 28): 10 activos de datos personales, sus EIPD, 12 transferencias y divulgaciones, 54 consentimientos, 125 solicitudes ARCO-P (2022–2026, coherentes con OBJ-1), encargados, avisos y eliminaciones. Titulares solo con datos de relleno | v1.0 (falta el visto bueno del equipo) |
+| `generar_BD-PIMS-UNSA_registros_anexo_A.py` → `BD-PIMS-UNSA_registros_anexo_A_PostgreSQL.sql` | Llena `core_asset`, `core_personaldataimpactassessment`, `core_personaldataoperation`, `core_consent`(+`history`) y `core_arcorequest`(+`history`), que estaban vacías | Generado: no editar a mano. Probado en PostgreSQL 16 (2026-12-09): 0 errores |
 
-**Documentos de cada versión (paso D, segunda parte):** `simulacion/generar_documentos_SIM-PIMS_2019-2026.py` lee este mismo módulo de datos y escribe las 85 versiones que figuran en `core_documentversion.file` (14 vigentes v3.1 en `simulacion/documentos/`, 71 anteriores en `simulacion/documentos/historico/`).
+**Orden de carga:** esquema → datos institucionales → simulación 2019–2026 → registros del Anexo A.
+
+**Documentos de cada versión (paso D, segunda parte):** `simulacion/generar_documentos_SIM-PIMS_2019-2026.py` lee este mismo módulo de datos y escribe las 190 versiones que figuran en `core_documentversion.file` (33 vigentes en `simulacion/documentos/`, 157 anteriores en `simulacion/documentos/historico/`).
 
 **Lector para el agente (paso E):** `agente/bd.py` lee estos volcados SQL sin PostgreSQL (sentencias INSERT y bloques COPY). No lee `simulacion_2019_2026_datos.py`, que contiene los resultados esperados, ni la clave. El agente escribe sus resultados en `resultados_agente/…/carga_BD-PIMS-UNSA.sql`, que se carga encima de las tres capas (probado en PostgreSQL 16 el 2026-12-02 con respuestas simuladas).

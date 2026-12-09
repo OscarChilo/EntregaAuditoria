@@ -314,7 +314,8 @@ def sql():
              d["responsable"], autor(vs[0][1]), None, autor(ultima[1]), ts(aprobada[1], "12:00:00"), aprob])
         for v, f, resumen in vs:
             idv += 1
-            carpeta = "simulacion/documentos/" if v == ultima[0] else "simulacion/documentos/historico/"
+            raiz = "simulacion/registros/" if d.get("carpeta") == "registros" else "simulacion/documentos/"
+            carpeta = raiz if v == ultima[0] else raiz + "historico/"
             archivo = f"{carpeta}{d['codigo']}_{d['slug']}_v{corta(v)}_{f[:4]}.md"
             ins("core_documentversion", ["id", "created_at", "updated_at", "is_deleted", "deleted_at", "version", "file", "change_summary",
                                          "created_by_id", "updated_by_id", "deleted_by_id", "document_id"],

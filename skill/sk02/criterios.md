@@ -7,6 +7,7 @@ Metodología del equipo. Los requisitos vienen de ISO/IEC 27701:2025; la forma d
 - Un texto de un documento entregado que trata **el mismo elemento** del requisito.
 - Un encabezado o metadato del documento (fecha, versión, estado, aprobación) también es evidencia sobre ese documento.
 - Una tabla es evidencia de lo que dice cada celda, fila por fila.
+- Una prueba sobre registros (`<<<REGISTRO RG-NN>>>`, §8) es evidencia de **operación**: muestra lo que los registros contienen, no lo que los documentos dicen.
 
 ## 2. Prueba de pertinencia
 
@@ -66,3 +67,14 @@ Algunas auditorías traen un bloque `<<<CAMBIOS RESPECTO DE LA VERSIÓN ANTERIOR
 - Ese texto **no es evidencia vigente**: no lo cites como «Respalda» ni como «Contradicho». Las citas salen solo de los documentos vigentes.
 - Úsalo para reconocer **regresiones**: si un elemento está en **Falta** o **Contradicho** y la versión anterior sí lo trataba, termina el hallazgo propuesto con «(regresión: la v{{versión anterior}} lo incluía)».
 - Un cambio no es un hallazgo por sí mismo: solo importa si deja sin cubrir un elemento del requisito.
+
+## 8. Pruebas sobre registros (evidencia de operación)
+
+Algunas auditorías traen bloques `<<<REGISTRO RG-NN>>>`: consultas a la base de datos del PIMS preparadas sin IA sobre la población completa de un registro (consentimientos, evaluaciones de impacto, solicitudes de los titulares, transferencias, inventario). Traen la consulta aplicada, la población, el resultado y las excepciones.
+
+- Son evidencia como un documento: cítalas con su código y texto literal, p. ej., `[RG-01] "C-005"`.
+- Los conteos, plazos y excepciones **ya están calculados**: úsalos tal como vienen; no los recalcules ni los completes.
+- Un documento describe el diseño (qué debe hacerse); la prueba muestra la operación (qué se hizo). Si el documento respalda un elemento y la prueba muestra excepciones sobre ese mismo elemento, el elemento queda **Contradicho** por esas excepciones (cítalas).
+- «Sin excepciones en la población revisada» respalda la operación del elemento que la consulta comprueba, y nada más.
+- Una excepción que coincide con una situación conocida y en curso que los documentos ya tratan (p. ej., un hallazgo anterior con acción en plazo) se menciona en la evidencia; el hallazgo propuesto lo dice expresamente.
+

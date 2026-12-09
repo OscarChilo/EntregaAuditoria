@@ -38,8 +38,8 @@ Registrar cada solicitud ARCO-P desde su recepción hasta la respuesta (controle
 | ARCO-2025-0007 | 2025-03-11 | Correo | Acceso | Admisión | 2025-03-25 | 10 | Atendida | Se informó al titular qué datos se tratan y con qué finalidad |
 | ARCO-2025-0008 | 2025-03-21 | Presencial | Rectificación | Bolsa de trabajo | 2025-04-09 | 13 (ampliación comunicada al titular) | Atendida | Datos corregidos en el sistema |
 | ARCO-2025-0009 | 2025-03-23 | Formulario web | Rectificación | Gestión de personal | 2025-03-31 | 6 | Atendida | Datos corregidos en el sistema |
-| ARCO-2025-0010 | 2025-04-09 | Correo | Cancelación | Bienestar universitario | 2025-04-22 | 9 | Atendida | Datos suprimidos (salvo los de conservación legal) |
-| ARCO-2025-0011 | 2025-04-04 | Formulario web | Oposición | Matrícula y registro académico | 2025-04-17 | 9 | Atendida | Se dejó de tratar los datos para la finalidad objetada |
+| ARCO-2025-0010 | 2025-04-09 | Correo | Cancelación | Bienestar universitario | 2025-04-24 | 9 | Atendida | Datos suprimidos (salvo los de conservación legal) |
+| ARCO-2025-0011 | 2025-04-04 | Formulario web | Oposición | Matrícula y registro académico | 2025-04-21 | 9 | Atendida | Se dejó de tratar los datos para la finalidad objetada |
 | ARCO-2025-0012 | 2025-05-11 | Correo | Acceso | Admisión | 2025-05-15 | 4 | Atendida | Se informó al titular qué datos se tratan y con qué finalidad |
 | ARCO-2025-0013 | 2025-05-06 | Presencial | Portabilidad | Bolsa de trabajo | 2025-05-19 | 9 | Atendida | Datos transmitidos a la institución indicada por el titular |
 | ARCO-2025-0014 | 2025-05-06 | Formulario web | Rectificación | Gestión de personal | 2025-05-16 | 8 | Atendida | Datos corregidos en el sistema |

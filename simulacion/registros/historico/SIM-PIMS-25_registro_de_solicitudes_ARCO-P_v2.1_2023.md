@@ -46,7 +46,7 @@ Registrar cada solicitud ARCO-P desde su recepción hasta la respuesta (controle
 | ARCO-2023-0003 | 2023-02-14 | Presencial | Oposición | Matrícula y registro académico | 2023-02-20 | 4 | Atendida | Se dejó de tratar los datos para la finalidad objetada |
 | ARCO-2023-0004 | 2023-02-03 | Formulario web | Acceso | Admisión | 2023-02-16 | 9 | Atendida | Se informó al titular qué datos se tratan y con qué finalidad |
 | ARCO-2023-0005 | 2023-03-14 | Correo | Portabilidad | Bolsa de trabajo | 2023-03-27 | 9 | Atendida | Datos transmitidos a la institución indicada por el titular |
-| ARCO-2023-0006 | 2023-04-03 | Formulario web | Rectificación | Gestión de personal | 2023-04-20 | 13 (ampliación comunicada al titular) | Atendida | Datos corregidos en el sistema |
+| ARCO-2023-0006 | 2023-04-03 | Formulario web | Rectificación | Gestión de personal | 2023-04-24 | 13 (ampliación comunicada al titular) | Atendida | Datos corregidos en el sistema |
 | ARCO-2023-0007 | 2023-04-17 | Correo | Acceso | Bienestar universitario | 2023-04-25 | 6 | Atendida | Se informó al titular qué datos se tratan y con qué finalidad |
 | ARCO-2023-0008 | 2023-05-05 | Presencial | Acceso | Matrícula y registro académico | 2023-05-18 | 9 | Atendida | Se informó al titular qué datos se tratan y con qué finalidad |
 | ARCO-2023-0009 | 2023-05-18 | Formulario web | Acceso | Admisión | 2023-05-30 | 8 | Atendida | Se informó al titular qué datos se tratan y con qué finalidad |

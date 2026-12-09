@@ -186,7 +186,7 @@ with tab2:
     st.subheader("Agente de evidencias y auditoría")
     with st.expander("▶ Ejecutar una auditoría nueva", expanded=False):
         plan = json.loads(PLAN_SIMULACION.read_text(encoding="utf-8"))
-        origen2 = st.radio("Evidencias", ["Evidencias de demostración (33 documentos simulados)", "Subir documentos"],
+        origen2 = st.radio("Evidencias", ["Evidencias de demostración (28 documentos simulados + registros de la BD)", "Subir documentos"],
                            horizontal=True)
         evid = DIR_SIMULACION
         if origen2 == "Subir documentos":
@@ -235,7 +235,8 @@ with tab2:
         m[5].metric("Con alerta", sum(f.get("Alerta del verificador", "—") != "—" for f in filas))
 
         extra = [(n, a) for n, a in (("Seguimiento", "seguimiento.md"), ("Cambios entre versiones", "comparacion_versiones.md"),
-                                    ("Programa plurianual", "programa_auditoria.md")) if (c / a).exists()]
+                                    ("Programa plurianual", "programa_auditoria.md"),
+                                    ("Pruebas sobre registros", "pruebas_registros.md")) if (c / a).exists()]
         sub1, sub2, sub3, *sub_extra = st.tabs(["Lista de verificación", "Hallazgos y revisión", "Planes de acción"]
                                                + [n for n, _ in extra])
         for t, (_, a) in zip(sub_extra, extra):  # agente v0.5: BD-PIMS-UNSA

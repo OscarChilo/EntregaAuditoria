@@ -5,6 +5,8 @@ Salida:
   simulacion/documentos/SIM-PIMS-nn_<tema>_v3.1_2026.md          versión vigente (la que audita AUD-2026-001)
   simulacion/documentos/historico/SIM-PIMS-nn_<tema>_vX.Y_AAAA.md  versiones anteriores
   simulacion/documentos/historico/INDICE_versiones_vigentes_por_anio.md
+  simulacion/registros/[historico/]SIM-PIMS-nn_…   exportaciones de tablas de la BD (SIM-PIMS-21, 22, 25, 27 y 28): el
+                                                   agente no las lee como documentos; audita esos registros con consultas a la BD
 Las rutas coinciden con core_documentversion.file de la BD-PIMS-UNSA.
 
 Reglas:
@@ -26,6 +28,8 @@ import simulacion_2019_2026_datos as D  # noqa: E402
 
 DOCS = AQUI / "documentos"
 HIST = DOCS / "historico"
+REGS = AQUI / "registros"
+REGS_HIST = REGS / "historico"
 ROTULO = ("> **DOCUMENTO SINTÉTICO — SIMULACIÓN ACADÉMICA.** Elaborado para el TIF de Auditoría de Sistemas (UNSA, 2026-B). "
           "No es un documento oficial de la Universidad Nacional de San Agustín de Arequipa. Unidades, personas, cargos, "
           "correos y cifras son ficticios.")
@@ -2191,6 +2195,7 @@ def nombre(d, v, f):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     HIST.mkdir(parents=True, exist_ok=True)
+    REGS_HIST.mkdir(parents=True, exist_ok=True)
     escritos = []
     for d in D.DOCUMENTOS:
         ultima = d["versiones"][-1][0]
@@ -2201,7 +2206,8 @@ def main():
             texto = f"# {titulo}\n\n{ROTULO}\n\n{encabezado(d, v, f, c)}\n\n{cuerpo.rstrip()}\n"
             if f >= "2020-07-10":
                 texto += historial(d, v)
-            destino = (DOCS if v == ultima else HIST) / nombre(d, v, f)
+            vig, ant = (REGS, REGS_HIST) if d.get("carpeta") == "registros" else (DOCS, HIST)
+            destino = (vig if v == ultima else ant) / nombre(d, v, f)
             destino.write_text(texto, encoding="utf-8", newline="\n")
             escritos.append(destino)
     # Índice: versión vigente de cada documento al inicio de cada auditoría interna
@@ -2218,7 +2224,8 @@ def main():
               + tabla(["Documento"] + [a["codigo"] for a in internas], filas) + "\n")
     (HIST / "INDICE_versiones_vigentes_por_anio.md").write_text(indice, encoding="utf-8", newline="\n")
     print(f"{len(escritos)} documentos: {sum(1 for p in escritos if p.parent == DOCS)} vigentes en documentos/, "
-          f"{sum(1 for p in escritos if p.parent == HIST)} en documentos/historico/ + índice")
+          f"{sum(1 for p in escritos if p.parent == HIST)} en documentos/historico/ + índice; "
+          f"{sum(1 for p in escritos if p.parent in (REGS, REGS_HIST))} exportaciones de la BD en registros/")
 
 
 if __name__ == "__main__":

@@ -154,10 +154,23 @@ def carga_bd(carpeta: Path, plan: dict, resultados: list[dict], verifs: list[dic
     (carpeta / "carga_BD-PIMS-UNSA.sql").write_text("\n".join(l), encoding="utf-8")
 
 
+def pruebas_registros(carpeta: Path, plan: dict, pruebas: list[dict]) -> None:
+    """pruebas_registros.csv (resumen) y pruebas_registros.md (detalle que recibió el modelo). Agente v0.7."""
+    _csv(carpeta / "pruebas_registros.csv",
+         ["Código", "Prueba", "Tabla de la BD", "Requisitos", "Consulta", "Población", "Excepciones", "Resultado"],
+         [[p["codigo"], p["titulo"], p["tabla"], ", ".join(p["requisitos"]), p["consulta"], p["poblacion"],
+           ", ".join(p["excepciones"]) or "—", p["resultado"]] for p in pruebas])
+    (carpeta / "pruebas_registros.md").write_text(
+        f"# Pruebas sobre registros — {plan['codigo']}\n\nPreparadas sin IA por `agente/registros.py` a partir de la "
+        "BD-PIMS-UNSA. Solo códigos, fechas, cargos y conteos: ningún dato personal de los titulares.\n\n"
+        + "\n\n---\n\n".join(p["texto"].strip() for p in pruebas) + "\n", encoding="utf-8")
+
+
 def informe(carpeta: Path, plan: dict, resultados: list[dict], hallazgos: list[dict], planes: dict,
             conclusiones: str, n_obs: int, verifs: list[dict] | None = None, comparaciones: list[dict] | None = None,
-            ia: dict | None = None) -> None:
-    """verifs, comparaciones e ia: agente v0.5 (seguimiento, comparación entre versiones y uso de IA, 42001)."""
+            ia: dict | None = None, pruebas: list[dict] | None = None) -> None:
+    """verifs, comparaciones e ia: agente v0.5 (seguimiento, comparación entre versiones y uso de IA, 42001).
+    pruebas: agente v0.7 (pruebas sobre registros de la BD)."""
     c = conteos(resultados)
     cl = {k: sum(1 for h in hallazgos if h["clasificacion"] == k) for k in "NOM"}
     num = iter(range(1, 30))
@@ -174,7 +187,10 @@ def informe(carpeta: Path, plan: dict, resultados: list[dict], hallazgos: list[d
          "Revisión documental de las evidencias entregadas, con apoyo del agente de IA (skills SK-02 a SK-04, "
          "modelo de Gemini). El agente propuso los resultados; el equipo auditor los revisa."
          + (" Además: seguimiento de los hallazgos anteriores registrados en la BD-PIMS-UNSA y comparación de cada "
-            "documento con su versión anterior." if verifs is not None else ""), "",
+            "documento con su versión anterior." if verifs is not None else "")
+         + (" Los registros (consentimientos, EIPD, ARCO-P, transferencias e inventario) se probaron con consultas "
+            "a la BD-PIMS-UNSA sobre la población completa (ISO 19011 6.4.7); el modelo recibió solo el resultado, "
+            "sin datos personales." if pruebas else ""), "",
          f"## {next(num)}. Resumen de resultados", "", "| Resultado | Cantidad |", "|---|---|",
          f"| Requisitos verificados | {len(resultados)} |", f"| Conformes | {c['Conforme']} |",
          f"| Ítems con resultado N / O / M | {c['N']} / {c['O']} / {c['M']} |",
@@ -197,6 +213,13 @@ def informe(carpeta: Path, plan: dict, resultados: list[dict], hallazgos: list[d
           _tabla(["Hallazgo", "Acción correctiva", "Responsable", "Fecha compromiso", "Verificación de eficacia"],
                  [[{h["id"]: _cod(h) for h in hallazgos}.get(p["id"], p["id"]), p["accion"], p["responsable"], p["fecha"],
                    p["eficacia"]] for p in planes.values()]), ""]
+    if pruebas:
+        l += [f"## {next(num)}. Pruebas sobre registros (sin IA)", "",
+              f"Corte de los registros: {pruebas[0]['corte']}. Detalle en "
+              "`pruebas_registros.md` y `pruebas_registros.csv`.", "",
+              _tabla(["Prueba", "Requisitos", "Población", "Resultado"],
+                     [[f"{p['codigo']} {p['titulo'].removeprefix('Prueba sobre registros: ')}", ", ".join(p["requisitos"]),
+                       p["poblacion"], p["resultado"]] for p in pruebas]), ""]
     if comparaciones:
         l += [f"## {next(num)}. Cambios respecto de la versión anterior", "",
               "Comparación automática (sin IA); detalle en `comparacion_versiones.md`. Los hallazgos marcados "
@@ -209,7 +232,7 @@ def informe(carpeta: Path, plan: dict, resultados: list[dict], hallazgos: list[d
         l += [f"## {next(num)}. Uso de inteligencia artificial en esta auditoría (ISO/IEC 42001:2023)", "",
               "| Control de ISO/IEC 42001 (Tabla A.1) | Cómo se cumple en esta ejecución |", "|---|---|",
               f"| A.4.4 Recursos de herramientas | Modelo {ia['modelo']}; agente v{ia['agente']}; skills {ia['skills']}; temperatura {ia['temperatura']} |",
-              f"| A.7.5 Procedencia de los datos | Evidencias: {ia['documentos']} documentos vigentes; registros de la BD-PIMS-UNSA (volcados SQL de `bd_pims_unsa/`). El agente no lee la clave de la simulación |",
+              f"| A.7.5 Procedencia de los datos | Evidencias: {ia['documentos']} documentos vigentes; registros de la BD-PIMS-UNSA (volcados SQL de `bd_pims_unsa/`)" + (f", con {ia['registros']} pruebas sobre registros preparadas sin IA" if ia.get('registros') else "") + ". El agente no lee la clave de la simulación |",
               f"| A.6.2.4 Verificación y validación | Verificador automático de citas, coherencia y cobertura: {n_obs} observaciones. La medición contra la clave se hace aparte (paso F) |",
               f"| A.6.2.8 Registro de eventos | {ia['llamadas']} llamadas al modelo; lo enviado y cada respuesta quedan en `llamadas/` y `metadatos.json` |",
               "| A.9.4 Uso previsto | El agente **propone**; el equipo auditor revisa y aprueba. No certifica ni reemplaza entrevistas ni pruebas en campo |",

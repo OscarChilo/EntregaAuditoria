@@ -14,6 +14,7 @@ Cada documento lleva el rótulo **«DOCUMENTO SINTÉTICO — SIMULACIÓN ACADÉM
 | `documentos/SIM-PIMS-nn_…_v3.1_2026.md` | Las 14 versiones **vigentes** (v3.1, 2026): la evidencia que audita AUD-2026-001 |
 | `documentos/historico/` | Las 71 versiones anteriores (2019–2025), `…_vX.Y_AAAA.md`, y `INDICE_versiones_vigentes_por_anio.md` |
 | `generar_documentos_SIM-PIMS_2019-2026.py` | Genera las 190 versiones (33 documentos; SIM-PIMS-29 a 33 del bloque 4, gestión del PIMS; SIM-PIMS-15 a 20 agregados el 2026-12-09, bloques 1 y 2 de formularios; SIM-PIMS-21 a 28, registros del Anexo A, en el bloque 3 desde `bd_pims_unsa/registros_anexo_a_datos.py`). Lee `bd_pims_unsa/simulacion_2019_2026_datos.py`, la misma fuente que la BD-PIMS-UNSA, de modo que cada versión coincide con `core_documentversion` y con los hallazgos y las acciones de cada año |
+| `registros/` | Exportaciones de tablas de la BD-PIMS-UNSA (SIM-PIMS-21, 22, 25, 27 y 28, con su `historico/`): formularios poblados de demostración. **El agente no las lee como evidencia documental**: audita esos registros con consultas a la BD (`agente/registros.py`) |
 | `plan_AUD-2026-001.json` | Plan de la auditoría 2026 que la app carga por defecto (alcance según SIM-PIMS-01 v3.1, auditor líder según SIM-PIMS-12 v3.1) |
 | `clave/` | Vacíos sembrados y clave de la historia. **No se envía al modelo** y el agente se niega a leerla |
 

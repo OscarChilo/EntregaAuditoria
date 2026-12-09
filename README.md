@@ -54,6 +54,23 @@ Cuando el código de la auditoría del plan está registrado en la BD-PIMS-UNSA 
 
 Salidas nuevas de cada ejecución: `seguimiento.md/.csv`, `comparacion_versiones.md`, `programa_auditoria.md` y `carga_BD-PIMS-UNSA.sql` (se carga después de la revisión del equipo, encima de las tres capas de `bd_pims_unsa/`).
 
+## Agente v0.7: pruebas sobre registros
+
+Los registros operativos (consentimientos, EIPD, solicitudes ARCO-P, transferencias y divulgaciones, inventario de activos) se auditan como lo haría un auditor: con consultas a la BD-PIMS-UNSA sobre la población completa y una lista de excepciones (ISO 19011:2026 6.4.7 y Anexo A.6). `agente/registros.py` prepara las pruebas **RG-01 a RG-08 sin IA**; cada lote de SK-02 recibe solo las pruebas de sus requisitos, como bloques `<<<REGISTRO RG-NN>>>` citables igual que un documento (`skill/sk02/criterios.md` §8).
+
+| Prueba | Requisitos | Qué comprueba |
+|---|---|---|
+| RG-01 | A.1.2.4 · A.1.2.5 | Consentimientos vigentes con evidencia del otorgamiento |
+| RG-02 | A.1.3.5 | Retiros con fecha, motivo y evento en el historial |
+| RG-03 | A.1.2.6 | EIPD de cada activo: fecha, conclusión, riesgo residual aceptable y revisión no vencida |
+| RG-04 | A.1.2.2 · A.1.2.9 | Inventario de activos frente a las filas del RAT de los documentos |
+| RG-05 | A.1.4.8 · A.1.4.9 | Plazo de conservación y método de eliminación por activo |
+| RG-06 | A.1.5.2 · A.1.5.3 | Base documentada de los flujos y operaciones transfronterizos |
+| RG-07 | A.1.5.4 · A.1.5.5 | Transferencias y divulgaciones completas; anulaciones con motivo |
+| RG-08 | A.1.3.7 · A.1.3.9 · A.1.3.10 · 9.1 | Plazo de las solicitudes ARCO-P en días hábiles (feriados nacionales, Semana Santa incluida), indicador recalculado y notas de las respuestas de acceso |
+
+El modelo recibe solo códigos, fechas, cargos y conteos: **ningún nombre, correo ni documento de identidad de los titulares**. Corte de los registros: `corte_registros` del plan (por defecto, su fecha de inicio). Por eso las exportaciones de esas tablas (SIM-PIMS-21, 22, 25, 27 y 28) están en `simulacion/registros/` y no en la carpeta de evidencias; SIM-PIMS-23, 24 y 26 siguen como documentos porque la BD no tiene tablas de encargados, avisos ni eliminaciones. Salidas: `pruebas_registros.md/.csv` y una sección del informe. Las ejecuciones anteriores se reprocesan sin este paso.
+
 ## Agente v0.6: asistente del auditor
 
 Plan y criterios: `docs/plan_asistente_auditor.md`. Trabaja sobre una ejecución v0.5 (con `seguimiento.csv`) y la BD-PIMS-UNSA. Es distinto de `asistente/`, que guarda la identidad del asistente conversacional del paso 3 del curso.
@@ -147,7 +164,7 @@ Sin clave, la aplicación permite revisar las ejecuciones guardadas, pero no eje
 
 (coherencia de la simulación sin red: documentos SIM-PIMS, BD-PIMS-UNSA y formularios dicen lo mismo, y los vacíos sembrados siguen en su lugar. Correrla después de regenerar los datos.)
 
-> **Cuota de Gemini:** con 33 documentos cada llamada de SK-02 lleva ~56 000 tokens (12 llamadas, ~610 000 por auditoría). `agente/auditar.py` espera lo necesario para no pasar de 200 000 tokens por minuto (el nivel gratuito admite 250 000); una auditoría completa tarda unos minutos más.
+> **Cuota de Gemini:** con 28 documentos y las pruebas sobre registros, cada llamada de SK-02 lleva ~47 000 a 52 000 tokens (12 llamadas, ~520 000 por auditoría). `agente/auditar.py` espera lo necesario para no pasar de 200 000 tokens por minuto (el nivel gratuito admite 250 000); una auditoría completa tarda unos minutos más.
 
 ## Publicar en la nube
 

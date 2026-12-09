@@ -218,11 +218,21 @@ _DERECHOS = "AARRCOAPRA"
 FERIADOS = {"01-01", "05-01", "06-07", "06-29", "07-23", "07-28", "07-29", "08-06", "08-30", "10-08", "11-01", "12-08", "12-09", "12-25"}
 
 
+def _semana_santa(anio):
+    """Jueves y Viernes Santo (feriados nacionales), a partir del domingo de Pascua (algoritmo de Gauss/Meeus)."""
+    a, b, c = anio % 19, anio // 100, anio % 100
+    h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    l = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7  # noqa: E741
+    m = (a + 11 * h + 22 * l) // 451
+    pascua = date(anio, (h + l - 7 * m + 114) // 31, (h + l - 7 * m + 114) % 31 + 1)
+    return {pascua - timedelta(days=3), pascua - timedelta(days=2)}
+
+
 def _habil(d, n):
-    """Suma n días hábiles: sin sábados, domingos ni feriados nacionales fijos (simplificación)."""
+    """Suma n días hábiles: sin sábados, domingos, feriados nacionales fijos ni Jueves y Viernes Santo."""
     while n:
         d += timedelta(days=1)
-        if d.weekday() < 5 and d.strftime("%m-%d") not in FERIADOS:
+        if d.weekday() < 5 and d.strftime("%m-%d") not in FERIADOS and d not in _semana_santa(d.year):
             n -= 1
     return d
 

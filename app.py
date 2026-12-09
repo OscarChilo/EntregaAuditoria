@@ -4,7 +4,9 @@ Pestañas:
   1. Evaluar política (SK-01)  — una solicitud a Gemini por evaluación
   2. Auditoría (agente)        — SK-02 a SK-04, unas 12 solicitudes por auditoría; revisión humana de hallazgos
   3. Chat                      — preguntas sobre una ejecución guardada; una solicitud por pregunta
-  4. Acerca de
+  4. Asistente del auditor     — citaciones, recordatorios, solicitudes de evidencia, entrevistas y consultas;
+                                 de 1 a 5 solicitudes por pedido; nada se envía sin aprobación (v0.6)
+  5. Acerca de
 
 Ejecutar en local:  .\\.venv\\Scripts\\python.exe -m streamlit run app.py
 La clave se lee de GEMINI_API_KEY (variable de entorno o, en la nube, secretos de Streamlit).
@@ -19,7 +21,7 @@ import os
 import shutil
 import tempfile
 import zipfile
-from datetime import datetime
+from datetime import date, datetime, time as dtime, timedelta
 from pathlib import Path
 
 import streamlit as st
@@ -63,8 +65,11 @@ if password and not st.session_state.get("autenticado"):
         st.error("Contraseña incorrecta.")
     st.stop()
 
-from agente import chat, medir  # noqa: E402
+from agente import asistente, chat, medir  # noqa: E402
+from agente.asistente_datos import NOMBRE_GRUPO, Contexto  # noqa: E402
 from agente.auditar import auditar  # noqa: E402
+from agente.bd import BD  # noqa: E402
+from conexion import correo  # noqa: E402
 from conexion.config import MODELOS, MODELO_ACTIVO  # noqa: E402
 from motor.evaluar import evaluar  # noqa: E402
 
@@ -123,7 +128,8 @@ if not clave:
     st.warning("No hay clave de Gemini (GEMINI_API_KEY). Puede revisar ejecuciones guardadas, pero no ejecutar "
                "evaluaciones nuevas ni usar el chat.")
 
-tab1, tab2, tab3, tab4 = st.tabs(["📄 Evaluar política", "🔎 Auditoría", "💬 Chat", "ℹ️ Acerca de"])
+tab1, tab2, tab3, tab5, tab4 = st.tabs(["📄 Evaluar política", "🔎 Auditoría", "💬 Chat", "🤝 Asistente",
+                                        "ℹ️ Acerca de"])
 
 # ---------- 1. SK-01 ----------
 
@@ -325,7 +331,249 @@ with tab3:
             hist.append({"rol": "Asistente", "texto": r["texto"], "avisos": r["avisos"]})
             st.rerun()
 
-# ---------- 4. Acerca de ----------
+# ---------- 4. Asistente del auditor (v0.6) ----------
+
+@st.cache_resource
+def bd_pims() -> BD:
+    return BD()
+
+
+EJEMPLOS_ASISTENTE = """
+- Cita a los implicados para mañana a las 10:00 en la Oficina de Gestión de la Calidad; que traigan la evidencia de sus planes de acción.
+- Cita solo a los que fallaron el viernes a las 3 pm en la sala de reuniones del Rectorado.
+- Recuérdales a los responsables los planes de acción que vencen en los próximos 60 días.
+- Pide la evidencia que falta, con plazo hasta el 18 de diciembre.
+- Prepárame las entrevistas de los implicados.
+- ¿Qué acciones están vencidas y quién es responsable?
+- Convoca la reunión de cierre el lunes a las 9:00 en la sala de reuniones del Rectorado.
+- Manda las no conformidades a Acciones Correctivas.
+- Prepárame un resumen para el Rector.
+- Revisa las respuestas de los implicados.
+- Revisa la competencia e imparcialidad del equipo auditor.
+"""
+
+with tab5:
+    st.subheader("Asistente del auditor")
+    st.caption("Pídale tareas de la auditoría en lenguaje natural. El asistente obtiene los destinatarios y sus "
+               "hallazgos de la BD-PIMS-UNSA (no los inventa), redacta un correo distinto según la situación de cada "
+               "persona y **no envía nada sin su aprobación**. Solo acepta direcciones "
+               f"@{correo.DOMINIO_PERMITIDO}; los correos se guardan como .eml"
+               + (" y se entregan a Mailpit (http://localhost:8025)." if correo.smtp_disponible() else
+                  " (Mailpit no está activo: ver README)."))
+    ejecs = {p.name: p for p in carpetas(DIR_RES_AGENTE) if (p / "seguimiento.csv").exists()}
+    if not ejecs:
+        st.info("Se necesita una ejecución del agente v0.5 o posterior (con seguimiento de hallazgos).")
+    else:
+        a1, a2, a3 = st.columns([2, 1, 1])
+        sel_a = a1.selectbox("Ejecución de la auditoría", list(ejecs), key="asis_ej")
+        firmante = a2.text_input("Su nombre (firma los correos)", key="asis_firmante")
+        cargo_f = a3.text_input("Su cargo", value="Auditor(a) interno(a)", key="asis_cargo")
+        b1, b2 = st.columns([2, 1])
+        with b1:
+            modelo_a = selector_modelo("modelo_asis")
+        usar_ia = b2.toggle("Usar Gemini", value=bool(clave), disabled=not clave,
+                            help="Sin Gemini, la instrucción se interpreta con reglas y los correos usan los textos "
+                                 "de respaldo de cada plantilla.")
+        llm = asistente.Gemini() if usar_ia else None
+        asign = st.session_state.setdefault(f"asis_asign_{sel_a}", {})
+        ctx_a = Contexto(ejecs[sel_a], bd=bd_pims(), asignaciones=asign)
+        hoy = date.today()
+        with st.expander("Ejemplos de instrucciones"):
+            st.markdown(EJEMPLOS_ASISTENTE)
+        instr = st.text_area("Instrucción", key="asis_instr", height=80,
+                             placeholder="Cita a los implicados para mañana a las 10:00 en la Oficina de Gestión de la "
+                                         "Calidad; que traigan la evidencia de sus planes de acción")
+        if st.button("Interpretar", disabled=not instr.strip()):
+            with st.spinner("Interpretando…"):
+                st.session_state["asis_interp"] = asistente.interpretar(instr, ctx_a, hoy, modelo_a, llm)
+            st.session_state.pop("asis_lote", None)
+        it = st.session_state.get("asis_interp")
+        if it:
+            nombres_acc = {"citar_implicados": "Citar a los implicados", "recordar_planes": "Recordar planes de acción",
+                           "pedir_evidencia": "Pedir evidencia faltante", "preparar_entrevistas": "Preparar entrevistas",
+                           "consultar": "Consulta", "convocar_reunion": "Convocar reunión de apertura o cierre",
+                           "derivar_no_conformidades": "Derivar no conformidades a Acciones Correctivas",
+                           "resumen_direccion": "Resumen ejecutivo para la dirección",
+                           "revisar_respuestas": "Revisar las respuestas recibidas (Mailpit)",
+                           "revisar_equipo_auditor": "Revisar competencia e imparcialidad del equipo auditor"}
+            st.markdown(f"**Entendí:** {nombres_acc.get(it['accion'], '—')} · interpretado por "
+                        f"{'Gemini (function calling)' if it['origen'] == 'modelo' else 'reglas (sin IA)'}")
+            for av in it["avisos"]:
+                st.warning(av)
+            if it["texto"]:
+                st.info(it["texto"])
+            if it["accion"]:
+                p = dict(it["params"])
+                with st.form("asis_params"):
+                    st.caption("Revise y corrija los datos antes de preparar los borradores.")
+                    if it["accion"] == "citar_implicados":
+                        c1, c2, c3 = st.columns(3)
+                        f_ = c1.date_input("Fecha", value=date.fromisoformat(p["fecha"]) if p.get("fecha")
+                                           else hoy + timedelta(days=1), min_value=hoy, format="YYYY-MM-DD")
+                        h_ = c2.time_input("Hora", value=dtime.fromisoformat(p["hora"]) if p.get("hora")
+                                           else dtime(10, 0))
+                        l_ = c3.text_input("Lugar", value=p.get("lugar", ""))
+                        t_ = st.text_input("Qué deben traer", value=p.get("que_traer", ""))
+                        n_ = st.text_input("Nota para los citados", value=p.get("nota", ""))
+                        g_ = st.multiselect("Grupos", ["advertencia", "atencion", "felicitacion", "informativo"],
+                                            default=p.get("grupos") or [], help="Vacío = todos los implicados")
+                        i_ = st.text_input("Convocar además (cargos separados por «;»)",
+                                           value="; ".join(p.get("incluir_cargos", [])))
+                        p.update(fecha=f_.isoformat(), hora=h_.strftime("%H:%M"), lugar=l_.strip(),
+                                 que_traer=t_.strip(), nota=n_.strip(), grupos=g_,
+                                 incluir_cargos=[x.strip() for x in i_.split(";") if x.strip()])
+                    elif it["accion"] == "recordar_planes":
+                        c1, c2 = st.columns(2)
+                        p["dias"] = c1.number_input("Horizonte (días desde hoy)", 0, 365, int(p.get("dias", 30)))
+                        p["solo_vencidas"] = c2.checkbox("Solo las vencidas", value=bool(p.get("solo_vencidas")))
+                    elif it["accion"] == "pedir_evidencia":
+                        p["plazo_respuesta"] = st.date_input(
+                            "Plazo de respuesta", value=date.fromisoformat(p["plazo_respuesta"]), min_value=hoy,
+                            format="YYYY-MM-DD").isoformat()
+                    elif it["accion"] == "preparar_entrevistas":
+                        x_ = st.text_input("Cargos a entrevistar (separados por «;»; vacío = todos)",
+                                           value="; ".join(p.get("cargos", [])))
+                        p["cargos"] = [x.strip() for x in x_.split(";") if x.strip()]
+                    elif it["accion"] == "consultar":
+                        p["pregunta"] = st.text_area("Pregunta", value=p.get("pregunta", ""))
+                    elif it["accion"] == "convocar_reunion":
+                        c0, c1, c2, c3 = st.columns(4)
+                        tp_ = c0.selectbox("Reunión", ["apertura", "cierre"],
+                                           index=1 if p.get("tipo") == "cierre" else 0)
+                        f_ = c1.date_input("Fecha", value=date.fromisoformat(p["fecha"]) if p.get("fecha")
+                                           else hoy + timedelta(days=1), min_value=hoy, format="YYYY-MM-DD")
+                        h_ = c2.time_input("Hora", value=dtime.fromisoformat(p["hora"]) if p.get("hora")
+                                           else dtime(10, 0))
+                        l_ = c3.text_input("Lugar", value=p.get("lugar", ""))
+                        i_ = st.text_input("Convocar además (cargos separados por «;»)",
+                                           value="; ".join(p.get("incluir_cargos", [])))
+                        p.update(tipo=tp_, fecha=f_.isoformat(), hora=h_.strftime("%H:%M"), lugar=l_.strip(),
+                                 incluir_cargos=[x.strip() for x in i_.split(";") if x.strip()])
+                    elif it["accion"] == "derivar_no_conformidades":
+                        c1, c2 = st.columns(2)
+                        p["incluir_observaciones"] = c1.checkbox("Incluir también las observaciones",
+                                                                 value=bool(p.get("incluir_observaciones")))
+                        p["destinatario"] = c2.text_input("Destinatario (cargo; vacío = responsable del registro "
+                                                          "de no conformidades)", value=p.get("destinatario", ""))
+                    elif it["accion"] == "resumen_direccion":
+                        p["destinatario"] = st.text_input("Destinatario (cargo)", value=p.get("destinatario") or
+                                                          "Rector")
+                    elif it["accion"] == "revisar_respuestas":
+                        st.caption("Lee de Mailpit las respuestas enviadas a " + correo.REMITENTE +
+                                   " y registra las necesidades como propuesta de derivación.")
+                    elif it["accion"] == "revisar_equipo_auditor":
+                        st.caption("Compara la unidad de cada auditor con las áreas auditadas y sus capacitaciones "
+                                   "registradas (ISO 19011:2026 cl. 7; ISO/IEC 27701:2025 9.2.2).")
+                    listo = st.form_submit_button("Preparar", type="primary", disabled=not firmante.strip())
+                if not firmante.strip():
+                    st.caption("Escriba su nombre arriba: usted firma y aprueba los correos.")
+                if listo:
+                    p, faltan = asistente.validar(it["accion"], p, hoy)
+                    if faltan:
+                        st.error("Falta: " + ", ".join(faltan))
+                    else:
+                        st.session_state["asis_ultimo"] = dict(it, params=p)
+                        with st.spinner("Preparando…"):
+                            lote = asistente.preparar(st.session_state["asis_ultimo"], ctx_a, hoy, firmante,
+                                                      cargo_f, modelo_a, llm)
+                            st.session_state["asis_lote"] = str(asistente.guardar_lote(lote))
+                        st.rerun()
+
+        if st.session_state.get("asis_lote"):
+            carpeta_l = Path(st.session_state["asis_lote"])
+            lote = json.loads((carpeta_l / "lote.json").read_text(encoding="utf-8"))
+            st.divider()
+            st.markdown(f"**Lote** `{carpeta_l.name}` · modelo: {lote['modelo']}")
+            for av in lote["avisos"]:
+                st.warning(av)
+            if lote["respuesta"]:
+                st.markdown(lote["respuesta"])
+            if lote["documento"]:
+                st.markdown(lote["documento"])
+                nombre_doc = lote.get("documento_nombre") or "documento.md"
+                st.download_button(f"Descargar {nombre_doc}", lote["documento"].encode("utf-8"), nombre_doc)
+            for nombre_ad, texto_ad in (lote.get("archivos") or {}).items():
+                if nombre_ad != lote.get("documento_nombre"):
+                    st.download_button(f"Descargar {nombre_ad}", texto_ad.encode("utf-8"), nombre_ad)
+            if lote.get("adjuntar"):
+                st.caption("Se adjunta a los correos: " + ", ".join(lote["adjuntar"]))
+            if lote["sin_resolver"]:
+                st.warning(f"{len(lote['sin_resolver'])} ítem(s) con un responsable que no se pudo identificar sin "
+                           "adivinar. Asígnelos o quedarán fuera:")
+                opciones_u = {"— (dejar fuera)": None} | {f"{u['cargo']} — {u['nombre']}": u["id"]
+                                                           for u in ctx_a.activos}
+                cargos_sr = sorted({s["responsable"] for s in lote["sin_resolver"]})
+                for cg in cargos_sr:
+                    cods = ", ".join(s["codigo"] for s in lote["sin_resolver"] if s["responsable"] == cg)
+                    st.selectbox(f"«{cg}» ({cods})", list(opciones_u), key=f"asis_sr_{cg}")
+                if st.button("Aplicar asignaciones y volver a preparar", disabled=not firmante.strip()):
+                    for cg in cargos_sr:
+                        uid = opciones_u[st.session_state[f"asis_sr_{cg}"]]
+                        if uid:
+                            asign[cg] = uid
+                    ctx_a = Contexto(ejecs[sel_a], bd=bd_pims(), asignaciones=asign)
+                    with st.spinner("Preparando…"):
+                        lote_n = asistente.preparar(st.session_state["asis_ultimo"], ctx_a, hoy, firmante, cargo_f,
+                                                    modelo_a, llm)
+                        st.session_state["asis_lote"] = str(asistente.guardar_lote(lote_n))
+                    st.rerun()
+            if lote["borradores"]:
+                st.dataframe([{"Grupo": NOMBRE_GRUPO.get(b["grupo"], b["grupo"]), "Cargo": b["cargo"],
+                               "Para": b["para"], "Códigos": len(b["codigos"]), "Texto": b["origen_texto"],
+                               "Avisos": len(b["avisos"]), "Estado": b["estado"]} for b in lote["borradores"]],
+                             use_container_width=True, hide_index=True)
+                ediciones, elegidos = {}, []
+                for b in lote["borradores"]:
+                    pend = b["estado"] == "borrador"
+                    with st.expander(f"{NOMBRE_GRUPO.get(b['grupo'], b['grupo'])} · {b['cargo']} — {b['estado']}"):
+                        st.caption(f"Para: {b['nombre']} <{b['para']}> · responsable registrado: "
+                                   f"{'; '.join(b['cargos_registrados'])} ({b['resolucion']}) · texto: "
+                                   f"{b['origen_texto']}")
+                        for av in b["avisos"]:
+                            st.warning(av)
+                        k = f"asis_{carpeta_l.name}_{b['id']}"
+                        inc = st.checkbox("Incluir en el envío", value=pend, disabled=not pend, key=k + "_inc")
+                        asunto_e = st.text_input("Asunto", value=b["asunto"], disabled=not pend, key=k + "_as")
+                        cuerpo_e = st.text_area("Cuerpo", value=b["cuerpo"], height=360, disabled=not pend,
+                                                key=k + "_cu")
+                        if pend and inc:
+                            elegidos.append(b["id"])
+                            if asunto_e != b["asunto"] or cuerpo_e != b["cuerpo"]:
+                                ediciones[b["id"]] = {"asunto": asunto_e, "cuerpo": cuerpo_e}
+                if st.button(f"Aprobar y enviar los seleccionados ({len(elegidos)})", type="primary",
+                             disabled=not (elegidos and firmante.strip())):
+                    r = asistente.aprobar(carpeta_l, elegidos, firmante, ediciones)
+                    st.session_state["asis_res"] = (f"{len(r['guardados'])} correo(s) aprobados y guardados como .eml"
+                                                    + (f"; {r['smtp']} entregados a Mailpit" if r["smtp"] else "")
+                                                    + (f". Bloqueados: {r['bloqueados']}" if r["bloqueados"] else "")
+                                                    + (f". Error SMTP: {r['error_smtp']}" if r["error_smtp"] else ""))
+                    st.rerun()
+                if st.session_state.get("asis_res"):
+                    st.success(st.session_state.pop("asis_res"))
+                if (carpeta_l / "enviados").exists():
+                    st.download_button("Correos aprobados (.zip de .eml)", zip_de(carpeta_l / "enviados"),
+                                       f"{carpeta_l.name}_correos.zip")
+
+        with st.expander("Registrar la respuesta de un implicado («¿qué necesita para cumplir?»)"):
+            st.caption("La necesidad se clasifica sin IA y queda como propuesta de derivación: a Acciones Correctivas "
+                       "(plan de acción) o a Capacitación. El Agente de Auditoría no escribe en las tablas de otros "
+                       "agentes.")
+            imp_a = ctx_a.implicados()["personas"]
+            if imp_a:
+                quien = st.selectbox("Implicado", [f"{p['cargo']} ({NOMBRE_GRUPO[p['grupo']]})" for p in imp_a],
+                                     key="asis_nec_quien")
+                pq = imp_a[[f"{p['cargo']} ({NOMBRE_GRUPO[p['grupo']]})" for p in imp_a].index(quien)]
+                hs = st.multiselect("Hallazgos a los que responde", pq["codigos"], default=pq["codigos"][:1],
+                                    key="asis_nec_h")
+                resp = st.text_area("Respuesta recibida", key="asis_nec_txt")
+                if st.button("Registrar", disabled=not (resp.strip() and firmante.strip())):
+                    fila = asistente.registrar_necesidad(ctx_a.auditoria, hs, pq["cargo"], resp, firmante)
+                    st.success(f"Registrado · {fila['Categorías']} → {fila['Derivar a']}")
+            nec = leer_csv(asistente.DIR_SALIDA / asistente.ARCH_NECESIDADES)
+            if nec:
+                st.dataframe(nec, use_container_width=True, hide_index=True)
+
+# ---------- 5. Acerca de ----------
 
 with tab4:
     st.markdown("""
@@ -337,6 +585,10 @@ with tab4:
   Anexo A, propone hallazgos (no conformidad, observación, oportunidad de mejora) y planes de acción en el formato del
   módulo Auditorías del Sistema PIMS-UNSA, y redacta las conclusiones del informe.
 - **Chat:** responde preguntas sobre una ejecución guardada, con citas verificadas automáticamente.
+- **Asistente del auditor:** a partir de una instrucción («cita a los implicados mañana a las 10 en…»), prepara
+  correos distintos según la situación de cada responsable (advertencia, atención, felicitación), recordatorios de
+  planes de acción, solicitudes de evidencia y guías de entrevista. Los destinatarios salen de la BD-PIMS-UNSA; el
+  auditor revisa, edita y aprueba antes de cualquier envío (simulado).
 
 **Antes de usar los resultados**
 

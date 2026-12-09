@@ -117,7 +117,7 @@ def sql():
         ins("core_consent", dict(
             id=n, created_at=ts(c["fecha"]), updated_at=ts(c["revocado"] or c["fecha"]), is_deleted=False, deleted_at=None,
             consent_code=c["code"], data_subject_id=c["subject"], data_subject_name=c["name"], email=c["email"], phone=None,
-            purpose=fin, purpose_category=cat, legal_basis=base, privacy_notice_version=f"{aviso} v3.0", capture_method=c["metodo"],
+            purpose=fin, purpose_category=cat, legal_basis=base, privacy_notice_version=f"{aviso} v{'3.1' if aviso == 'AV-06' and c['fecha'] >= '2026-03-16' else ('3.0' if c['fecha'] >= '2025-06-16' else '2.0')}", capture_method=c["metodo"],
             granted_at=ts(c["fecha"]), expires_at=None, evidence_type=c["evidencia"],
             evidence_file=f"consentimientos/{c['code']}.pdf" if c["evidencia"] == "A" else None,
             evidence_file_name=f"{c['code']}.pdf" if c["evidencia"] == "A" else None,

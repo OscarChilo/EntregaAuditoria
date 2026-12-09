@@ -19,7 +19,7 @@ Registrar con quién comparte la Universidad el tratamiento de datos personales 
 
 | Código | Encargado | Servicio | Activo | Desde | Hasta | Contrato | Estado | Ubicación de los datos |
 |---|---|---|---|---|---|---|---|---|
-| ENC-01 | Proveedor A de aulas virtuales (simulado) | Plataforma de aulas virtuales | ACT-SRV-001 | 2020-09-01 | — | Adenda de encargo del 2021-04-05 (HAL-2020-002) | Vigente | Extranjero |
+| ENC-01 | Proveedor A de aulas virtuales (simulado) | Plataforma de aulas virtuales | ACT-SRV-001 | 2020-04-13 | — | Adenda de encargo del 2021-03-30 (HAL-2020-002) | Parcial: cubre solo la Escuela de Posgrado (HAL-2021-002) | Extranjero |
 
 ## 3. Corresponsables
 

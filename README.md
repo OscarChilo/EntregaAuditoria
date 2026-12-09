@@ -141,6 +141,14 @@ Sin clave, la aplicación permite revisar las ejecuciones guardadas, pero no eje
 
 (pruebas del asistente sin red, con respuestas falsas de Gemini.)
 
+```powershell
+.\.venv\Scripts\python.exe -X utf8 pruebas\prueba_coherencia_simulacion.py
+```
+
+(coherencia de la simulación sin red: documentos SIM-PIMS, BD-PIMS-UNSA y formularios dicen lo mismo, y los vacíos sembrados siguen en su lugar. Correrla después de regenerar los datos.)
+
+> **Cuota de Gemini:** con 33 documentos cada llamada de SK-02 lleva ~56 000 tokens (12 llamadas, ~610 000 por auditoría). `agente/auditar.py` espera lo necesario para no pasar de 200 000 tokens por minuto (el nivel gratuito admite 250 000); una auditoría completa tarda unos minutos más.
+
 ## Publicar en la nube
 
 Ver `docs/despliegue_nube.md` (Streamlit Community Cloud, gratuito). La clave y la contraseña de la aplicación se configuran como secretos de la plataforma.

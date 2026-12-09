@@ -25,7 +25,7 @@ Escala de 1 a 4 para la consecuencia y la probabilidad; nivel = consecuencia × 
 
 | N.° | Activo | Amenaza | Vulnerabilidad | Dueño del riesgo | Consecuencia | Probabilidad | Nivel | Controles existentes |
 |---|---|---|---|---|---|---|---|---|
-| R-01 | — | Robo de credenciales del personal por phishing | — | Jefe de la OTI | 3 | 3 | Alto (9) | — |
+| R-01 | ACT-INF-002 Sistema académico (matrícula y registro) | Robo de credenciales del personal por phishing | Cuentas de correo sin doble factor | Jefe de la OTI | 3 | 3 | Alto (9) | Filtro antispam y campañas |
 
 ## 4. Cuadro de tratamiento de riesgos
 
@@ -41,7 +41,7 @@ Cuadros elaborados por la Secretaría General con los dueños de proceso en la s
 
 | Versión | Fecha | Cambio |
 |---|---|---|
-| 1.0 | 2019-06-28 | Periodo 2019. |
+| 1.0 | 2019-08-30 | Periodo 2019 (primera evaluación). |
 | 1.1 | 2020-06-30 | Periodo 2020. |
 | 1.2 | 2021-06-30 | Periodo 2021. |
 | 2.0 | 2022-06-30 | Periodo 2022. |

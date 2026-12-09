@@ -1536,7 +1536,7 @@ def d22(c, v):
                 f0 = "2022-08-15" if c.f >= "2022-08-15" else "2020-09-15"
                 e = dict(fecha=f0, resp=c.coord, aceptable=True, prox=f"{int(f0[:4]) + 3}{f0[4:]}",
                          concl="Riesgo residual medio, aceptado por el " + c.com_s + (" (primera evaluación, HAL-2019-E02)" if f0 < "2021" else " (actualización)"))
-            elif k == "ACT-SRV-001" and c.f >= "2021-04-05":
+            elif k == "ACT-SRV-001" and c.f >= "2021-04-05":  # tras la adenda del 2021-03-30
                 e = dict(fecha="2021-04-05", resp=c.coord, aceptable=True, prox="2024-04-05",
                          concl="Riesgo residual medio, aceptado con la adenda de encargo del proveedor A (HAL-2020-002)")
             else:
@@ -1570,9 +1570,14 @@ def d23(c, v):
     for cod, quien, serv, act, desde, hasta, contrato, estado, ubic in RA.ENCARGADOS:
         if desde > c.f:
             continue
-        if cod == "ENC-01" and c.f < "2025-04-01":
-            estado = "Vigente"
-        if cod == "ENC-03" and c.f < "2025-01-15":
+        if cod == "ENC-01":
+            if c.f < "2021-03-30":
+                contrato, estado = "Sin contrato de encargo (HAL-2020-002)", "**Sin contrato de encargo firmado**"
+            elif c.f < "2023-06-20":
+                contrato, estado = "Adenda de encargo del 2021-03-30 (HAL-2020-002)", "Parcial: cubre solo la Escuela de Posgrado (HAL-2021-002)"
+            elif c.f < "2025-02-28":
+                estado = "Vigente"
+        if cod == "ENC-03" and c.f < "2025-01-15":  # migración 2024-03 (HAL-2024-002)
             contrato, estado = "Términos estándar del proveedor (cláusulas de encargo en revisión)", "En revisión"
         if cod == "ENC-04" and c.f < "2023-12-15":
             estado = "Vigente"
@@ -1708,8 +1713,8 @@ def d27(c, v):
     for a in activos_a(c):
         for fl in a["intl"]:
             base = fl["base"]
-            if a["code"] == "ACT-SRV-001" and c.f < "2025-04-01":
-                base = "Cláusulas de la adenda de encargo del proveedor A (2021-04-05)" if c.f >= "2021-04-05" else "Pendiente de documentar"
+            if a["code"] == "ACT-SRV-001" and c.f < "2025-02-03":
+                base = "Cláusulas de la adenda de encargo del proveedor A (2021-03-30)" if c.f >= "2021-03-30" else "Pendiente de documentar"
             if a["code"] == "ACT-SRV-002" and c.f < "2025-01-15":
                 base = "En revisión (términos estándar del proveedor)"
             paises.append((a["code"], fl["pais"], fl["destinatario"], base))
@@ -1798,6 +1803,20 @@ TRAT_HIST = {
     (2023, "R-02"): "Examen y evaluación de eficacia de la capacitación (HAL-2023-001)", (2024, "R-01"): "Doble factor en el correo institucional",
     (2025, "R-01"): "Revisión semestral de la configuración de buzones", (2025, "R-02"): "Contrato de encargo con el proveedor nuevo (HAL-2025-001)",
     (2025, "R-03"): "Cifrado de adjuntos y uso de enlaces con permisos"}
+DET_HIST = {  # (año, riesgo) → activo, vulnerabilidad, controles existentes
+    (2019, "R-01"): ("ACT-INF-001", "Medios extraíbles sin cifrar", "Ninguno formal"),
+    (2019, "R-02"): ("ACT-INF-003", "Sin evaluación de impacto de los datos de salud", "Archivo con llave"),
+    (2020, "R-01"): ("ACT-INF-002", "Acceso remoto sin VPN ni doble factor", "Contraseñas"),
+    (2020, "R-03"): ("ACT-SRV-001", "Sin contrato de encargo ni cláusulas de transferencia", "Términos de servicio del proveedor"),
+    (2021, "R-01"): ("ACT-INF-002", "Personal sin práctica para reconocer el phishing", "Filtro antispam"),
+    (2021, "R-02"): ("ACT-SRV-001", "La adenda cubre solo la Escuela de Posgrado", "Adenda del 2021-03-30"),
+    (2022, "R-01"): ("ACT-INF-002", "Función de protección de datos sin presupuesto ni personal", "Coordinación por la OTI"),
+    (2023, "R-01"): ("ACT-INF-003", "Fichas en papel en estantes abiertos", "Oficina con llave"),
+    (2023, "R-02"): ("ACT-INF-002", "Cursos sin examen ni evaluación de eficacia", "Registro de asistencia"),
+    (2024, "R-01"): ("ACT-INF-002", "Cuentas de correo sin doble factor", "Filtro antispam y campañas"),
+    (2025, "R-01"): ("ACT-SRV-002", "Buzones compartidos con permisos amplios", "Revisión de la OTI a pedido"),
+    (2025, "R-02"): ("ACT-SRV-001", "Contrato de encargo no trasladado al proveedor nuevo", "Términos de servicio del proveedor"),
+    (2025, "R-03"): ("ACT-INF-002", "Adjuntos con datos personales sin cifrar", "Correo institucional con TLS")}
 TRAT26 = {  # coincide con SIM-PIMS-05 v3.1 §3 y §6
     "R-01": ("A.3.8, A.3.23 (doble factor)", "Jefe de la OTI", "2026-09-30", "100 %", "Medio"),
     "R-02": ("A.3.14, A.1.4.9", "Jefa de la Unidad de Salud y Psicopedagogía", "2026-12-15", "40 %", "Alto"),
@@ -1805,7 +1824,7 @@ TRAT26 = {  # coincide con SIM-PIMS-05 v3.1 §3 y §6
     "R-04": ("A.1.4.8, A.1.4.6", "Jefa de la Unidad de Desarrollo Estudiantil, del Egresado y Graduado", "2026-12-31", "10 %", "Alto"),
     "R-05": ("A.1.4.10, A.3.26", "Jefe de la OTI", "2026-10-31", "75 %", "Medio"),
     "R-06": ("A.1.4.2, A.1.4.3", "Directora de Admisión", "2026-08-31", "100 %", "Medio")}
-PERIODO_FIN = {2019: "2019-06-28", 2020: "2020-06-30", 2021: "2021-06-30", 2022: "2022-06-30", 2023: "2023-06-30",
+PERIODO_FIN = {2019: "2019-08-30", 2020: "2020-06-30", 2021: "2021-06-30", 2022: "2022-06-30", 2023: "2023-06-30",
                2024: "2024-06-28", 2025: "2025-06-30", 2026: "2026-06-30"}
 
 
@@ -1828,14 +1847,17 @@ def d29(c, v):
         resumen = (f"{len(rs)} riesgos: {cuenta['Extremo']} extremos, {cuenta['Alto']} altos, {cuenta['Medio']} medios y {cuenta['Bajo']} bajos. "
                    "La aceptación del riesgo residual por los dueños de riesgo está pendiente (ver SIM-PIMS-05 v3.1).")
     else:
-        ev = [(r[1], "—", r[2], "—", r[3], r[5], r[4], f"{NIVEL(r[4] * r[5])} ({r[4] * r[5]})", "—") for r in rs]
+        ev = []
+        for r in rs:
+            act, vul, ctl = DET_HIST[(y, r[1])]
+            ev.append((r[1], f"{act} {ACT[act]['name']}", r[2], vul, r[3], r[5], r[4], f"{NIVEL(r[4] * r[5])} ({r[4] * r[5]})", ctl))
         tr = [(f"{r[1]} {r[2]}", f"{NIVEL(r[4] * r[5])} ({r[4] * r[5]})", "Mitigar", TRAT_HIST.get((y, r[1]), "—"), r[3],
                f"{y}-12-31", "Cerrado", "Medio o bajo") for r in rs]
         resumen = (f"{len(rs)} riesgo(s) prioritario(s) (alto o extremo). Los demás riesgos del periodo son de nivel medio o bajo y se "
                    f"aceptaron con seguimiento; su detalle está en el {'módulo de Riesgos del ' + c.plataforma if c.f >= '2022-01-01' else 'cuadro de trabajo de la ' + c.ti_s}.")
     return f"""## 1. Propósito
 
-Registrar la evaluación (apéndice 1) y el tratamiento (apéndice 2) de los riesgos de privacidad del periodo {y}, según la metodología SIM-PIMS-04 y {c.cl("6.1.2, 6.1.3, 8.2 y 8.3")}. Periodo de evaluación: abril a junio de {y} (cierre {PERIODO_FIN[y]}).
+Registrar la evaluación (apéndice 1) y el tratamiento (apéndice 2) de los riesgos de privacidad del periodo {y}, según la metodología SIM-PIMS-04 y {c.cl("6.1.2, 6.1.3, 8.2 y 8.3")}. Periodo de evaluación: {"julio y agosto de 2019, primera evaluación, con la metodología en proyecto" if y == 2019 else f"abril a junio de {y}"} (cierre {PERIODO_FIN[y]}).
 
 ## 2. Resumen
 
@@ -1859,19 +1881,19 @@ Cuadros elaborados por la {c.coord_s} con los dueños de proceso en la sesión d
 
 PROYECTO = {  # versión mayor → (objetivo, entregables [(entregable, fecha de aceptación)], riesgos del proyecto)
     "1": ("Implementar el Sistema de Gestión de Información de Privacidad (PIMS) de la Universidad según ISO/IEC 27001 e ISO/IEC 27701:2019 y obtener la primera certificación en 2019.",
-          [("Contexto y alcance (SIM-PIMS-01)", "2019-03-29"), ("Política de privacidad (SIM-PIMS-02)", "2019-04-15"), ("Roles y responsabilidades (SIM-PIMS-03)", "2019-04-15"),
-           ("Metodología de riesgos (SIM-PIMS-04)", "2019-04-30"), ("Evaluación y tratamiento de riesgos (SIM-PIMS-29 y 05)", "2019-06-28"),
-           ("Registro de actividades de tratamiento (SIM-PIMS-09)", "2019-06-28"), ("Programa de capacitación (SIM-PIMS-07)", "2019-08-30"),
-           ("Auditoría interna AUD-2019-001", "2019-10-25"), ("Revisión por la dirección", "2019-10-31"), ("Auditoría de certificación AUD-2019-002", "2019-12-20")],
+          [("Evaluación de riesgos del periodo 2019 (SIM-PIMS-29)", "2019-08-30"),
+           ("Documentos del PIMS, versión 1.0 (SIM-PIMS-01 a 12: contexto, política, roles, metodología y tratamiento de riesgos, objetivos, capacitación, control documental, RAT, ARCO-P, incidentes y programa de auditoría)", "2019-09-02"),
+           ("Inducción en privacidad a todo el personal (TRN-2019-01)", "2019-09-16"), ("Auditoría interna AUD-2019-001", "2019-10-25"),
+           ("Revisión por la dirección (SIM-PIMS-13)", "2019-11-08"), ("Auditoría de certificación AUD-2019-002", "2019-11-22")],
           ["Poca disponibilidad de los dueños de proceso en el semestre académico", "Presupuesto anual limitado (S/ 180 000)", "Cultura de privacidad incipiente"]),
     "2": ("Adecuar el PIMS a la nueva organización: encargo de la función de protección de datos en la Secretaría General, comité ampliado (CPSI) y Sistema PIMS-UNSA; mantener la certificación en la auditoría de 2022.",
           [("Resolución de encargo del oficial de datos personales", "2022-07-04"), ("Conformación del CPSI (SIM-PIMS-15)", "2022-07-04"),
            ("Documentos del ciclo 2 (versión 2.0)", "2022-08-15"), ("Migración de registros al Sistema PIMS-UNSA", "2022-12-16"),
-           ("Auditoría interna AUD-2022-001", "2022-09-23"), ("Auditoría de recertificación AUD-2022-002", "2022-12-16")],
+           ("Auditoría interna AUD-2022-001", "2022-09-23"), ("Auditoría de recertificación AUD-2022-002", "2022-11-18")],
           ["Doble función del oficial por encargo (trámite documentario y privacidad)", "Migración de datos históricos al sistema nuevo"]),
     "3": ("Crear la Oficina de Protección de Datos Personales (OPDP), adecuar el PIMS al nuevo reglamento de la Ley N.° 29733 y hacer la transición a ISO/IEC 27701:2025.",
           [("Creación de la OPDP y designación de su jefa", "2025-04-01"), ("Adecuación de avisos al D.S. N.° 016-2024-JUS", "2025-06-16"),
-           ("Auditoría de recertificación AUD-2025-002", "2025-12-19"), ("Documentos versión 3.1 según ISO/IEC 27701:2025", "2026-03-31"),
+           ("Auditoría de recertificación AUD-2025-002", "2025-11-21"), ("Documentos versión 3.1 según ISO/IEC 27701:2025", "2026-03-31"),
            ("Declaración de aplicabilidad con los 78 controles del Anexo A", "2026-07-20"), ("Auditoría interna AUD-2026-001 con ISO/IEC 27701:2025", "2026-11-20")],
           ["Plazos de la transición a la edición 2025", "Rotación de personal en la OPDP recién creada", "Dependencia de proveedores en la nube"]),
 }
@@ -1883,7 +1905,7 @@ CAMBIOS = [  # (código, desde versión, cambio, propósito y consecuencias, con
     ("CAM-2025-01", "3.00", "Creación de la OPDP", "Función con recursos propios; cambia la coordinación del PIMS", "Traspaso de expedientes del oficial por encargo",
      "Presupuesto 2025", "Rector(a)", "2025-04-01", "Implementado"),
     ("CAM-2025-02", "3.00", "Cambio de proveedor de aulas virtuales", "Continuidad del dictado virtual; datos fuera del país",
-     "Contrato de encargo firmado antes de migrar datos; EIPD", "OTI y Asesoría Jurídica", "Director de Servicios Académicos", "2025-04-01", "Implementado sin contrato (HAL-2025-001)"),
+     "Contrato de encargo firmado antes de migrar datos; EIPD", "OTI y Asesoría Jurídica", "Director de Servicios Académicos", "2025-02-03", "Implementado sin contrato (HAL-2025-001)"),
     ("CAM-2026-01", "3.10", "Reescritura de los documentos del PIMS según ISO/IEC 27701:2025 (versión 3.1)", "Adecuar el PIMS a la nueva edición; riesgo de omitir requisitos al reescribir",
      "Comparar cada documento nuevo con su versión anterior y con la lista de verificación", "OPDP", "Jefa de la OPDP", "2026-03-31", "En curso"),
     ("CAM-2026-02", "3.10", "Mesa de partes digital ARCO-P en el Sistema PIMS-UNSA (OBJ-1)", "Atender a tiempo a los titulares", "Pruebas con casos simulados; aviso actualizado",
@@ -1898,6 +1920,15 @@ CAMBIOS = [  # (código, desde versión, cambio, propósito y consecuencias, con
 ]
 
 
+def _estado_cambio(cod, fecha, estado, c):
+    """Estado visto a la fecha de la versión (CAMBIOS guarda el estado al 2026-02-16)."""
+    if fecha > c.f:
+        return "Planificado"
+    if cod == "CAM-2025-02" and c.f < "2025-09-19":  # HAL-2025-001 nace en AUD-2025-001
+        return "Implementado; contrato de encargo en trámite"
+    return estado
+
+
 def d30(c, v):
     may = v.split(".")[0]
     obj, entreg, riesgos = PROYECTO[may]
@@ -1906,7 +1937,7 @@ def d30(c, v):
               else f"{c.coord_s}, OTI, {c.cal}, {c.aj} y los dueños de proceso")
     cambios = [x for x in CAMBIOS if float(x[1]) <= float(v)]
     tab_c = tabla(["Código", "Cambio", "Propósito y consecuencias posibles", "Condiciones antes de ejecutarlo", "Recursos", "Responsable", "Fecha prevista", "Estado"],
-                  [(a, b, d, e, f, g, h, i) for a, _, b, d, e, f, g, h, i in cambios]) if cambios else "Sin cambios planificados en esta versión."
+                  [(a, b, d, e, f, g, h, _estado_cambio(a, h, i, c)) for a, _, b, d, e, f, g, h, i in cambios]) if cambios else "Sin cambios planificados en esta versión."
     return f"""## 1. Objetivo, alcance y usuarios
 
 Planificar el proyecto {"de implementación" if may == "1" else "de adecuación"} del PIMS y los cambios al sistema de gestión, de manera planificada, según {c.cl("6.3")}. Lo usan el {c.com_s}, la {c.coord_s} y los dueños de proceso.

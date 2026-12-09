@@ -25,7 +25,7 @@ Crear la Oficina de Protección de Datos Personales (OPDP), adecuar el PIMS al n
 |---|---|
 | Creación de la OPDP y designación de su jefa | 2025-04-01 |
 | Adecuación de avisos al D.S. N.° 016-2024-JUS | 2025-06-16 |
-| Auditoría de recertificación AUD-2025-002 | 2025-12-19 |
+| Auditoría de recertificación AUD-2025-002 | 2025-11-21 |
 | Documentos versión 3.1 según ISO/IEC 27701:2025 | 2026-03-31 |
 | Declaración de aplicabilidad con los 78 controles del Anexo A | 2026-07-20 |
 | Auditoría interna AUD-2026-001 con ISO/IEC 27701:2025 | 2026-11-20 |
@@ -50,8 +50,8 @@ Antes de un cambio se considera su propósito y sus consecuencias, la integridad
 |---|---|---|---|---|---|---|---|
 | CAM-2022-01 | Encargo de la función de protección de datos en la Secretaría General | Dar un responsable a la privacidad; riesgo de doble función | Resolución rectoral; inducción del oficial | Personal existente | Secretario General | 2022-07-04 | Implementado |
 | CAM-2022-02 | Migración de los registros del PIMS al Sistema PIMS-UNSA | Trazabilidad; riesgo de pérdida de registros históricos | Copia de seguridad previa y conciliación de registros | OTI | Jefe de la OTI | 2022-12-16 | Implementado |
-| CAM-2025-01 | Creación de la OPDP | Función con recursos propios; cambia la coordinación del PIMS | Traspaso de expedientes del oficial por encargo | Presupuesto 2025 | Rector(a) | 2025-04-01 | Implementado |
-| CAM-2025-02 | Cambio de proveedor de aulas virtuales | Continuidad del dictado virtual; datos fuera del país | Contrato de encargo firmado antes de migrar datos; EIPD | OTI y Asesoría Jurídica | Director de Servicios Académicos | 2025-04-01 | Implementado sin contrato (HAL-2025-001) |
+| CAM-2025-01 | Creación de la OPDP | Función con recursos propios; cambia la coordinación del PIMS | Traspaso de expedientes del oficial por encargo | Presupuesto 2025 | Rector(a) | 2025-04-01 | Planificado |
+| CAM-2025-02 | Cambio de proveedor de aulas virtuales | Continuidad del dictado virtual; datos fuera del país | Contrato de encargo firmado antes de migrar datos; EIPD | OTI y Asesoría Jurídica | Director de Servicios Académicos | 2025-02-03 | Implementado; contrato de encargo en trámite |
 
 ## 7. Seguimiento
 

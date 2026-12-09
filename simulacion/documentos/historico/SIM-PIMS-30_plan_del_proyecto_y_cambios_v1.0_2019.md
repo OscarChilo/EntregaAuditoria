@@ -23,16 +23,12 @@ Implementar el Sistema de Gestión de Información de Privacidad (PIMS) de la Un
 
 | Entregable | Fecha de aceptación |
 |---|---|
-| Contexto y alcance (SIM-PIMS-01) | 2019-03-29 |
-| Política de privacidad (SIM-PIMS-02) | 2019-04-15 |
-| Roles y responsabilidades (SIM-PIMS-03) | 2019-04-15 |
-| Metodología de riesgos (SIM-PIMS-04) | 2019-04-30 |
-| Evaluación y tratamiento de riesgos (SIM-PIMS-29 y 05) | 2019-06-28 |
-| Registro de actividades de tratamiento (SIM-PIMS-09) | 2019-06-28 |
-| Programa de capacitación (SIM-PIMS-07) | 2019-08-30 |
+| Evaluación de riesgos del periodo 2019 (SIM-PIMS-29) | 2019-08-30 |
+| Documentos del PIMS, versión 1.0 (SIM-PIMS-01 a 12: contexto, política, roles, metodología y tratamiento de riesgos, objetivos, capacitación, control documental, RAT, ARCO-P, incidentes y programa de auditoría) | 2019-09-02 |
+| Inducción en privacidad a todo el personal (TRN-2019-01) | 2019-09-16 |
 | Auditoría interna AUD-2019-001 | 2019-10-25 |
-| Revisión por la dirección | 2019-10-31 |
-| Auditoría de certificación AUD-2019-002 | 2019-12-20 |
+| Revisión por la dirección (SIM-PIMS-13) | 2019-11-08 |
+| Auditoría de certificación AUD-2019-002 | 2019-11-22 |
 
 ## 4. Organización del proyecto
 

@@ -25,9 +25,9 @@ Escala de 1 a 4 para la consecuencia y la probabilidad; nivel = consecuencia × 
 
 | N.° | Activo | Amenaza | Vulnerabilidad | Dueño del riesgo | Consecuencia | Probabilidad | Nivel | Controles existentes |
 |---|---|---|---|---|---|---|---|---|
-| R-01 | — | Correo institucional en la nube con buzones mal configurados | — | Jefe de la OTI | 3 | 2 | Medio (6) | — |
-| R-02 | — | Nueva plataforma de aulas virtuales sin contrato de encargo | — | Jefa de la Oficina de Asesoría Jurídica | 3 | 3 | Alto (9) | — |
-| R-03 | — | Envío de datos personales por correo sin cifrar | — | Jefe de la OTI | 3 | 3 | Alto (9) | — |
+| R-01 | ACT-SRV-002 Correo institucional en la nube | Correo institucional en la nube con buzones mal configurados | Buzones compartidos con permisos amplios | Jefe de la OTI | 3 | 2 | Medio (6) | Revisión de la OTI a pedido |
+| R-02 | ACT-SRV-001 Plataforma de aulas virtuales en la nube | Nueva plataforma de aulas virtuales sin contrato de encargo | Contrato de encargo no trasladado al proveedor nuevo | Jefa de la Oficina de Asesoría Jurídica | 3 | 3 | Alto (9) | Términos de servicio del proveedor |
+| R-03 | ACT-INF-002 Sistema académico (matrícula y registro) | Envío de datos personales por correo sin cifrar | Adjuntos con datos personales sin cifrar | Jefe de la OTI | 3 | 3 | Alto (9) | Correo institucional con TLS |
 
 ## 4. Cuadro de tratamiento de riesgos
 
@@ -45,7 +45,7 @@ Cuadros elaborados por la OPDP con los dueños de proceso en la sesión de calib
 
 | Versión | Fecha | Cambio |
 |---|---|---|
-| 1.0 | 2019-06-28 | Periodo 2019. |
+| 1.0 | 2019-08-30 | Periodo 2019 (primera evaluación). |
 | 1.1 | 2020-06-30 | Periodo 2020. |
 | 1.2 | 2021-06-30 | Periodo 2021. |
 | 2.0 | 2022-06-30 | Periodo 2022. |

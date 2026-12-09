@@ -25,7 +25,7 @@ Escala de 1 a 4 para la consecuencia y la probabilidad; nivel = consecuencia × 
 
 | N.° | Activo | Amenaza | Vulnerabilidad | Dueño del riesgo | Consecuencia | Probabilidad | Nivel | Controles existentes |
 |---|---|---|---|---|---|---|---|---|
-| R-01 | — | Función de protección de datos sin recursos propios | — | Director General de Administración | 3 | 3 | Alto (9) | — |
+| R-01 | ACT-INF-002 Sistema académico (matrícula y registro) | Función de protección de datos sin recursos propios | Función de protección de datos sin presupuesto ni personal | Director General de Administración | 3 | 3 | Alto (9) | Coordinación por la OTI |
 
 ## 4. Cuadro de tratamiento de riesgos
 
@@ -41,7 +41,7 @@ Cuadros elaborados por la OUIS con los dueños de proceso en la sesión de calib
 
 | Versión | Fecha | Cambio |
 |---|---|---|
-| 1.0 | 2019-06-28 | Periodo 2019. |
+| 1.0 | 2019-08-30 | Periodo 2019 (primera evaluación). |
 | 1.1 | 2020-06-30 | Periodo 2020. |
 | 1.2 | 2021-06-30 | Periodo 2021. |
 | 2.0 | 2022-06-30 | Periodo 2022. |

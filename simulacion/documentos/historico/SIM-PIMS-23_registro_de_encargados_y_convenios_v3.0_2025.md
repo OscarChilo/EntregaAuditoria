@@ -6,9 +6,9 @@
 |---|---|
 | Código | SIM-PIMS-23 |
 | Versión | 3.0 |
-| Fecha de aprobación | 2025-08-01 |
-| Elaborado por | Oficina de Protección de Datos Personales (OPDP) |
-| Aprobado por | Jefa de la OPDP |
+| Fecha de aprobación | 2025-03-03 |
+| Elaborado por | Secretaría General |
+| Aprobado por | Oficial de datos personales (encargo) |
 | Clasificación | Uso interno |
 
 ## 1. Propósito
@@ -19,9 +19,9 @@ Registrar con quién comparte la Universidad el tratamiento de datos personales 
 
 | Código | Encargado | Servicio | Activo | Desde | Hasta | Contrato | Estado | Ubicación de los datos |
 |---|---|---|---|---|---|---|---|---|
-| ENC-01 | Proveedor A de aulas virtuales (simulado) | Plataforma de aulas virtuales | ACT-SRV-001 | 2020-09-01 | 2025-03-31 | Adenda de encargo del 2021-04-05 (HAL-2020-002) | Terminado; datos borrados con constancia del 2025-05-02 | Extranjero |
-| ENC-02 | Proveedor B de aulas virtuales (simulado) | Plataforma de aulas virtuales | ACT-SRV-001 | 2025-04-01 | — | Contrato de encargo en trámite (HAL-2025-001, plazo 2026-11-30, avance 60 %) | **Sin contrato de encargo firmado** | Extranjero |
-| ENC-03 | Proveedor de correo institucional (simulado) | Correo en la nube | ACT-SRV-002 | 2024-08-01 | — | Contrato con cláusulas de encargo (2025-01) | Vigente | Extranjero |
+| ENC-01 | Proveedor A de aulas virtuales (simulado) | Plataforma de aulas virtuales | ACT-SRV-001 | 2020-04-13 | 2025-02-28 | Adenda de encargo del 2021-03-30 (HAL-2020-002), extendida a las 14 facultades el 2023-06-20 | Terminado; datos borrados con constancia del 2025-05-02 | Extranjero |
+| ENC-02 | Proveedor B de aulas virtuales (simulado) | Plataforma de aulas virtuales | ACT-SRV-001 | 2025-02-03 | — | Contrato de encargo en trámite (HAL-2025-001, plazo 2026-11-30, avance 60 %) | **Sin contrato de encargo firmado** | Extranjero |
+| ENC-03 | Proveedor de correo institucional (simulado) | Correo en la nube | ACT-SRV-002 | 2024-03-04 | — | Contrato con cláusulas de encargo (2025-01) | Vigente | Extranjero |
 | ENC-04 | Empresa de digitalización de legajos (simulada) | Digitalización de legajos del personal | ACT-INF-004 | 2023-03-01 | 2023-12-15 | Contrato con cláusulas de confidencialidad y encargo (2023-02) | Terminado; devolución y borrado certificados | Arequipa |
 
 ## 3. Corresponsables
@@ -36,7 +36,6 @@ Registrar con quién comparte la Universidad el tratamiento de datos personales 
 |---|---|---|---|---|---|
 | CNV-01 | Institución en convenio simulada 1 | 2019-03-01 | Instrucciones anexas al convenio (2019; actualizadas 2024) | Devolver resultados y borrar en 30 días | Ninguno |
 | CNV-02 | Institución en convenio simulada 2 | 2022-03-01 | Instrucciones anexas al convenio (2022) | Borrar al año | Ninguno |
-| CNV-03 | Institución en convenio simulada 3 | 2025-08-01 | Instrucciones anexas al convenio (2025) | Devolver resultados y borrar en 30 días | Ninguno |
 
 ## 5. Reglas
 
@@ -51,5 +50,5 @@ Registrar con quién comparte la Universidad el tratamiento de datos personales 
 | 1.1 | 2021-04-05 | Alta del proveedor A de aulas virtuales con adenda de encargo (HAL-2020-002). |
 | 2.0 | 2022-08-15 | Ciclo 2; convenio CNV-02. |
 | 2.1 | 2023-05-02 | Alta del encargado ENC-04 y del corresponsable COR-01. |
-| 2.2 | 2024-08-01 | Alta del proveedor de correo en la nube. |
-| 3.0 | 2025-08-01 | Cambio de proveedor de aulas virtuales (ENC-02); convenio CNV-03. |
+| 2.2 | 2024-03-04 | Alta del proveedor de correo en la nube. |
+| 3.0 | 2025-03-03 | Cambio de proveedor de aulas virtuales (ENC-02, sin contrato de encargo firmado). |

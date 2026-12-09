@@ -31,6 +31,23 @@ from conexion.config import MODELOS, MODELO_ACTIVO  # noqa: E402
 DIR_SKILL = RAIZ / "skill"
 ARCH_AGENTE = RAIZ / "agente" / "agente_auditoria_pims.md"
 PAUSA = 4  # segundos entre llamadas (límite de 15 solicitudes por minuto)
+TPM_MAX = 200_000  # tokens de entrada por minuto que nos permitimos (el nivel gratuito admite 250 000; conexion/config.py)
+
+
+def esperar_cuota(ventana: list[tuple[float, int]], tokens: int, aviso=print, ahora=time.monotonic, dormir=time.sleep) -> None:
+    """Espera hasta que los tokens enviados en los últimos 60 s más los de esta llamada quepan en TPM_MAX.
+    Con 33 documentos cada llamada de SK-02 lleva ~56 000 tokens: sin esta espera, cinco respuestas rápidas
+    seguidas superarían el límite por minuto y la API respondería 429, que no se reintenta."""
+    while True:
+        t = ahora()
+        ventana[:] = [(m, n) for m, n in ventana if t - m < 60]
+        usados = sum(n for _, n in ventana)
+        if not ventana or usados + tokens <= TPM_MAX:
+            ventana.append((t, tokens))
+            return
+        espera = 60 - (t - ventana[0][0]) + 1
+        aviso(f"    Pausa de {espera:.0f} s para no superar {TPM_MAX // 1000} mil tokens por minuto")
+        dormir(espera)
 AGENTE_VERSION = "0.5.1"  # 0.2: Anexo A completo y 9 lotes · 0.3: segunda pasada y resultado ajustado ·
 #                         0.3.1: citas aproximadas toleradas y regla de ausencia total ·
 #                         0.4: temperatura 0,2 y SK-03 v0.2 (un hallazgo por resultado N/O/M, respuesta JSON) ·
@@ -219,6 +236,7 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
                 "versiones": {s: requisitos.re.search(r"^version:\s*(\S+)", (DIR_SKILL / s / "SKILL.md").read_text(
                     encoding="utf-8"), requisitos.re.M).group(1) for s in ("sk02", "sk03", "sk04")}}
     n_llamada = 0
+    ventana_tokens: list[tuple[float, int]] = []  # (momento, tokens) de las llamadas del último minuto
     version = lambda s: tuple(int(x) for x in str(s).split(".") if x.isdigit())  # noqa: E731
     v031 = version(meta.get("agente_version", "0")) >= version("0.3.1")  # tolerancia y regla de ausencia
     v04 = version(meta.get("agente_version", "0")) >= version("0.4")  # temperatura y SK-03 en JSON
@@ -274,6 +292,7 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
         from conexion.gemini import generar
         if n_llamada > 1:  # el modelo «final» admite 5 solicitudes por minuto (conexion/config.py)
             time.sleep(13 if modelo == MODELOS["final"] else PAUSA)
+        esperar_cuota(ventana_tokens, tam // 4, aviso)
         try:
             temp = TEMPERATURA if v04 and (not v041 or skill == "SK-03") else None
             r = (generar(instr, partes, modelo, temperatura=temp, esquema_json=esquema) if v04

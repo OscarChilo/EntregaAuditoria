@@ -19,7 +19,7 @@ Documentar a qué países se pueden transferir datos personales y con qué base 
 
 | Activo | País | Destinatario | Base de la transferencia |
 |---|---|---|---|
-| ACT-SRV-001 | Estados Unidos (simulado) | Proveedor de la plataforma (encargado) | Cláusulas de la adenda de encargo del proveedor A (2021-04-05) |
+| ACT-SRV-001 | Estados Unidos (simulado) | Proveedor de la plataforma (encargado) | Cláusulas de la adenda de encargo del proveedor A (2021-03-30) |
 | ACT-SRV-002 | Estados Unidos (simulado) | Proveedor de correo (encargado) | En revisión (términos estándar del proveedor) |
 
 ## 3. Registro de transferencias y divulgaciones

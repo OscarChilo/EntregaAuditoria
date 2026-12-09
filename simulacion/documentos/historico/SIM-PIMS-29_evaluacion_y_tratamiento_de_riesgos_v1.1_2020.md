@@ -25,8 +25,8 @@ Escala de 1 a 4 para la consecuencia y la probabilidad; nivel = consecuencia × 
 
 | N.° | Activo | Amenaza | Vulnerabilidad | Dueño del riesgo | Consecuencia | Probabilidad | Nivel | Controles existentes |
 |---|---|---|---|---|---|---|---|---|
-| R-01 | — | Acceso remoto inseguro durante el teletrabajo | — | Jefe de la OUIS | 3 | 3 | Alto (9) | — |
-| R-03 | — | Plataforma de aulas virtuales sin contrato de encargo y con datos fuera del país | — | Director Universitario de Formación Académica | 3 | 4 | Extremo (12) | — |
+| R-01 | ACT-INF-002 Sistema académico (matrícula y registro) | Acceso remoto inseguro durante el teletrabajo | Acceso remoto sin VPN ni doble factor | Jefe de la OUIS | 3 | 3 | Alto (9) | Contraseñas |
+| R-03 | ACT-SRV-001 Plataforma de aulas virtuales en la nube | Plataforma de aulas virtuales sin contrato de encargo y con datos fuera del país | Sin contrato de encargo ni cláusulas de transferencia | Director Universitario de Formación Académica | 3 | 4 | Extremo (12) | Términos de servicio del proveedor |
 
 ## 4. Cuadro de tratamiento de riesgos
 

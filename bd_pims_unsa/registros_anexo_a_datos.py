@@ -60,7 +60,7 @@ ACTIVOS = [
          role="Responsable", basis="Ejercicio de funciones públicas", origin="Alta automática desde el sistema académico",
          retention="Hasta 1 año después del cierre del semestre", disposal="Borrado por el proveedor con constancia",
          nat=[], intl=[{"pais": "Estados Unidos (simulado)", "destinatario": "Proveedor de la plataforma (encargado)", "base": "Pendiente de documentar"}],
-         desde="2020-09-01"),
+         desde="2020-04-13"),
     dict(rat="RAT-06", code="ACT-INF-005", name="Base de egresados y bolsa de trabajo", proc="PR-O04", owner="Jefa de la Unidad de Desarrollo Estudiantil, del Egresado y Graduado",
          cust="Jefe de la OTI", loc="Portal de la bolsa de trabajo", cat="3", clas="3", freq="2", cid=(3, 3, 2),
          purpose="Difundir ofertas laborales y conectar con empleadores", cats=["identificación", "contacto", "CV"],
@@ -85,7 +85,7 @@ ACTIVOS = [
          role="Responsable", basis="Ejercicio de funciones públicas", origin="Alta del usuario institucional",
          retention="Mientras dure el vínculo con la universidad + 1 año", disposal="Baja de la cuenta y borrado por el proveedor",
          nat=[], intl=[{"pais": "Estados Unidos (simulado)", "destinatario": "Proveedor de correo (encargado)", "base": "Cláusulas contractuales del proveedor (contrato 2025-01)"}],
-         desde="2024-08-01"),
+         desde="2024-03-04"),
     dict(rat="— (no figura en el RAT v3.1)", code="ACT-SRV-003", name="Telepsicología (videoconsultas y fichas en línea)", proc="PR-O03", owner="Jefa de la Unidad de Salud y Psicopedagogía",
          cust="Jefe de la OTI", loc="Plataforma de videoconsulta en la nube", cat="4", clas="4", freq="1", cid=(5, 4, 4),
          purpose="Atención psicológica a distancia", cats=["salud mental (sensible)", "identificación", "contacto"],
@@ -123,7 +123,7 @@ OPERACIONES = [
     ("2024-07-12", "Transferencia nacional", "ACT-INF-002", "Superintendencia de educación universitaria", "Registro de grados 2024-I", "Obligación legal", "Director de Servicios Académicos", False, "", ["identificación", "grado"], "Padrón de graduados 2024-I", None),
     ("2024-10-03", "Divulgación jurídicamente vinculante", "ACT-INF-004", "Fiscalía (requerimiento simulado)", "Investigación fiscal", "Mandato legal (requerimiento escrito)", "Jefe de la Unidad de Recursos Humanos", False, "", ["identificación", "laborales"], "Copia del legajo de un trabajador; revisada por Asesoría Jurídica", None),
     ("2025-01-31", "Transferencia nacional", "ACT-INF-004", "Entidades previsionales y administración tributaria", "Declaraciones anuales", "Obligación legal", "Jefe de la Unidad de Recursos Humanos", False, "", ["identificación", "remuneraciones"], "Declaración anual 2024", None),
-    ("2025-04-14", "Flujo transfronterizo", "ACT-SRV-001", "Proveedor nuevo de aulas virtuales (encargado)", "Dictado de clases virtuales", "Pendiente de documentar", "Jefe de la OTI", True, "Estados Unidos (simulado)", ["identificación", "correo institucional", "actividad en cursos"], "Inicio del servicio con el proveedor nuevo", None),
+    ("2025-02-03", "Flujo transfronterizo", "ACT-SRV-001", "Proveedor nuevo de aulas virtuales (encargado)", "Dictado de clases virtuales", "Pendiente de documentar", "Jefe de la OTI", True, "Estados Unidos (simulado)", ["identificación", "correo institucional", "actividad en cursos"], "Inicio del servicio con el proveedor nuevo", None),
     ("2025-07-11", "Transferencia nacional", "ACT-INF-002", "Superintendencia de educación universitaria", "Registro de grados 2025-I", "Obligación legal", "Director de Servicios Académicos", False, "", ["identificación", "grado"], "Padrón de graduados 2025-I", None),
     ("2026-01-30", "Transferencia nacional", "ACT-INF-004", "Entidades previsionales y administración tributaria", "Declaraciones anuales", "Obligación legal", "Jefe de la Unidad de Recursos Humanos", False, "", ["identificación", "remuneraciones"], "Declaración anual 2025", None),
     ("2026-05-20", "Divulgación a terceros", "ACT-INF-005", "Empresa empleadora simulada A", "Postulación a una oferta laboral", "Consentimiento del egresado", "Jefa de la Unidad de Desarrollo Estudiantil, del Egresado y Graduado", False, "", ["identificación", "contacto", "CV"], "CV de 12 egresados que postularon", None),
@@ -135,11 +135,11 @@ OPERACIONES = [
 
 # ------------------------------------------------------------------------------------------------ encargados, corresponsables y convenios
 ENCARGADOS = [  # (código, encargado, servicio, activo, desde, hasta, contrato, estado del contrato, ubicación de los datos)
-    ("ENC-01", "Proveedor A de aulas virtuales (simulado)", "Plataforma de aulas virtuales", "ACT-SRV-001", "2020-09-01", "2025-03-31",
-     "Adenda de encargo del 2021-04-05 (HAL-2020-002)", "Terminado; datos borrados con constancia del 2025-05-02", "Extranjero"),
-    ("ENC-02", "Proveedor B de aulas virtuales (simulado)", "Plataforma de aulas virtuales", "ACT-SRV-001", "2025-04-01", None,
+    ("ENC-01", "Proveedor A de aulas virtuales (simulado)", "Plataforma de aulas virtuales", "ACT-SRV-001", "2020-04-13", "2025-02-28",
+     "Adenda de encargo del 2021-03-30 (HAL-2020-002), extendida a las 14 facultades el 2023-06-20", "Terminado; datos borrados con constancia del 2025-05-02", "Extranjero"),
+    ("ENC-02", "Proveedor B de aulas virtuales (simulado)", "Plataforma de aulas virtuales", "ACT-SRV-001", "2025-02-03", None,
      "Contrato de encargo en trámite (HAL-2025-001, plazo 2026-11-30, avance 60 %)", "**Sin contrato de encargo firmado**", "Extranjero"),
-    ("ENC-03", "Proveedor de correo institucional (simulado)", "Correo en la nube", "ACT-SRV-002", "2024-08-01", None,
+    ("ENC-03", "Proveedor de correo institucional (simulado)", "Correo en la nube", "ACT-SRV-002", "2024-03-04", None,
      "Contrato con cláusulas de encargo (2025-01)", "Vigente", "Extranjero"),
     ("ENC-04", "Empresa de digitalización de legajos (simulada)", "Digitalización de legajos del personal", "ACT-INF-004", "2023-03-01", "2023-12-15",
      "Contrato con cláusulas de confidencialidad y encargo (2023-02)", "Terminado; devolución y borrado certificados", "Arequipa"),
@@ -215,10 +215,14 @@ FUERA_DE_PLAZO = {(2022, 3), (2023, 5), (2024, 9), (2025, 7), (2026, 4)}  # uno 
 _DERECHOS = "AARRCOAPRA"
 
 
+FERIADOS = {"01-01", "05-01", "06-07", "06-29", "07-23", "07-28", "07-29", "08-06", "08-30", "10-08", "11-01", "12-08", "12-09", "12-25"}
+
+
 def _habil(d, n):
+    """Suma n días hábiles: sin sábados, domingos ni feriados nacionales fijos (simplificación)."""
     while n:
         d += timedelta(days=1)
-        if d.weekday() < 5:
+        if d.weekday() < 5 and d.strftime("%m-%d") not in FERIADOS:
             n -= 1
     return d
 

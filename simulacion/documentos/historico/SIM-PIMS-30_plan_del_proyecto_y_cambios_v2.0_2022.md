@@ -28,7 +28,7 @@ Adecuar el PIMS a la nueva organización: encargo de la función de protección 
 | Documentos del ciclo 2 (versión 2.0) | 2022-08-15 |
 | Migración de registros al Sistema PIMS-UNSA | 2022-12-16 |
 | Auditoría interna AUD-2022-001 | 2022-09-23 |
-| Auditoría de recertificación AUD-2022-002 | 2022-12-16 |
+| Auditoría de recertificación AUD-2022-002 | 2022-11-18 |
 
 ## 4. Organización del proyecto
 
@@ -48,7 +48,7 @@ Antes de un cambio se considera su propósito y sus consecuencias, la integridad
 | Código | Cambio | Propósito y consecuencias posibles | Condiciones antes de ejecutarlo | Recursos | Responsable | Fecha prevista | Estado |
 |---|---|---|---|---|---|---|---|
 | CAM-2022-01 | Encargo de la función de protección de datos en la Secretaría General | Dar un responsable a la privacidad; riesgo de doble función | Resolución rectoral; inducción del oficial | Personal existente | Secretario General | 2022-07-04 | Implementado |
-| CAM-2022-02 | Migración de los registros del PIMS al Sistema PIMS-UNSA | Trazabilidad; riesgo de pérdida de registros históricos | Copia de seguridad previa y conciliación de registros | OTI | Jefe de la OTI | 2022-12-16 | Implementado |
+| CAM-2022-02 | Migración de los registros del PIMS al Sistema PIMS-UNSA | Trazabilidad; riesgo de pérdida de registros históricos | Copia de seguridad previa y conciliación de registros | OTI | Jefe de la OTI | 2022-12-16 | Planificado |
 
 ## 7. Seguimiento
 

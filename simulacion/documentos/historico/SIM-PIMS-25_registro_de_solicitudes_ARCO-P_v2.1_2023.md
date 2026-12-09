@@ -50,14 +50,14 @@ Registrar cada solicitud ARCO-P desde su recepción hasta la respuesta (controle
 | ARCO-2023-0007 | 2023-04-17 | Correo | Acceso | Bienestar universitario | 2023-04-25 | 6 | Atendida | Se informó al titular qué datos se tratan y con qué finalidad |
 | ARCO-2023-0008 | 2023-05-05 | Presencial | Acceso | Matrícula y registro académico | 2023-05-18 | 9 | Atendida | Se informó al titular qué datos se tratan y con qué finalidad |
 | ARCO-2023-0009 | 2023-05-18 | Formulario web | Acceso | Admisión | 2023-05-30 | 8 | Atendida | Se informó al titular qué datos se tratan y con qué finalidad |
-| ARCO-2023-0010 | 2023-06-06 | Correo | Rectificación | Bolsa de trabajo | 2023-06-16 | 8 | Atendida | Datos corregidos en el sistema |
+| ARCO-2023-0010 | 2023-06-06 | Correo | Rectificación | Bolsa de trabajo | 2023-06-19 | 8 | Atendida | Datos corregidos en el sistema |
 | ARCO-2023-0011 | 2023-07-15 | Formulario web | Rectificación | Gestión de personal | 2023-07-20 | 4 | Atendida | Datos corregidos en el sistema |
-| ARCO-2023-0012 | 2023-07-21 | Correo | Cancelación | Bienestar universitario | 2023-08-04 | 10 | Atendida | Datos suprimidos (salvo los de conservación legal) |
+| ARCO-2023-0012 | 2023-07-21 | Correo | Cancelación | Bienestar universitario | 2023-08-07 | 10 | Atendida | Datos suprimidos (salvo los de conservación legal) |
 | ARCO-2023-0013 | 2023-08-09 | Presencial | Oposición | Matrícula y registro académico | 2023-08-23 | 10 | Atendida | Se dejó de tratar los datos para la finalidad objetada |
 | ARCO-2023-0014 | 2023-08-13 | Formulario web | Acceso | Admisión | 2023-08-21 | 6 | Atendida | Se informó al titular qué datos se tratan y con qué finalidad |
 | ARCO-2023-0015 | 2023-09-14 | Correo | Portabilidad | Bolsa de trabajo | 2023-09-28 | 10 | Atendida | Datos transmitidos a la institución indicada por el titular |
 | ARCO-2023-0016 | 2023-10-17 | Formulario web | Rectificación | Gestión de personal | 2023-10-27 | 8 | Atendida | Datos corregidos en el sistema |
-| ARCO-2023-0017 | 2023-10-19 | Correo | Acceso | Bienestar universitario | 2023-11-02 | 10 | Atendida | Se informó al titular qué datos se tratan y con qué finalidad |
+| ARCO-2023-0017 | 2023-10-19 | Correo | Acceso | Bienestar universitario | 2023-11-03 | 10 | Atendida | Se informó al titular qué datos se tratan y con qué finalidad |
 | ARCO-2023-0018 | 2023-11-18 | Presencial | Acceso | Matrícula y registro académico | 2023-11-30 | 9 | Atendida | Se informó al titular qué datos se tratan y con qué finalidad |
 | ARCO-2023-0019 | 2023-11-21 | Formulario web | Acceso | Admisión | 2023-11-27 | 4 | Atendida | Se informó al titular qué datos se tratan y con qué finalidad |
 

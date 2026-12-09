@@ -6,7 +6,7 @@
 |---|---|
 | Código | SIM-PIMS-28 |
 | Versión | 2.2 |
-| Fecha de aprobación | 2024-08-01 |
+| Fecha de aprobación | 2024-03-04 |
 | Elaborado por | Secretaría General |
 | Aprobado por | Oficial de datos personales (encargo) |
 | Clasificación | Uso interno |
@@ -42,4 +42,4 @@ Valoración: confidencialidad, integridad y disponibilidad de 1 a 5; valor = pro
 |---|---|---|
 | 1.0 | 2019-09-02 | Inventario inicial (hoja de cálculo de la OUIS). |
 | 2.0 | 2022-08-15 | Inventario en el Sistema PIMS-UNSA; actividad de investigación. |
-| 2.2 | 2024-08-01 | Alta del correo en la nube. |
+| 2.2 | 2024-03-04 | Alta del correo en la nube. |

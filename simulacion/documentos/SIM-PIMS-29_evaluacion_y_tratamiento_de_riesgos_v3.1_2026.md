@@ -87,7 +87,7 @@ Cuadros elaborados por la OPDP con los dueños de proceso en la sesión de calib
 
 | Versión | Fecha | Cambio |
 |---|---|---|
-| 1.0 | 2019-06-28 | Periodo 2019. |
+| 1.0 | 2019-08-30 | Periodo 2019 (primera evaluación). |
 | 1.1 | 2020-06-30 | Periodo 2020. |
 | 1.2 | 2021-06-30 | Periodo 2021. |
 | 2.0 | 2022-06-30 | Periodo 2022. |

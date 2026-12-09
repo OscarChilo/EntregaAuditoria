@@ -25,8 +25,8 @@ Escala de 1 a 4 para la consecuencia y la probabilidad; nivel = consecuencia × 
 
 | N.° | Activo | Amenaza | Vulnerabilidad | Dueño del riesgo | Consecuencia | Probabilidad | Nivel | Controles existentes |
 |---|---|---|---|---|---|---|---|---|
-| R-01 | — | Fichas en papel con datos sensibles sin resguardo | — | Jefa de la Unidad de Salud y Psicopedagogía | 4 | 3 | Extremo (12) | — |
-| R-02 | — | Capacitación sin evaluación de eficacia | — | Jefe de la Unidad de Recursos Humanos | 3 | 2 | Medio (6) | — |
+| R-01 | ACT-INF-003 Historias clínicas y fichas socioeconómicas | Fichas en papel con datos sensibles sin resguardo | Fichas en papel en estantes abiertos | Jefa de la Unidad de Salud y Psicopedagogía | 4 | 3 | Extremo (12) | Oficina con llave |
+| R-02 | ACT-INF-002 Sistema académico (matrícula y registro) | Capacitación sin evaluación de eficacia | Cursos sin examen ni evaluación de eficacia | Jefe de la Unidad de Recursos Humanos | 3 | 2 | Medio (6) | Registro de asistencia |
 
 ## 4. Cuadro de tratamiento de riesgos
 
@@ -43,7 +43,7 @@ Cuadros elaborados por la Secretaría General con los dueños de proceso en la s
 
 | Versión | Fecha | Cambio |
 |---|---|---|
-| 1.0 | 2019-06-28 | Periodo 2019. |
+| 1.0 | 2019-08-30 | Periodo 2019 (primera evaluación). |
 | 1.1 | 2020-06-30 | Periodo 2020. |
 | 1.2 | 2021-06-30 | Periodo 2021. |
 | 2.0 | 2022-06-30 | Periodo 2022. |

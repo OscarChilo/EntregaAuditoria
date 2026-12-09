@@ -6,6 +6,8 @@
 > - Las partes interesadas deben incluir a los **titulares de IIP** (4.2).
 > - Se agregan columnas para el **periodo de vigencia** (línea de tiempo 2019–2026) y para el **estado de verificación** de cada norma.
 > - Se unen el procedimiento y la lista en un solo formulario.
+>
+> Versión poblada de demostración: SIM-PIMS-33 (2019–2026; bloque 4). Los números y la vigencia de las normas siguen **por verificar** (paso F).
 
 | Campo | Valor |
 |---|---|

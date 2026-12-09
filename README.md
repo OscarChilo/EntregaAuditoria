@@ -78,6 +78,8 @@ El modelo recibe solo códigos, fechas, cargos y conteos: **ningún nombre, corr
 - **RG-09** (7.5.2 · 7.5.3): estado de aprobación de cada documento de evidencia, según su encabezado y la lista maestra (`core_document`).
 - Pruebas: `pruebas/prueba_verificador.py`.
 
+**v0.7.2 (paso F):** cuando el modelo escribe «|» dentro de una celda, la fila se reconstruye. El resultado es la primera celda válida desde la 4.ª columna, y antes esas filas se perdían. `agente/medir_varias.py` consolida varias ejecuciones con la media y el rango.
+
 ## Agente v0.6: asistente del auditor
 
 Plan y criterios: `docs/plan_asistente_auditor.md`. Trabaja sobre una ejecución v0.5 (con `seguimiento.csv`) y la BD-PIMS-UNSA. Es distinto de `asistente/`, que guarda la identidad del asistente conversacional del paso 3 del curso.
@@ -183,6 +185,13 @@ Ver `docs/despliegue_nube.md` (Streamlit Community Cloud, gratuito). La clave y 
 - En el nivel gratuito, Google puede usar el contenido enviado: envíe solo documentos públicos o de prueba y oculte los nombres de personas.
 
 ## Resultados de las pruebas
+
+**Medición final (paso F, agente v0.7.2, 3 ejecuciones reales con `gemini-3.5-flash-lite`):**
+- 13.0 de 17 vacíos sembrados detectados (rango 12–14), 11.7 con la clasificación exacta;
+- 26 posibles falsos positivos (rango 15–33), revisados a mano;
+- 4 de 5 hallazgos anteriores con el seguimiento correcto.
+
+Detalle, revisión de los falsos positivos y limitaciones: [docs/medicion_paso_F.md](docs/medicion_paso_F.md). Lo que sigue es el historial de las primeras versiones.
 
 `resultados_agente/README.md` resume las siete ejecuciones del agente sobre el conjunto de prueba. La versión de referencia de esta entrega es el **agente v0.4.1** (ejecución 7, `resultados_agente/ejecucion7_20261105-195436_AUD-2026-001`):
 

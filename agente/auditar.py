@@ -49,7 +49,7 @@ def esperar_cuota(ventana: list[tuple[float, int]], tokens: int, aviso=print, ah
         espera = 60 - (t - ventana[0][0]) + 1
         aviso(f"    Pausa de {espera:.0f} s para no superar {TPM_MAX // 1000} mil tokens por minuto")
         dormir(espera)
-AGENTE_VERSION = "0.7.1"  # 0.2: Anexo A completo y 9 lotes · 0.3: segunda pasada y resultado ajustado ·
+AGENTE_VERSION = "0.7.2"  # 0.2: Anexo A completo y 9 lotes · 0.3: segunda pasada y resultado ajustado ·
 #                         0.3.1: citas aproximadas toleradas y regla de ausencia total ·
 #                         0.4: temperatura 0,2 y SK-03 v0.2 (un hallazgo por resultado N/O/M, respuesta JSON) ·
 #                         0.4.1: la temperatura 0,2 solo en SK-03; SK-02 y SK-04 con la del modelo ·
@@ -60,7 +60,9 @@ AGENTE_VERSION = "0.7.1"  # 0.2: Anexo A completo y 9 lotes · 0.3: segunda pasa
 #                              pruebas RG de sus requisitos; las exportaciones de registros no son evidencia documental ·
 #                         0.7.1: citas débiles (encabezado, título, propósito, historial, acción declarada) → segunda
 #                                pasada y como máximo O; seguimiento coherente con el resultado del mismo requisito;
-#                                RG-09 estado de aprobación de los documentos
+#                                RG-09 estado de aprobación de los documentos ·
+#                         0.7.2: filas con «|» dentro de las citas y sin columna de hallazgo: el resultado es la
+#                                primera celda válida (en las ejecuciones 14–16 tres filas perdían su resultado)
 TAM_REVISION = 15  # filas por llamada en la segunda pasada
 TEMPERATURA = 0.2  # v0.4: todas las llamadas · desde la v0.4.1: solo la redacción de SK-03
 
@@ -253,6 +255,7 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
     v051 = version(meta.get("agente_version", "0")) >= version("0.5.1")  # segunda pasada del seguimiento
     v07 = version(meta.get("agente_version", "0")) >= version("0.7")  # pruebas sobre registros
     v071 = version(meta.get("agente_version", "0")) >= version("0.7.1")  # citas débiles y coherencia del seguimiento
+    v072 = version(meta.get("agente_version", "0")) >= version("0.7.2")  # reconstrucción de filas con «|»
     bd = abrir_bd(plan) if v05 else None
     comparaciones, pendientes, bloque_sk02 = [], [], bloque_docs
     if bd:
@@ -346,7 +349,7 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
         if "error" in r:
             guardar_meta()
             return {"ok": False, "mensaje": f"Error: {r['error']}", "carpeta": carpeta}
-        v = verificar.sk02(r["texto"], r["finish_reason"], lote, textos, f"SK-02 · {nombre}", tolerancia=v031, est=est)
+        v = verificar.sk02(r["texto"], r["finish_reason"], lote, textos, f"SK-02 · {nombre}", tolerancia=v031, est=est, reconstruir=v072)
         resultados += v["resultados"]
         observaciones += v["observaciones"]
         citas += v["citas"]
@@ -361,7 +364,7 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
             if "error" in r:
                 guardar_meta()
                 return {"ok": False, "mensaje": f"Error: {r['error']}", "carpeta": carpeta}
-            v = verificar.sk02(r["texto"], r["finish_reason"], reqs_seg, textos, "SK-02 · seguimiento", tolerancia=True, est=est)
+            v = verificar.sk02(r["texto"], r["finish_reason"], reqs_seg, textos, "SK-02 · seguimiento", tolerancia=True, est=est, reconstruir=v072)
             observaciones += v["observaciones"]
             citas += [dict(c, paso="seguimiento") for c in v["citas"]]
             filas_seg = v["resultados"]
@@ -389,7 +392,7 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
                 guardar_meta()
                 return {"ok": False, "mensaje": f"Error: {r['error']}", "carpeta": carpeta}
             v = verificar.sk02(r["texto"], r["finish_reason"], [q for q, _ in grupo], textos,
-                               f"SK-02 · segunda pasada {k // TAM_REVISION + 1}", tolerancia=v031, est=est)
+                               f"SK-02 · segunda pasada {k // TAM_REVISION + 1}", tolerancia=v031, est=est, reconstruir=v072)
             segunda |= {f["id"]: f for f in v["resultados"]}
             observaciones += v["observaciones"]
             citas += [dict(c, paso="segunda pasada") for c in v["citas"]]
@@ -423,7 +426,7 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
                 guardar_meta()
                 return {"ok": False, "mensaje": f"Error: {r['error']}", "carpeta": carpeta}
             v = verificar.sk02(r["texto"], r["finish_reason"], [q for q, _ in obs_seg], textos,
-                               "SK-02 · segunda pasada del seguimiento", tolerancia=True, est=est)
+                               "SK-02 · segunda pasada del seguimiento", tolerancia=True, est=est, reconstruir=v072)
             observaciones += v["observaciones"]
             citas += [dict(c, paso="segunda pasada del seguimiento") for c in v["citas"]]
             nuevas = {f["id"]: f for f in v["resultados"]}

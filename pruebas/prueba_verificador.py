@@ -72,6 +72,13 @@ for cita, caso in (("Cuando cambia el proceso. Después de un incidente. Al año
     chequear(verificar.clasificar_cita(cita, "D", {"D": lista}) == "literal", f"cita que {caso}")
 chequear(verificar.clasificar_cita("Se revisa cada semana.", "D", {"D": lista}) == "no literal", "cita inventada")
 
+# Filas con «|» dentro de las citas y sin columna de hallazgo
+lote = [{"id": "A.9.9", "requisito": "r", "proceso": "p", "elementos": [{"codigo": "E1", "texto": "t", "recomendacion": False}]}]
+resp = ('| A.9.9 | r | E1 Contradicho ← "ACT-1 | Equipo | — | sin evaluación" [DOC-01 §2] | N | DOC-01 no evalúa el equipo. |\n'
+        "--- FIN SK-02 ---")
+f = verificar.sk02(resp, "STOP", lote, {"DOC-01": "act-1 equipo — sin evaluación"}, "p", True, est, reconstruir=True)["resultados"][0]
+chequear(f["resultado"] == "N" and f["evidencia"].startswith("DOC-01 no evalúa"), f"fila reconstruida: {f['resultado']}")
+
 # Resultado v0.7.1
 def fila(res, estados, nolit=(), debiles=None, id_r="Sí"):
     return {"resultado": res, "elementos": [{"codigo": f"E{i + 1}", "estado": s, "doc": "DOC-01"} for i, s in enumerate(estados)],

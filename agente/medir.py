@@ -9,6 +9,7 @@ elemento: eso lo revisa el equipo con medicion.md.
 
 import argparse
 import csv
+import glob
 import re
 import sys
 from pathlib import Path
@@ -41,7 +42,8 @@ def main() -> int:
     ap.add_argument("--salida", help="Archivo de salida (por defecto <carpeta>/medicion.md)")
     ap.add_argument("--sobrescribir", action="store_true", help="Reemplazar una medicion.md existente")
     a = ap.parse_args()
-    carpeta = Path(a.carpeta)
+    coinciden = sorted(glob.glob(a.carpeta))  # PowerShell no expande comodines
+    carpeta = Path(coinciden[-1] if coinciden else a.carpeta)
     salida = Path(a.salida) if a.salida else carpeta / "medicion.md"
     if salida.exists() and not a.sobrescribir:
         print(f"Ya existe {salida}: las mediciones guardadas son historial. Use --salida otro.md o --sobrescribir.")

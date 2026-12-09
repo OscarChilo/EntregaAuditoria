@@ -170,8 +170,9 @@ def _obs(lista, paso, regla, detalle):
 
 
 def sk02(texto: str, finish: str | None, lote: list[dict], docs: dict[str, str], paso: str,
-         tolerancia: bool = False, est: dict[str, dict] | None = None) -> dict:
-    """est (agente v0.7.1): estructura de los documentos para detectar citas débiles; None = sin esa revisión."""
+         tolerancia: bool = False, est: dict[str, dict] | None = None, reconstruir: bool = False) -> dict:
+    """est (agente v0.7.1): estructura de los documentos para detectar citas débiles; None = sin esa revisión.
+    reconstruir (agente v0.7.2): el resultado es la primera celda válida desde la 4.ª columna (citas con «|»)."""
     obs, citas = [], []
     if finish != "STOP" or CIERRE["SK-02"] not in texto:
         _obs(obs, paso, "truncamiento", f"Motivo de fin {finish}; bloque de cierre {'presente' if CIERRE['SK-02'] in texto else 'ausente'}")
@@ -179,6 +180,13 @@ def sk02(texto: str, finish: str | None, lote: list[dict], docs: dict[str, str],
     rx = re.compile("|".join(re.escape(i) for i in esperados))
     vistas, resultados = {}, []
     for c in filas(texto, rx):
+        k = next((k for k in range(3, len(c)) if c[k].strip() in RESULTADOS), None)
+        if reconstruir and k is not None and k > 3:  # v0.7.2: «|» dentro de las citas, con o sin columna de hallazgo
+            _obs(obs, paso, "formato", f"{c[0]}: carácter «|» dentro de los elementos; se reconstruye la fila")
+            resto = c[k + 1:]
+            evid = resto[0] if resto else ""
+            hall = " | ".join(resto[1:]) if len(resto) > 1 else (evid if c[k].strip() in ("N", "O", "M") else "—")
+            c = [c[0], c[1], " | ".join(c[2:k]), c[k], evid, hall]
         if len(c) == 5 and c[3].strip() in RESULTADOS:  # falta una celda: la última trae la evidencia y el hallazgo
             _obs(obs, paso, "formato", f"{c[0]}: la fila tiene 5 columnas; la última se usa como evidencia y como hallazgo")
             c = c + [c[4] if c[3].strip() in ("N", "O", "M") else "—"]

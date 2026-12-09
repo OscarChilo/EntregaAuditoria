@@ -26,7 +26,8 @@ def leer_clave(ruta: Path) -> tuple[list[dict], set[str]]:
     for linea in ruta.read_text(encoding="utf-8").splitlines():
         c = celdas(linea) if linea.startswith("|") else []
         if c and re.fullmatch(r"S-\d+", c[0]):
-            sembrados.append({"id": c[0], "doc": c[1], "req": c[2], "elemento": c[3], "esperado": c[4],
+            ids = RE_ID.findall(c[2])  # «7.4 (y A.2.5)» -> 7.4: el requisito principal es el primero
+            sembrados.append({"id": c[0], "doc": c[1], "req": ids[0] if ids else c[2], "elemento": c[3], "esperado": c[4],
                               "aceptable": c[5] if c[5] != "—" else ""})
         elif c and re.fullmatch(r"A-\d+", c[0]):
             aceptables |= set(RE_ID.findall(c[2]))

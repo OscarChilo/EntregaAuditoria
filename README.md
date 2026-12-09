@@ -5,6 +5,7 @@ Aplicación con IA para la gestión de privacidad según **ISO/IEC 27701:2025**:
 - **Evaluar política:** revisa una política de privacidad publicada frente a los 78 controles del Anexo A e identifica posibles vacíos documentales, con cita y página de cada evidencia (skill SK-01).
 - **Auditoría:** el agente de evidencias y auditoría verifica los documentos del PIMS frente a las cláusulas 4–10 y los 78 controles del Anexo A, propone hallazgos (N / O / M) y planes de acción en el formato del módulo Auditorías del Sistema PIMS-UNSA, y redacta las conclusiones del informe (skills SK-02 a SK-04). El equipo registra su revisión de cada hallazgo.
 - **Chat:** preguntas sobre una ejecución guardada, con citas verificadas automáticamente.
+- **Asistente del auditor (v0.6):** el auditor da una instrucción («cita a los implicados mañana a las 10 en…») y el asistente prepara un correo distinto para cada responsable según su situación (advertencia, atención, felicitación), recordatorios de planes de acción, solicitudes de evidencia guías de entrevista, convocatorias a las reuniones de apertura y cierre con borrador de acta, la derivación de las no conformidades a Acciones Correctivas, el resumen ejecutivo para la dirección, la lectura de las respuestas recibidas y la revisión del equipo auditor. Nada se envía sin aprobación; el envío es simulado.
 
 Modelo: `gemini-3.5-flash-lite` (API de Gemini, nivel gratuito). Los resultados son **propuestas que el equipo auditor revisa**: no certifican cumplimiento.
 
@@ -52,6 +53,29 @@ Cuando el código de la auditoría del plan está registrado en la BD-PIMS-UNSA 
 | `agente/salidas.py` | Códigos `HAL-AAAA-NNN`, `seguimiento.md`, `carga_BD-PIMS-UNSA.sql` (C2–C8, sin nombres de personas) y, en el informe, el uso de IA según ISO/IEC 42001 | No |
 
 Salidas nuevas de cada ejecución: `seguimiento.md/.csv`, `comparacion_versiones.md`, `programa_auditoria.md` y `carga_BD-PIMS-UNSA.sql` (se carga después de la revisión del equipo, encima de las tres capas de `bd_pims_unsa/`).
+
+## Agente v0.6: asistente del auditor
+
+Plan y criterios: `docs/plan_asistente_auditor.md`. Trabaja sobre una ejecución v0.5 (con `seguimiento.csv`) y la BD-PIMS-UNSA. Es distinto de `asistente/`, que guarda la identidad del asistente conversacional del paso 3 del curso.
+
+| Pieza | Qué hace | Usa IA |
+|---|---|---|
+| `agente/asistente_instrucciones.md` | Instrucciones del asistente con los 4 pilares **RAFA** (Rol, Acción, Formato, Ajuste) | — |
+| `agente/asistente.py` | Interpreta la instrucción con **function calling** (10 herramientas: `citar_implicados`, `recordar_planes`, `pedir_evidencia`, `preparar_entrevistas`, `consultar`, `convocar_reunion`, `derivar_no_conformidades`, `resumen_direccion`, `revisar_respuestas`, `revisar_equipo_auditor`); si Gemini no responde, con reglas. Prepara el lote de borradores, lo verifica y, tras la aprobación, lo envía | 1 llamada para interpretar + 1 por plantilla |
+| `agente/asistente_datos.py` | Destinatarios y grupos **por regla**: N o seguimiento NO EFICAZ → advertencia (y pregunta «¿qué necesita para cumplir?»); O, M o EN PLAZO → atención; EFICAZ → felicitación. Resuelve el cargo registrado (con el nombre de su año) a la persona que lo ocupa hoy; si no puede, pregunta | No |
+| `agente/plantillas_correo/` | Una plantilla por caso, cada una con su RAFA y un texto de respaldo. El modelo solo escribe el párrafo central; saludo, indicaciones, lista de hallazgos, firma y aviso de IA los arma el programa | — |
+| `conexion/correo.py` | Lista blanca `@unsa-simulada.example`, `.eml`, invitación `.ics`, adjuntos (.csv, .md), entrega opcional a Mailpit y lectura de su bandeja (respuestas) | No |
+
+Reglas: a Gemini solo van cargos, códigos y resúmenes (nunca nombres ni correos); cada persona ve solo sus hallazgos; el párrafo del modelo se descarta si menciona hallazgos ajenos, fechas, nombres, enlaces o sanciones; los correos los firma y aprueba el usuario de la aplicación; todo queda en `resultados_asistente/<lote>/bitacora.json`. Las respuestas de los implicados se registran en `resultados_asistente/necesidades_derivadas.csv` como propuesta de derivación a **Acciones Correctivas** (`core_auditactionplan` es AUD → ACC) o a **Capacitación** (`core_training*`): el Agente de Auditoría no escribe en las tablas de otros agentes.
+
+Bandeja de correo simulada (opcional, con Docker Desktop abierto):
+
+```powershell
+docker run -d --name mailpit-pims -p 8025:8025 -p 1025:1025 axllent/mailpit
+$env:ASISTENTE_SMTP = "localhost:1025"
+```
+
+Los correos aprobados aparecen en `http://localhost:8025`. Sin Mailpit (o en la nube) se guardan como `.eml` y se descargan desde la aplicación.
 
 ## Uso en Windows
 
@@ -105,13 +129,25 @@ Sin clave, la aplicación permite revisar las ejecuciones guardadas, pero no eje
 
 (programa plurianual calculado con la BD-PIMS-UNSA, sin Gemini.)
 
+```powershell
+.\.venv\Scripts\python.exe -m agente.asistente resultados_agente\ejecucion9_20261202-222400_AUD-2026-001 "Cita a los implicados mañana a las 10:00 en la Oficina de Gestión de la Calidad" --firmante "Su nombre" --cargo-firmante "Auditor interno"
+```
+
+(asistente del auditor: prepara los borradores en `resultados_asistente/`; `--seco` sin Gemini; `--aprobar-todo` solo para pruebas.)
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 pruebas\prueba_asistente.py
+```
+
+(pruebas del asistente sin red, con respuestas falsas de Gemini.)
+
 ## Publicar en la nube
 
 Ver `docs/despliegue_nube.md` (Streamlit Community Cloud, gratuito). La clave y la contraseña de la aplicación se configuran como secretos de la plataforma.
 
 ## Cuota y datos
 
-- Evaluar una política: 1 solicitud · Auditoría completa: de 13 a 16 (9 lotes, seguimiento de hallazgos anteriores, segunda pasada, hallazgos y conclusiones) · Chat: 1 por pregunta.
+- Evaluar una política: 1 solicitud · Auditoría completa: de 13 a 16 (9 lotes, seguimiento de hallazgos anteriores, segunda pasada, hallazgos y conclusiones) · Chat: 1 por pregunta · Asistente: de 1 a 5 por pedido (interpretar + un párrafo por grupo).
 - En el nivel gratuito, Google puede usar el contenido enviado: envíe solo documentos públicos o de prueba y oculte los nombres de personas.
 
 ## Resultados de las pruebas

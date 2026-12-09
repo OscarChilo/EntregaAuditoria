@@ -48,7 +48,7 @@ def requisitos(pendientes: list[dict]) -> list[dict]:
         if h["regla"]:
             continue
         reqs.append({
-            "id": h["codigo"], "proceso": PROCESO,
+            "id": h["codigo"], "proceso": PROCESO, "accion": h["accion"],
             "requisito": f"Verificación de {h['codigo']} ({h['clasificacion']}, {h['auditoria']}, requisito "
                          f"{h['requisito']} de {h['edicion']}): {h['descripcion']}",
             "id_r": "Sí: la eficacia de la acción se demuestra con la información documentada vigente",
@@ -97,3 +97,18 @@ def consolidar(pendientes: list[dict], filas_sk02: list[dict]) -> list[dict]:
         out.append(dict(base, etiqueta=et, evidencia=f["evidencia"], origen=f"SK-02 ({f['resultado']})",
                         clasificacion_reapertura=reap, fila=f))
     return out
+
+
+def coherencia(verifs: list[dict], resultados: list[dict]) -> None:
+    """Agente v0.7.1 (ISO 19011:2026 6.7): un seguimiento EFICAZ no es coherente si el mismo requisito (cláusulas
+    4–10, cuya numeración no cambió entre ediciones) sale N u O en esta misma auditoría. Pasa a NO EFICAZ y se
+    reabre con esa clasificación; el revisor confirma que el hallazgo nuevo trate el mismo problema."""
+    por_id = {r["id"]: r for r in resultados}
+    for v in verifs:
+        r = por_id.get(v["requisito"])
+        if v["etiqueta"] != "EFICAZ" or not r or r["resultado"] not in ("N", "O") or not v["requisito"][0].isdigit():
+            continue
+        v.update(etiqueta="NO EFICAZ", clasificacion_reapertura=r["resultado"],
+                 origen=v["origen"] + f" + regla de coherencia: {v['requisito']} tiene resultado {r['resultado']} en esta auditoría",
+                 evidencia=v["evidencia"] + f" Sin embargo, en esta auditoría el requisito {v['requisito']} resultó "
+                                            f"{r['resultado']}: {r['evidencia']}")

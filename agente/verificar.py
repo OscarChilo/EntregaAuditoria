@@ -27,6 +27,31 @@ def norm(t: str) -> str:
     return re.sub(r"\s+", " ", t).strip().lower()
 
 
+# Separadores de fragmentos de una cita: elisiones («...», «…», «[...]», «(...)») y celdas unidas con « · »
+RE_ELISION = re.compile(r"\(\s*(?:\.\.\.|…)\s*\)|\[\s*(?:\.\.\.|…)\s*\]|\.\.\.|…|\s·\s")
+
+
+RE_ECO_REF = re.compile(r"^\s*\[?[A-Za-z][A-Za-z0-9._-]*-\d+\s*(?:§\s*[^|\]]*)?\]?\s*\|\s*")
+
+
+def sin_eco_de_referencia(cita: str) -> str:
+    """Quita la referencia que el modelo a veces repite dentro de las comillas («SIM-PIMS-08 §4 | texto»): es un eco
+    de formato, no parte de la cita."""
+    return RE_ECO_REF.sub("", cita, count=1)
+
+
+def texto_para_citas(t: str) -> str:
+    """Agente v0.7.1: el texto normalizado con y sin las viñetas o números de lista, separados por un salto que
+    ninguna cita cruza: la cita vale si es literal en cualquiera de las dos formas."""
+    return norm(t) + " \u241e " + norm(sin_vinetas(t))
+
+
+def sin_vinetas(t: str) -> str:
+    """Agente v0.7.1: quita las viñetas y números de lista al inicio de línea («- », «1. »), para que una cita que une
+    elementos consecutivos de una lista se reconozca como literal."""
+    return re.sub(r"(?m)^[ \t]*(?:[-*+]|\d+[.)])[ \t]+", "", t)
+
+
 def celdas(linea: str) -> list[str]:
     return [x.strip() for x in linea.strip().strip("|").split("|")]
 
@@ -59,7 +84,7 @@ def _aproximada(partes: list[str], texto: str) -> bool:
 def clasificar_cita(cita: str, codigo: str | None, docs: dict[str, str], tolerancia: bool = False) -> str:
     """literal · literal en otro documento · aproximada (solo con tolerancia) · no literal · documento inexistente."""
     # «...», «…» y « · » separan fragmentos (p. ej., celdas de una tabla); cada fragmento debe ser literal
-    partes = [norm(p) for p in re.split(r"\.\.\.|…|\[\.\.\.\]|\s·\s", cita) if norm(p)]
+    partes = [norm(p) for p in re.split(RE_ELISION, sin_eco_de_referencia(cita)) if norm(p)]
     en = lambda t: all(p in t for p in partes)  # noqa: E731
     if codigo and codigo in docs and en(docs[codigo]):
         return "literal"
@@ -70,6 +95,61 @@ def clasificar_cita(cita: str, codigo: str | None, docs: dict[str, str], toleran
     if tolerancia and codigo in docs and _aproximada(partes, docs[codigo]):
         return "aproximada"
     return "no literal"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Citas débiles (agente v0.7.1): literales, pero no demuestran el elemento (criterios.md §2)
+# ---------------------------------------------------------------------------------------------------------------
+RE_SEC_PROPOSITO = re.compile(r"^(?:\d+(?:\.\d+)*\.?\s*)?(prop[oó]sito|objetivo|objeto|finalidad)(?: del documento)?\s*$", re.I)
+RE_SEC_HISTORIAL = re.compile(r"historial", re.I)
+RE_SEPARADOR = re.compile(r"^\|?\s*:?-{3,}")
+
+
+def estructura(textos_crudos: dict[str, str]) -> dict[str, dict]:
+    """Por documento: encabezados (títulos y filas de cabecera de las tablas) y secciones con su tipo
+    (propósito, historial o cuerpo), normalizados con norm()."""
+    out = {}
+    for cod, texto in textos_crudos.items():
+        lineas = texto.splitlines()
+        encab, secciones, tipo, buf = set(), [], "cuerpo", []
+        for i, l in enumerate(lineas):
+            s = l.strip()
+            if s.startswith("#"):
+                secciones.append((tipo, norm("\n".join(buf))))
+                buf, h = [], s.lstrip("#").strip()
+                encab.add(norm(h))
+                tipo = "proposito" if RE_SEC_PROPOSITO.match(h) else "historial" if RE_SEC_HISTORIAL.search(h) else "cuerpo"
+                continue
+            if s.startswith("|") and i + 1 < len(lineas) and RE_SEPARADOR.match(lineas[i + 1].strip()):
+                encab.add(norm(s))
+            buf.append(l)
+        secciones.append((tipo, norm("\n".join(buf))))
+        out[cod] = {"encabezados": {h for h in encab if h}, "secciones": secciones}
+    return out
+
+
+def motivo_debil(cita: str, codigo: str | None, est: dict[str, dict], accion: str | None = None) -> str:
+    """Por qué una cita literal no demuestra el elemento; «» si es una cita de contenido."""
+    partes = [norm(p) for p in re.split(RE_ELISION, sin_eco_de_referencia(cita)) if norm(p)]
+    if not partes:
+        return ""
+    if sum(len(p.split()) for p in partes) < 3:
+        return "una cita de menos de 3 palabras, sin el contexto de su fila"
+    if accion:
+        a = norm(accion)
+        if any(len(p.split()) >= 5 and (p in a or a in p) for p in partes):
+            return "el texto de la acción comprometida, no su implementación"
+    e = est.get(codigo or "")
+    if not e:
+        return ""
+    if all(any(p in h for h in e["encabezados"]) for p in partes):
+        return "un encabezado de tabla o un título de sección, no su contenido"
+    tipos = {t for t, txt in e["secciones"] if all(p in txt for p in partes)}
+    if tipos and tipos <= {"proposito"}:
+        return "el propósito del documento, que anuncia y no demuestra"
+    if tipos and tipos <= {"historial"}:
+        return "el historial de cambios, que declara el cambio y no lo demuestra"
+    return ""
 
 
 def elementos_de_celda(celda: str) -> list[dict]:
@@ -90,7 +170,8 @@ def _obs(lista, paso, regla, detalle):
 
 
 def sk02(texto: str, finish: str | None, lote: list[dict], docs: dict[str, str], paso: str,
-         tolerancia: bool = False) -> dict:
+         tolerancia: bool = False, est: dict[str, dict] | None = None) -> dict:
+    """est (agente v0.7.1): estructura de los documentos para detectar citas débiles; None = sin esa revisión."""
     obs, citas = [], []
     if finish != "STOP" or CIERRE["SK-02"] not in texto:
         _obs(obs, paso, "truncamiento", f"Motivo de fin {finish}; bloque de cierre {'presente' if CIERRE['SK-02'] in texto else 'ausente'}")
@@ -138,7 +219,7 @@ def sk02(texto: str, finish: str | None, lote: list[dict], docs: dict[str, str],
             _obs(obs, paso, "coherencia", f"{c[0]}: «{res}» no es coherente con sus elementos ({c[2][:120]})")
         if res in ("N", "O", "M") and c[5].strip() in ("", "—", "-"):
             _obs(obs, paso, "hallazgo", f"{c[0]}: resultado {res} sin hallazgo propuesto")
-        no_literales = []
+        no_literales, debiles = [], {}
         for e in els:
             if e["estado"] in ("Respalda", "Contradicho"):
                 if not e["cita"]:
@@ -151,13 +232,20 @@ def sk02(texto: str, finish: str | None, lote: list[dict], docs: dict[str, str],
                     _obs(obs, paso, "citas", f"{c[0]} {e['codigo']}: cita {cat} «{e['cita'][:80]}»")
                     if e["estado"] == "Respalda" and cat not in ("literal en otro documento", "aproximada"):
                         no_literales.append(e["codigo"])
+                if est is not None and e["estado"] == "Respalda" and e["codigo"] not in no_literales:
+                    motivo = motivo_debil(e["cita"], e["doc"], est, req.get("accion"))
+                    if motivo:
+                        debiles[e["codigo"]] = motivo
+                        _obs(obs, paso, "citas débiles", f"{c[0]} {e['codigo']}: «{e['cita'][:80]}» es {motivo}")
         # Alertas para el revisor: un resultado favorable que se apoya en citas que no están en el documento,
         # o un resultado incoherente con sus elementos, no debe aceptarse sin leer la evidencia.
         if res in ("Conforme", "M") and no_literales:
             fila["alertas"].append(f"Revisar: {res} apoyado en cita no literal ({', '.join(no_literales)})")
         if not coherente:
             fila["alertas"].append("Revisar: resultado incoherente con sus elementos")
-        fila.update({"no_literales": no_literales, "coherente": coherente, "rec": rec})
+        if res in ("Conforme", "M", "O") and debiles:
+            fila["alertas"].append(f"Revisar: {res} apoyado en citas débiles ({', '.join(debiles)})")
+        fila.update({"no_literales": no_literales, "coherente": coherente, "rec": rec, "debiles": debiles})
     for i in esperados:
         if i not in vistas:
             _obs(obs, paso, "cobertura", f"{i}: sin fila en la respuesta")
@@ -184,6 +272,38 @@ def resultado_seguimiento(fila: dict) -> tuple[str, str]:
     nuevo = resultado_por_reglas(els, fila.get("rec", set()))
     return nuevo, ("" if nuevo == fila["resultado"] else
                    f"recalculado por reglas ({fila['resultado']} → {nuevo}): citas no verificables o resultado incoherente")
+
+
+def resultado_v071(fila: dict, seguimiento: bool = False) -> tuple[str, str]:
+    """Agente v0.7.1 (criterios.md §4):
+    1) los elementos «Respalda» con cita no verificable cuentan como «Falta» en el documento citado;
+    2) los elementos «Respalda» con cita débil (encabezado, título, propósito, historial, acción declarada) son
+       evidencia débil: el resultado no puede ser mejor que O;
+    3) en el seguimiento el resultado se recalcula siempre con las reglas; fuera de él, solo si el modelo dio
+       Conforme, M u O; y se aplica la regla de ausencia total de resultado_final."""
+    nolit = list(fila.get("no_literales", []))
+    # El propósito del documento solo lleva la fila a la segunda pasada: no limita el resultado (en las ejecuciones
+    # 11 y 12 ese tope dio observaciones sin fundamento). Los demás motivos sí lo limitan a O.
+    debiles = [k for k, m in fila.get("debiles", {}).items() if k not in nolit and not m.startswith("el propósito")]
+    if not seguimiento and (fila["resultado"] not in ("Conforme", "M", "O") or not nolit and not debiles):
+        return resultado_final(fila)  # sin citas débiles ni no verificables: la regla de v0.3.1 (ausencia total)
+    els = [dict(e, estado="Falta") if e["codigo"] in nolit and e["estado"] == "Respalda" else e for e in fila["elementos"]]
+    nuevo = resultado_por_reglas(els, fila.get("rec", set()))
+    if not seguimiento and fila["resultado"] == "O" and nuevo == "Conforme":
+        nuevo = "O"  # una observación del modelo no se pierde por el ajuste
+    if debiles and nuevo in ("Conforme", "M"):
+        nuevo = "O"
+    partes = []
+    if nolit:
+        partes.append(f"{', '.join(nolit)} sin cita verificable → «Falta»")
+    if debiles:
+        partes.append(f"{', '.join(debiles)} con cita débil → como máximo O")
+    motivo = "" if nuevo == fila["resultado"] else f"ajuste del verificador: {'; '.join(partes) or 'recalculado por reglas'}"
+    if not seguimiento and nuevo == "N":
+        estados = [e["estado"] for e in fila["elementos"]]
+        if not any(x in ("Respalda", "Contradicho") for x in estados) and fila.get("id_r", "—") in ("—", ""):
+            return "Sin evidencia", motivo + " + regla de ausencia total"
+    return nuevo, motivo
 
 
 def resultado_ajustado(fila: dict) -> tuple[str, str]:

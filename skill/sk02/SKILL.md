@@ -1,7 +1,7 @@
 ---
 id: SK-02
 nombre: Evaluación de evidencias de auditoría
-version: 0.4
+version: 0.5
 marco_de_referencia: ISO/IEC 27701:2025 (cláusulas 4–10 y Anexo A)
 archivos:
   criterios: criterios.md
@@ -67,3 +67,4 @@ Una tabla con una fila por requisito, en el formato de `formato_resultado.md`, t
 - **v0.2** (2026-11-05): segunda pasada sobre las filas observadas por el verificador (`revision.md`); regla de silencio total («Sin evidencia» salvo información documentada exigida) y exigencia de citas textuales en `criterios.md` §4. Motivo: la ejecución 4 mostró «Conforme» con citas inventadas y no conformidades sobre controles que ningún documento trata. Reglas generales: no dependen de los documentos de la simulación.
 - **v0.3** (2026-12-02): paso E. Bloque de cambios respecto de la versión anterior como contexto (`criterios.md` §7: no es evidencia; marca las regresiones) y lote de seguimiento de hallazgos anteriores (`seguimiento.md`, ISO 19011 6.7). Reglas generales: no nombran ningún vacío de la simulación.
 - **v0.4** (2026-12-09): pruebas sobre registros `<<<REGISTRO RG-NN>>>` como evidencia de operación (`criterios.md` §8; ISO 19011 6.4.7). Motivo: los registros se auditan con consultas a la base y no como exportaciones en texto. Reglas generales: no nombran ningún vacío de la simulación.
+- **v0.5** (2026-12-09): citas débiles (encabezado de tabla, título, propósito, historial de cambios, acción declarada, cita sin su fila) no demuestran el elemento (`criterios.md` §2); la segunda pasada busca el contenido y cuida la coherencia con el hallazgo (`revision.md` 6–7); el seguimiento verifica E2 en el documento operativo (`seguimiento.md` 4–5). Motivo: en la ejecución 10 varios «Conforme» se apoyaban en cabeceras de tabla y el seguimiento en el historial de cambios. Reglas generales: no nombran ningún vacío de la simulación.

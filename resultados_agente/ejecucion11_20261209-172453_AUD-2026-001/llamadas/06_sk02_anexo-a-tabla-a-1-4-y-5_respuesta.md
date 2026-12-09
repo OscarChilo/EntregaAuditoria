@@ -1,0 +1,25 @@
+# SK-02 — Evaluación de evidencias · Lote Anexo A — Tabla A.1 (4 y 5)
+
+## Tabla de evaluación
+
+| ID | Requisito | Elementos | Resultado | Evidencia encontrada | Hallazgo propuesto |
+|---|---|---|---|---|---|
+| A.1.4.2 | Limitar la recolección al mínimo relevante, proporcional y necesario. | E1 Respalda ← "Se recogen solo los datos necesarios." [SIM-PIMS-02 §3] · E2 Respalda ← "Directora de Admisión" [SIM-PIMS-29 §3] | Conforme | SIM-PIMS-02 §3 y SIM-PIMS-29 §3 definen la limitación de la recolección y su riesgo asociado. | — |
+| A.1.4.3 | Limitar el tratamiento a lo adecuado, relevante y necesario. | E1 Respalda ← "los datos se tratan solo para finalidades determinadas, explícitas y lícitas." [SIM-PIMS-02 §3] · E2 Respalda ← "Directora de Admisión" [SIM-PIMS-29 §3] | Conforme | SIM-PIMS-02 §3 y SIM-PIMS-29 §3 establecen la limitación del tratamiento. | — |
+| A.1.4.4 | Asegurar y documentar que los datos sean exactos, completos y actualizados durante su ciclo de vida. | E1 Respalda ← "los datos se mantienen exactos y actualizados." [SIM-PIMS-02 §3] · E2 Falta [SIM-PIMS-09] | O | SIM-PIMS-02 §3 declara la calidad de los datos, pero SIM-PIMS-09 no documenta de forma explícita el aseguramiento durante todo el ciclo de vida. | SIM-PIMS-09 no detalla el aseguramiento documentado de la exactitud de los datos durante su ciclo de vida (A.1.4.4 E2). |
+| A.1.4.5 | Definir objetivos de minimización y los mecanismos para cumplirlos (p. ej., desidentificación). | E1 Falta [SIM-PIMS-06] | Falta | SIM-PIMS-06 no incluye objetivos específicos de minimización ni mecanismos de desidentificación. | SIM-PIMS-06 omite definir objetivos de minimización y los mecanismos para cumplirlos (A.1.4.5 E1). |
+| A.1.4.6 | Eliminar los datos o transformarlos de modo que no permitan identificar ni reidentificar a los titulares, tan pronto como dejen de ser necesarios para las finalidades identificadas. | E1 Respalda ← "Destrucción certificada (papel) y borrado seguro" [SIM-PIMS-26 §2] · E2 Respalda ← "SIM-PIMS-26" [SIM-PIMS-26 §1] | Conforme | SIM-PIMS-26 detalla los métodos y plazos para la eliminación y transformación de datos cuando dejan de ser necesarios. | — |
+| A.1.4.7 | Eliminar los archivos temporales según procedimientos y plazos documentados. | E1 Respalda ← "las exportaciones y copias de trabajo con datos personales se borran al terminar la tarea y, como máximo, a los 30 días; la OTI purga las carpetas temporales de los servidores cada mes." [SIM-PIMS-26 §4] | Conforme | SIM-PIMS-26 §4 establece el procedimiento y plazo documentado para la eliminación de archivos temporales. | — |
+| A.1.4.8 | No conservar los datos más tiempo del necesario para la finalidad. | E1 Respalda ← "Plazo de conservación" [SIM-PIMS-26 §2] · E2 Respalda ← "Fijar cuánto tiempo se conserva cada conjunto de datos personales" [SIM-PIMS-26 §1] | O | SIM-PIMS-26 fija los plazos, pero la prueba RG-05 muestra una excepción pendiente (`ACT-INF-005` con plazo sin definir). | RG-05 muestra una excepción en ACT-INF-005 sin plazo de conservación definido (A.1.4.8 E1). |
+| A.1.4.9 | Tener políticas, procedimientos o mecanismos documentados para la eliminación. | E1 Respalda ← "método de eliminación" [SIM-PIMS-26 §2] · E2 Respalda ← "SIM-PIMS-26" [SIM-PIMS-26 §1] | Conforme | SIM-PIMS-26 documenta las políticas, procedimientos y mecanismos de eliminación. | — |
+| A.1.4.10 | Aplicar controles a la transmisión por redes para que los datos lleguen a su destino previsto. | E1 Respalda ← "A.1.4.10 Controles de transmisión" [SIM-PIMS-05 §3] · E2 Respalda ← "SIM-PIMS-05" [SIM-PIMS-05 §1] | Conforme | SIM-PIMS-05 §3 y SIM-PIMS-14 registran los controles aplicados a la transmisión por redes. | — |
+| A.1.5.2 | Identificar y documentar la base para transferencias entre jurisdicciones. | E1 Contradicho ← "Pendiente de documentar" [RG-06] | N | RG-06 muestra que el flujo transfronterizo de `ACT-SRV-001` y la operación `OP-005` se encuentran como "Pendiente de documentar". | RG-06 evidencia que la base para transferencias entre jurisdicciones está pendiente de documentar (A.1.5.2 E1). |
+| A.1.5.3 | Especificar y documentar los países y organismos internacionales a los que pueden transferirse los datos. | E1 Respalda ← "Estados Unidos (simulado)" [RG-06] | Conforme | RG-06 especifica y documenta los países de destino para los flujos transfronterizos. | — |
+| A.1.5.4 | Registrar las transferencias hacia y desde terceros y cooperar con ellos para atender a los titulares. | E1 Respalda ← "Sin excepciones en la población revisada" [RG-07] | Conforme | RG-07 registra adecuadamente las transferencias y divulgaciones a terceros sin excepciones. | — |
+| A.1.5.5 | Registrar las divulgaciones a terceros: qué datos, a quién y cuándo. | E1 Respalda ← "Divulgación a terceros" [RG-07] | Conforme | RG-07 detalla el registro de divulgaciones a terceros indicando datos, destinatarios y fechas. | — |
+
+## Observaciones del agente
+
+- Ninguna.
+
+--- FIN SK-02 ---

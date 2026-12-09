@@ -23,6 +23,9 @@
 >
 > **Cambio 1.6 (agente v0.7, pruebas sobre registros):** SIM-PIMS-21, 22, 25, 27 y 28 son exportaciones de tablas de la BD-PIMS-UNSA; pasan a `simulacion/registros/` y **el agente ya no las lee como documentos**. Esos registros se auditan con consultas deterministas (`agente/registros.py`, pruebas RG-01 a RG-08, corte 2026-10-15) y el modelo recibe solo códigos, fechas, cargos y conteos. Los vacíos no cambian, pero S-15 y S-16 se detectan ahora por **RG-01** y **RG-03** (citas `[RG-01]`/`[RG-03]` cuentan como evidencia literal); A-09, A-11 y la nota de ARCO-2026-0003 (S-09) también aparecen en RG-04 y RG-08. SIM-PIMS-23, 24 y 26 siguen como documentos: la BD no tiene tablas de encargados, avisos ni eliminaciones. **Sesgo:** las pruebas RG listan las excepciones ya calculadas; la medición del paso F debe informar por separado los vacíos detectables en documentos y los detectables en registros (S-15, S-16).
 
+>
+> **Sesgo adicional del agente v0.7.1:** la prueba RG-09 lista los documentos en borrador o en revisión según la lista maestra (SIM-PIMS-05 y 08: facilita S-07 y el contexto de S-04). La regla de coherencia del seguimiento reabre un hallazgo anterior si su requisito vuelve a salir N u O (facilita la reapertura de HAL-2025-003 cuando se detecta S-11). Las reglas de citas débiles son generales; sus ejemplos en las skills no coinciden con ningún vacío.
+
 ## 1. Vacíos sembrados (hallazgos esperados)
 
 Cada fila es un hallazgo que el agente debería proponer. «Aceptable» indica otra clasificación que también se considera correcta, porque el caso admite interpretación.

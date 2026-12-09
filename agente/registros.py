@@ -18,7 +18,7 @@ import json
 import re
 from datetime import date, timedelta
 
-from agente.bd import BD
+from agente.bd import BD, anonimizar, version_corta
 
 CAMPOS_PERSONALES = ("data_subject_name", "email", "phone", "ip_address", "applicant_first_names", "applicant_last_names",
                      "applicant_doc_number", "applicant_address", "applicant_phone", "applicant_mobile", "applicant_email",
@@ -335,14 +335,62 @@ def rg08_arco(bd: BD, corte: str, docs: list[dict]) -> dict:
                    tarde + exc, cuerpo, corte)
 
 
-def preparar(bd: BD | None, plan: dict, docs: list[dict]) -> list[dict]:
-    """Las pruebas sobre registros de la auditoría. Sin BD (p. ej., documentos subidos), ninguna."""
+ESTADO_DOC = {"V": "Vigente", "R": "En revisión", "B": "Borrador", "O": "Obsoleto"}
+RE_PENDIENTE = re.compile(r"borrador|pendiente|en revisión|sin aprobar|^\s*[—-]?\s*$", re.I)
+
+
+def _campo(texto: str, nombre: str) -> str:
+    m = re.search(rf"^\|\s*{nombre}\s*\|\s*([^|\n]*)\|", texto, re.M)
+    return m.group(1).strip() if m else ""
+
+
+def rg09_aprobacion_documentos(bd: BD, corte: str, docs: list[dict]) -> dict:
+    """Agente v0.7.1. Control de la información documentada: estado y aprobación de cada documento de evidencia,
+    según su encabezado y la lista maestra de la BD (core_document)."""
+    maestro = {d["code"]: d for d in bd.tabla("core_document") if not _si(d["is_deleted"])}
+    personas = bd.personas()
+    filas, exc = [], []
+    for d in sorted(docs, key=lambda x: x["codigo"]):
+        t = d["texto"]
+        ver, estado, aprob = _campo(t, "Versión"), _campo(t, "Estado"), _campo(t, "Aprobado por")
+        m = maestro.get(d["codigo"])
+        problemas = []
+        # Un registro (p. ej., actas o el registro de no conformidades) no lleva «Aprobado por»: basta la lista maestra
+        if aprob and RE_PENDIENTE.search(aprob):
+            problemas.append("sin aprobación")
+        if estado and RE_PENDIENTE.search(estado) or RE_PENDIENTE.search(ver or "x"):
+            problemas.append("en borrador o pendiente")
+        if m and m["status"] != "V":
+            problemas.append(f"lista maestra: {ESTADO_DOC.get(m['status'], m['status'])}")
+        if not m:
+            problemas.append("no figura en la lista maestra")
+        if problemas:
+            exc.append(d["codigo"])
+        filas.append([d["codigo"], ver, anonimizar(estado, personas) or "—", anonimizar(aprob, personas) or "—",
+                      ESTADO_DOC.get(m["status"], m["status"]) if m else "—",
+                      version_corta(m["current_version"]) if m else "—", str(m["approved_at"] or "")[:10] if m else "—",
+                      "; ".join(dict.fromkeys(problemas)) or "—"])
+    cuerpo = "## Documentos de evidencia frente a la lista maestra\n\n" + _tabla(
+        ["Documento", "Versión (encabezado)", "Estado (encabezado)", "Aprobado por (encabezado)", "Estado en la lista maestra",
+         "Versión en la lista maestra", "Última aprobación registrada", "Excepción"], filas)
+    return _prueba("RG-09", "estado de aprobación de los documentos de evidencia", "core_document + encabezados",
+                   "lista maestra de documentos", ["7.5.2", "7.5.3"],
+                   "cada documento de evidencia debe estar aprobado y vigente, según su encabezado y la lista maestra "
+                   "de la BD; un documento en borrador, pendiente de aprobación o en revisión es excepción.",
+                   f"{len(docs)} documentos de evidencia (100 % revisado).", exc, cuerpo, corte)
+
+
+def preparar(bd: BD | None, plan: dict, docs: list[dict], con_rg09: bool = True) -> list[dict]:
+    """Las pruebas sobre registros de la auditoría. Sin BD (p. ej., documentos subidos), ninguna.
+    con_rg09=False reproduce el agente v0.7.0 (sin la prueba de aprobación de documentos)."""
     if not bd:
         return []
     corte = corte_de(plan)
     pruebas = [rg01_consentimientos(bd, corte), rg02_retiros(bd, corte), rg03_eipd(bd, corte),
                rg04_inventario_rat(bd, corte, docs), rg05_conservacion(bd, corte), rg06_transfronterizos(bd, corte),
                rg07_operaciones(bd, corte), rg08_arco(bd, corte, docs)]
+    if con_rg09:
+        pruebas.append(rg09_aprobacion_documentos(bd, corte, docs))
     return [p for p in pruebas if p]
 
 

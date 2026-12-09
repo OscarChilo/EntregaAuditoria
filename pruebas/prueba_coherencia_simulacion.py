@@ -126,7 +126,11 @@ chequear(registros.corte_de(plan) == RA.CORTE, "el plan de AUD-2026-001 no usa e
 docs = evidencias.cargar(DOCS)
 chequear(not ({d["codigo"] for d in docs} & en_bd), "el agente carga exportaciones de registros como documentos")
 pr = {p["codigo"]: p for p in registros.preparar(bd, plan, docs)}
-chequear(list(pr) == [f"RG-{i:02d}" for i in range(1, 9)], f"pruebas: {list(pr)}")
+chequear(list(pr) == [f"RG-{i:02d}" for i in range(1, 10)], f"pruebas: {list(pr)}")
+no_vig = sorted(d["codigo"] for d in D.DOCUMENTOS if d["estado"] != "V" and d.get("carpeta") != "registros")
+chequear(pr["RG-09"]["excepciones"] == no_vig, f"RG-09 {pr['RG-09']['excepciones']} ≠ documentos no vigentes {no_vig}")
+chequear([p["codigo"] for p in registros.preparar(bd, plan, docs, con_rg09=False)] == [f"RG-{i:02d}" for i in range(1, 9)],
+         "v0.7.0 sin RG-09")
 s15 = [c["code"] for c in RA.CONSENTIMIENTOS if c["estado"] == "O" and not c["evidencia"]]
 chequear(pr["RG-01"]["excepciones"] == s15, f"RG-01 {pr['RG-01']['excepciones']} ≠ S-15 {s15}")
 chequear(pr["RG-02"]["excepciones"] == [], "RG-02 con excepciones")

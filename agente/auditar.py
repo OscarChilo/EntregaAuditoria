@@ -31,7 +31,8 @@ from conexion.config import MODELOS, MODELO_ACTIVO  # noqa: E402
 DIR_SKILL = RAIZ / "skill"
 ARCH_AGENTE = RAIZ / "agente" / "agente_auditoria_pims.md"
 PAUSA = 4  # segundos entre llamadas (límite de 15 solicitudes por minuto)
-TPM_MAX = 200_000  # tokens de entrada por minuto que nos permitimos (el nivel gratuito admite 250 000; conexion/config.py)
+TPM_MAX = 150_000  # tokens por minuto (estimados como caracteres ÷ 4). El nivel gratuito admite 250 000, pero Google cuenta
+#                    más tokens que la estimación: en la ejecución 11 un tope de 200 000 dio error 429
 
 
 def esperar_cuota(ventana: list[tuple[float, int]], tokens: int, aviso=print, ahora=time.monotonic, dormir=time.sleep) -> None:
@@ -48,7 +49,7 @@ def esperar_cuota(ventana: list[tuple[float, int]], tokens: int, aviso=print, ah
         espera = 60 - (t - ventana[0][0]) + 1
         aviso(f"    Pausa de {espera:.0f} s para no superar {TPM_MAX // 1000} mil tokens por minuto")
         dormir(espera)
-AGENTE_VERSION = "0.7.0"  # 0.2: Anexo A completo y 9 lotes · 0.3: segunda pasada y resultado ajustado ·
+AGENTE_VERSION = "0.7.1"  # 0.2: Anexo A completo y 9 lotes · 0.3: segunda pasada y resultado ajustado ·
 #                         0.3.1: citas aproximadas toleradas y regla de ausencia total ·
 #                         0.4: temperatura 0,2 y SK-03 v0.2 (un hallazgo por resultado N/O/M, respuesta JSON) ·
 #                         0.4.1: la temperatura 0,2 solo en SK-03; SK-02 y SK-04 con la del modelo ·
@@ -56,7 +57,10 @@ AGENTE_VERSION = "0.7.0"  # 0.2: Anexo A completo y 9 lotes · 0.3: segunda pasa
 #                              versiones, programa plurianual, códigos HAL-AAAA-NNN y carga en la BD (C2–C8) ·
 #                         0.5.1: segunda pasada también para las filas de seguimiento y su resultado por reglas ·
 #                         0.7: pruebas sobre registros de la BD (agente/registros.py): cada lote recibe solo las
-#                              pruebas RG de sus requisitos; las exportaciones de registros no son evidencia documental
+#                              pruebas RG de sus requisitos; las exportaciones de registros no son evidencia documental ·
+#                         0.7.1: citas débiles (encabezado, título, propósito, historial, acción declarada) → segunda
+#                                pasada y como máximo O; seguimiento coherente con el resultado del mismo requisito;
+#                                RG-09 estado de aprobación de los documentos
 TAM_REVISION = 15  # filas por llamada en la segunda pasada
 TEMPERATURA = 0.2  # v0.4: todas las llamadas · desde la v0.4.1: solo la redacción de SK-03
 
@@ -109,6 +113,8 @@ def mensaje_revision(plan: dict, observadas: list[tuple[dict, dict]], bloque_doc
         obs = []
         if f.get("no_literales"):
             obs.append(f"las citas de {', '.join(f['no_literales'])} no aparecen literalmente en el documento indicado")
+        for k, m in f.get("debiles", {}).items():
+            obs.append(f"la cita de {k} es {m}: busca el contenido que demuestra el elemento")
         if not f.get("coherente", True):
             obs.append(f"el resultado «{f['resultado']}» no es coherente con los elementos declarados")
         previas.append(f"- {r['id']}: resultado anterior «{f['resultado']}»; elementos anteriores: {f['elementos_texto']}\n"
@@ -246,6 +252,7 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
     v05 = version(meta.get("agente_version", "0")) >= version("0.5")  # paso E: BD-PIMS-UNSA
     v051 = version(meta.get("agente_version", "0")) >= version("0.5.1")  # segunda pasada del seguimiento
     v07 = version(meta.get("agente_version", "0")) >= version("0.7")  # pruebas sobre registros
+    v071 = version(meta.get("agente_version", "0")) >= version("0.7.1")  # citas débiles y coherencia del seguimiento
     bd = abrir_bd(plan) if v05 else None
     comparaciones, pendientes, bloque_sk02 = [], [], bloque_docs
     if bd:
@@ -258,13 +265,16 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
         meta["bd"] = {"archivos": [x.name for x in bd.archivos], "por_verificar": [h["codigo"] for h in pendientes],
                       "reglas": {h["codigo"]: h["regla"] for h in pendientes if h["regla"]},
                       "documentos_comparados": len(comparaciones)}
-    pruebas = registros.preparar(bd, plan, docs) if v07 else []
+    pruebas = registros.preparar(bd, plan, docs, con_rg09=v071) if v07 else []
     if pruebas:
         textos |= {p["codigo"]: verificar.norm(p["texto"]) for p in pruebas}
         salidas.pruebas_registros(carpeta, plan, pruebas)
         meta["registros"] = {"corte": registros.corte_de(plan),
                              "pruebas": {p["codigo"]: {"requisitos": p["requisitos"], "excepciones": p["excepciones"]}
                                          for p in pruebas}}
+    est = verificar.estructura({x["codigo"]: x["texto"] for x in docs + pruebas}) if v071 else None
+    if v071:
+        textos = {x["codigo"]: verificar.texto_para_citas(x["texto"]) for x in docs + pruebas}
 
     def con_registros(bloque: str, ids) -> str:
         """El bloque de evidencias más las pruebas sobre registros de esos requisitos (v0.7)."""
@@ -336,7 +346,7 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
         if "error" in r:
             guardar_meta()
             return {"ok": False, "mensaje": f"Error: {r['error']}", "carpeta": carpeta}
-        v = verificar.sk02(r["texto"], r["finish_reason"], lote, textos, f"SK-02 · {nombre}", tolerancia=v031)
+        v = verificar.sk02(r["texto"], r["finish_reason"], lote, textos, f"SK-02 · {nombre}", tolerancia=v031, est=est)
         resultados += v["resultados"]
         observaciones += v["observaciones"]
         citas += v["citas"]
@@ -351,7 +361,7 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
             if "error" in r:
                 guardar_meta()
                 return {"ok": False, "mensaje": f"Error: {r['error']}", "carpeta": carpeta}
-            v = verificar.sk02(r["texto"], r["finish_reason"], reqs_seg, textos, "SK-02 · seguimiento", tolerancia=True)
+            v = verificar.sk02(r["texto"], r["finish_reason"], reqs_seg, textos, "SK-02 · seguimiento", tolerancia=True, est=est)
             observaciones += v["observaciones"]
             citas += [dict(c, paso="seguimiento") for c in v["citas"]]
             filas_seg = v["resultados"]
@@ -379,7 +389,7 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
                 guardar_meta()
                 return {"ok": False, "mensaje": f"Error: {r['error']}", "carpeta": carpeta}
             v = verificar.sk02(r["texto"], r["finish_reason"], [q for q, _ in grupo], textos,
-                               f"SK-02 · segunda pasada {k // TAM_REVISION + 1}", tolerancia=v031)
+                               f"SK-02 · segunda pasada {k // TAM_REVISION + 1}", tolerancia=v031, est=est)
             segunda |= {f["id"]: f for f in v["resultados"]}
             observaciones += v["observaciones"]
             citas += [dict(c, paso="segunda pasada") for c in v["citas"]]
@@ -391,7 +401,8 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
                     base, origen = segunda[f["id"]], "2.ª pasada"
                 else:
                     origen = "1.ª pasada (sin respuesta en la 2.ª)"
-            res, motivo = verificar.resultado_final(base) if v031 else verificar.resultado_ajustado(base)
+            res, motivo = (verificar.resultado_v071(base) if v071 else verificar.resultado_final(base) if v031
+                           else verificar.resultado_ajustado(base))
             nueva = dict(base, resultado=res, resultado_modelo=f["resultado"],
                          origen=origen + (f" + {motivo}" if motivo else ""))
             if motivo and nueva["hallazgo"].strip() in ("", "—", "-"):
@@ -403,7 +414,7 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
     # 1 ter. Filas de seguimiento: segunda pasada (v0.5.1) y resultado final
     if filas_seg and v051:
         por_seg = {r["id"]: r for r in reqs_seg}
-        obs_seg = [(por_seg[f["id"]], f) for f in filas_seg if f["alertas"] or f.get("no_literales")]
+        obs_seg = [(por_seg[f["id"]], f) for f in filas_seg if f["alertas"] or f.get("no_literales") or f.get("debiles")]
         if obs_seg:
             r = llamar("SK-02", "revision seguimiento",
                        mensaje_revision(plan, obs_seg, con_registros(bloque_sk02, [h["requisito"] for h in pendientes])),
@@ -412,14 +423,15 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
                 guardar_meta()
                 return {"ok": False, "mensaje": f"Error: {r['error']}", "carpeta": carpeta}
             v = verificar.sk02(r["texto"], r["finish_reason"], [q for q, _ in obs_seg], textos,
-                               "SK-02 · segunda pasada del seguimiento", tolerancia=True)
+                               "SK-02 · segunda pasada del seguimiento", tolerancia=True, est=est)
             observaciones += v["observaciones"]
             citas += [dict(c, paso="segunda pasada del seguimiento") for c in v["citas"]]
             nuevas = {f["id"]: f for f in v["resultados"]}
             filas_seg = [nuevas.get(f["id"], f) for f in filas_seg]
     finales_seg = []
     for f in filas_seg:
-        res, motivo = verificar.resultado_seguimiento(f) if v051 else verificar.resultado_ajustado(f)
+        res, motivo = (verificar.resultado_v071(f, seguimiento=True) if v071 else verificar.resultado_seguimiento(f) if v051
+                       else verificar.resultado_ajustado(f))
         finales_seg.append(dict(f, resultado=res, resultado_modelo=f["resultado"], origen=motivo or "1.ª pasada"))
     filas_seg = finales_seg
     salidas.lista_verificacion(carpeta, plan, resultados)
@@ -428,6 +440,8 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
     nmo = [x for x in resultados if x["resultado"] in ("N", "O", "M")]
     hallazgos, planes = [], {}
     verifs = seguimiento.consolidar(pendientes, filas_seg) if bd else []
+    if v071:  # ISO 19011 6.7: no es eficaz si el mismo requisito vuelve a salir N u O en esta auditoría
+        seguimiento.coherencia(verifs, resultados)
     reabrir = [x for x in verifs if x["etiqueta"] == "NO EFICAZ"]
     if (nmo or reabrir) and v04:
         base = verificar.armar_hallazgos(nmo)

@@ -71,6 +71,13 @@ Los registros operativos (consentimientos, EIPD, solicitudes ARCO-P, transferenc
 
 El modelo recibe solo códigos, fechas, cargos y conteos: **ningún nombre, correo ni documento de identidad de los titulares**. Corte de los registros: `corte_registros` del plan (por defecto, su fecha de inicio). Por eso las exportaciones de esas tablas (SIM-PIMS-21, 22, 25, 27 y 28) están en `simulacion/registros/` y no en la carpeta de evidencias; SIM-PIMS-23, 24 y 26 siguen como documentos porque la BD no tiene tablas de encargados, avisos ni eliminaciones. Salidas: `pruebas_registros.md/.csv` y una sección del informe. Las ejecuciones anteriores se reprocesan sin este paso.
 
+**v0.7.1 (tras la ejecución 10):**
+- **Citas débiles** (`agente/verificar.py`, sin IA): un «Respalda» apoyado en un encabezado de tabla, un título, el propósito del documento, el historial de cambios, el texto de la acción comprometida o un texto de menos de 3 palabras va a la segunda pasada con el motivo. Si sigue débil (salvo el propósito), el resultado queda como máximo en O. Una cita no verificable sigue contando como «Falta».
+- **Citas reconocidas:** el verificador acepta la cita con o sin viñetas o números de lista, con la elisión «(...)» y sin la referencia que el modelo a veces repite dentro de las comillas (en la ejecución 12, 65 → 22 citas no literales).
+- **Seguimiento coherente** (ISO 19011 6.7): una acción no es EFICAZ si el mismo requisito (cláusulas 4–10) sale N u O en esta auditoría. El historial de cambios no es evidencia de eficacia (`skill/sk02/seguimiento.md`).
+- **RG-09** (7.5.2 · 7.5.3): estado de aprobación de cada documento de evidencia, según su encabezado y la lista maestra (`core_document`).
+- Pruebas: `pruebas/prueba_verificador.py`.
+
 ## Agente v0.6: asistente del auditor
 
 Plan y criterios: `docs/plan_asistente_auditor.md`. Trabaja sobre una ejecución v0.5 (con `seguimiento.csv`) y la BD-PIMS-UNSA. Es distinto de `asistente/`, que guarda la identidad del asistente conversacional del paso 3 del curso.
@@ -164,7 +171,7 @@ Sin clave, la aplicación permite revisar las ejecuciones guardadas, pero no eje
 
 (coherencia de la simulación sin red: documentos SIM-PIMS, BD-PIMS-UNSA y formularios dicen lo mismo, y los vacíos sembrados siguen en su lugar. Correrla después de regenerar los datos.)
 
-> **Cuota de Gemini:** con 28 documentos y las pruebas sobre registros, cada llamada de SK-02 lleva ~47 000 a 52 000 tokens (12 llamadas, ~520 000 por auditoría). `agente/auditar.py` espera lo necesario para no pasar de 200 000 tokens por minuto (el nivel gratuito admite 250 000); una auditoría completa tarda unos minutos más.
+> **Cuota de Gemini:** con 28 documentos y las pruebas sobre registros, cada llamada de SK-02 lleva ~47 000 a 52 000 tokens (12 llamadas, ~520 000 por auditoría). `agente/auditar.py` espera lo necesario para no pasar de 150 000 tokens estimados por minuto (el nivel gratuito admite 250 000, pero Google cuenta más tokens que la estimación); una auditoría completa tarda unos minutos más.
 
 ## Publicar en la nube
 

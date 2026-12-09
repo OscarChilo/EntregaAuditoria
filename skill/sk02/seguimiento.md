@@ -13,9 +13,10 @@ Cada fila trae:
 1. Identifica el documento donde debía notarse la corrección (el que trata el requisito de origen).
 2. **E1 Respalda** solo si un texto vigente muestra la acción implementada; copia la cita literal.
 3. **E2 Contradicho** si un texto vigente muestra que el problema sigue o volvió (cópialo). **E2 Respalda** si un texto vigente muestra que ya no ocurre.
-4. Que la acción figure como cerrada en el sistema **no** es evidencia: la eficacia se demuestra con el documento.
-5. Resultado con las reglas de `criterios.md` §4: Conforme (eficaz), N u O (no eficaz; el programa reabre el hallazgo con esa clasificación), M (eficaz con una mejora posible).
-6. **Hallazgo propuesto:** para N u O, una frase con lo que sigue mal y el documento vigente; termina con «(reabre {{código}})».
+4. Que la acción figure como cerrada en el sistema **no** es evidencia: la eficacia se demuestra con el documento. Tampoco lo son el **historial de cambios** («Actualización por… (HAL-…)») ni el texto de la acción en el registro de no conformidades: declaran, no demuestran.
+5. **E2 se comprueba en el documento operativo**, el que muestra cómo se hace hoy la actividad (p. ej., si la acción fue «capacitar a los operadores del archivo», el plan o registro de capacitación vigente, no la política que dice que se capacitará). Una regla correcta en otro documento no basta si el documento operativo vigente muestra que el problema sigue: entonces **E2 Contradicho**, con esa cita.
+6. Resultado con las reglas de `criterios.md` §4: Conforme (eficaz), N u O (no eficaz; el programa reabre el hallazgo con esa clasificación), M (eficaz con una mejora posible).
+7. **Hallazgo propuesto:** para N u O, una frase con lo que sigue mal y el documento vigente; termina con «(reabre {{código}})».
 
 El bloque de cambios respecto de la versión anterior, si llega, sirve para ver si la corrección se perdió en una versión posterior (regresión). Sigue sin ser evidencia vigente.
 

@@ -1,0 +1,17 @@
+## Resumen ejecutivo
+
+La auditoría interna AUD-2026-001 verificó la conformidad del Sistema de Gestión de Información de Privacidad (PIMS) de la Universidad Nacional de San Agustín de Arequipa (UNSA) con la norma ISO/IEC 27701:2025, abarcando los procesos críticos de admisión, matrícula, bienestar universitario, gestión de personal, investigación, bolsa de trabajo y exámenes del Centro de Idiomas, mediante revisión documental y pruebas sobre registros. Del total de 108 requisitos verificados, se determinaron 41 conformidades, 28 no conformidades (incluyendo la reapertura de hallazgos previos), 17 oportunidades de mejora, 1 no conformidad menor y 19 requisitos sin evidencia. Los temas más críticos detectados corresponden a brechas en la formalización de la política de privacidad y tratamiento de riesgos, debilidades en el control de la información documentada, deficiencias en la gestión de contratos con encargados (proveedores) y la necesidad de asegurar la eficacia de las acciones correctivas y de mejora continua.
+
+## Conclusiones
+
+- **Conformidad general del PIMS:** Con base en la evidencia documental revisada, el PIMS de la UNSA muestra un nivel de implementación operativo avanzado; sin embargo, no cumple plenamente con todos los criterios de auditoría de la norma ISO/IEC 27701:2025, evidenciado por la existencia de 28 no conformidades (como las relativas al liderazgo y compromiso en SIM-PIMS-02 reflejadas en HAL-2026-002 y HAL-2026-003, y las deficiencias en la aprobación del plan de tratamiento en HAL-2026-005 y HAL-2026-013).
+- **Implementación y mantenimiento eficaz:** El sistema no se mantiene de manera plenamente eficaz en todos sus procesos, dado que persisten fallas recurrentes de periodos anteriores que han sido reabiertas —tales como el tratamiento de incidentes (HAL-2026-029 / HAL-2025-002) y la falta de verificación de eficacia en acciones correctivas (HAL-2026-018)—, además de deficiencias documentadas en la obtención y registro de consentimientos (HAL-2026-019 y HAL-2026-020).
+- **Compromisos de la dirección y mejora continua:** La alta dirección ha establecido estructuras y directrices generales, pero se identificaron omisiones críticas en los compromisos explícitos de mejora continua dentro de la política de privacidad (HAL-2026-003) y en las entradas requeridas para la revisión por la dirección (HAL-2026-016), lo que limita la capacidad de autoevaluación y adaptación del sistema.
+
+## Limitaciones
+
+- **Requisitos sin evidencia:** Se identificaron 19 requisitos del marco de referencia (A.1.2.9, A.2.2.4, A.2.2.5, A.2.2.6, A.2.5.4, A.2.5.5, A.2.5.6, A.2.5.9, A.3.9, A.3.18, A.3.19, A.3.20, A.3.21, A.3.22, A.3.27, A.3.28, A.3.29, A.3.30 y A.3.31) para los cuales no se aportó documentación ni registros que permitieran evaluar su cumplimiento.
+- **Alcance metodológico:** La auditoría se basó exclusivamente en la revisión documental y en pruebas sobre los registros de la base de datos institucional (BD-PIMS-UNSA, corte 2026-10-15); no se realizaron entrevistas ni muestreos en campo con el personal operativo de las dependencias auditadas.
+- **Naturaleza de los resultados:** Los hallazgos, conteos y conclusiones presentados han sido generados y propuestos por un agente de inteligencia artificial (AEA-PIMS) en el marco de una simulación y deben ser rigurosamente revisados, validados y ratificados por el equipo auditor interno competente antes de su formalización definitiva.
+
+--- FIN SK-04 ---

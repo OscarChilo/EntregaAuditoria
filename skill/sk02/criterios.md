@@ -17,7 +17,11 @@ Antes de usar una cita, pregúntate: ¿este texto trata **exactamente** el eleme
 - «Existe un formulario de quejas» no es lo mismo que «las quejas se responden en un plazo definido».
 - «Se elaboró un inventario» no es lo mismo que «el inventario se mantiene actualizado».
 - Una intención futura («se programó», «se considerará») no demuestra que algo se hizo.
-- Un anuncio («este documento describe…») no es el contenido.
+- Un anuncio («este documento describe…») no es el contenido. Tampoco lo es el **propósito** del documento («Establecer cómo…»).
+- Un **encabezado de tabla** o un **título de sección** (p. ej., «Proveedor | Servicio | Fecha de renovación» o «Mantenimiento de equipos») no demuestra nada: la evidencia está en las filas. Si el elemento es una columna de una tabla, revisa **todas** las filas: una celda con «—» o vacía en una fila que debía tenerla deja el elemento incompleto (O) o, si es la única fila, en Falta.
+- El **historial de cambios** y el registro de acciones **declaran** que algo se hizo; la evidencia es el texto vigente donde se nota el cambio.
+- Revisa también el **encabezado** del documento (versión, estado, aprobación): un documento en borrador o pendiente de aprobación no demuestra que el contenido esté aprobado.
+- Una cita de una o dos palabras sin su fila (p. ej., «Semestral») no basta: copia la fila completa con sus celdas separadas por « · ».
 
 Si la cita no pasa la prueba, el elemento queda como **Falta**.
 

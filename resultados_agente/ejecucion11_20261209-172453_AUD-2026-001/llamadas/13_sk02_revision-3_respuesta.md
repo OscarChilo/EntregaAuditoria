@@ -1,0 +1,13 @@
+# SK-02 — Evaluación de evidencias · Lote A.3
+
+| ID | Requisito | Elementos | Resultado | Evidencia encontrada | Hallazgo propuesto |
+|---|---|---|---|---|---|
+| A.3.11 | Planificar la gestión de incidentes definiendo, estableciendo y comunicando procesos, roles y responsabilidades. | E1 Respalda ← "Establecer cómo se reportan, evalúan y atienden los incidentes que afectan la seguridad de la información o los datos personales (controles A.3.11 y A.3.12 de ISO/IEC 27701:2025)." [SIM-PIMS-11 §1] · E2 Respalda ← "Cualquier trabajador o estudiante que detecte un incidente lo reporta de inmediato... en el módulo Incidentes de la plataforma PIMS" [SIM-PIMS-11 §3] · E3 Respalda ← "Aprobado por | Comité de Privacidad y Seguridad de la Información (CPSI) — Acta simulada N.° 0141-2026-CPSI" [SIM-PIMS-11 § Encabezado] | Conforme | SIM-PIMS-11 define el propósito, roles y el procedimiento de gestión de incidentes aprobado por el CPSI. | — |
+| A.3.17 | Dar al personal y partes pertinentes concienciación, formación y actualizaciones de seguridad según su función. | E1 Respalda ← "Asegurar que el personal que trata datos personales tenga la competencia necesaria y conozca sus obligaciones, según las cláusulas 7.2 y 7.3 de ISO/IEC 27701:2025." [SIM-PIMS-07 §1] · E2 Respalda ← "Campaña «Tus datos, nuestra responsabilidad» (mayo a octubre de 2026) difunde mensualmente" [SIM-PIMS-07 §4] · E3 Respalda ← "Competencias requeridas por perfil | Perfil | Competencia requerida | Cómo se acredita" [SIM-PIMS-07 §2] | Conforme | SIM-PIMS-07 detalla el programa de capacitación, las competencias por perfil y las campañas periódicas de concienciación. | — |
+| A.3.26 | Definir e implementar reglas de uso de criptografía, incluida la gestión de claves. | E1 Respalda ← "| R-05 | Envío de listas de notas por correo sin cifrar | Alto (8) | Mitigar | A.1.4.10 Controles de transmisión, A.3.26 Criptografía | Jefe de la OTI | 2026-10-31 | 75 % |" [SIM-PIMS-05 §3] · E2 Falta [SIM-PIMS-05 §3] · E3 Respalda ← "carpetas compartidas cifradas" [SIM-PIMS-14 §2] | O | SIM-PIMS-05 y SIM-PIMS-14 mencionan criptografía y carpetas cifradas como mitigación, pero no definen las reglas completas ni la gestión de claves. | SIM-PIMS-05: El documento menciona el control A.3.26 pero omite la definición detallada de las reglas de uso de criptografía y la gestión de claves (A.3.26 E2). |
+
+## Observaciones del agente
+
+- Ninguna.
+
+--- FIN SK-02 ---

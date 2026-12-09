@@ -1,0 +1,17 @@
+## Resumen ejecutivo
+
+Se auditó el Sistema de Gestión de Información de Privacidad (PIMS) de la Universidad Nacional de San Agustín de Arequipa (AUD-2026-001) para verificar su conformidad con la norma ISO/IEC 27701:2025 y los documentos normativos internos, sobre la base de una revisión documental con corte al 15 de octubre de 2026. Sobre un total de 108 requisitos verificados, se determinaron 51 conformidades, 20 no conformidades (N), 13 observaciones (O), 1 oportunidad de mejora (M) y 23 requisitos sin evidencia; asimismo, se realizó el seguimiento de 5 hallazgos de auditorías anteriores, de los cuales 1 se encuentra en plazo y 4 fueron reabiertos por no ser eficaces. Los temas más críticos identificados corresponden a la falta de aprobación formal de documentos clave y planes de tratamiento de riesgos, debilidades en los procesos de consentimiento y derechos de los titulares, y la ausencia de contratos formales de encargo con proveedores.
+
+## Conclusiones
+
+- **Conformidad con los criterios:** Con base en la evidencia documental revisada, el PIMS de la institución **no cumple plenamente** con los requisitos de las cláusulas 4 a 10 y los controles del Anexo A de ISO/IEC 27701:2025, evidenciándose brechas significativas documentadas en los hallazgos HAL-2026-001 a HAL-2026-037.
+- **Implementación y eficacia:** La revisión documental evidencia que, si bien se cuenta con una estructura normativa y documental implementada de manera general, el PIMS **no se mantiene eficazmente en su totalidad**, dado que se detectaron documentos y planes clave en uso sin aprobación formal (HAL-2026-003, HAL-2026-005), seguimiento incompleto de la eficacia en la gestión de no conformidades (HAL-2026-009) y la ineficacia de cuatro acciones correctivas de auditorías anteriores que debieron ser reabiertas (HAL-2026-021, HAL-2026-035, HAL-2026-036 y el reabierto HAL-2026-007).
+- **Gestión de terceros y derechos de los titulares:** Se constató la persistencia de debilidades operativas y documentales críticas, tales como la operación de proveedores sin contrato de encargo firmado (HAL-2026-013) y deficiencias en el registro y soporte de consentimientos y atención a solicitudes de acceso de los titulares (HAL-2026-010, HAL-2026-011, HAL-2026-016), lo cual afecta directamente la conformidad en los procesos del alcance.
+
+## Limitaciones
+
+- **Requisitos sin evidencia:** Se identificaron 23 requisitos sin evidencia documental aportada para su evaluación (A.1.4.5, A.2.2.4, A.2.2.5, A.2.2.6, A.2.3.2, A.2.5.2, A.2.5.3, A.2.5.4, A.2.5.5, A.2.5.6, A.3.6, A.3.18, A.3.19, A.3.20, A.3.21, A.3.22, A.3.24, A.3.25, A.3.27, A.3.28, A.3.29, A.3.30, A.3.31).
+- **Alcance de la auditoría:** La auditoría se limitó exclusivamente a una revisión documental y análisis sobre los registros de la base de datos (corte 2026-10-15); **no se realizaron entrevistas al personal ni muestreo o verificaciones en campo**.
+- **Naturaleza de los resultados:** Los hallazgos, conteos, clasificaciones y conclusiones presentados en este informe son una **propuesta generada por un agente de inteligencia artificial** (AEA-PIMS) y **deben ser revisados, evaluados y ratificados formalmente por el equipo auditor interno** de la organización.
+
+--- FIN SK-04 ---

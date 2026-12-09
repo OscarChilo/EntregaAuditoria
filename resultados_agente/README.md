@@ -145,3 +145,16 @@ Las respuestas originales (`llamadas/*_respuesta.md`) no se modificaron: las dos
 o de cita del modelo liviano. La variación entre ejecuciones sigue siendo alta (con el mismo total cambian 4 vacíos).
 S-11 no detectado por requisito en la 9 sí aparece por el seguimiento (HAL-2025-003 se reabre); la medición actual no
 lo cuenta. La ejecución con `gemini-3.8-flash` no se pudo hacer el 2026-12-02 (503 por saturación de Google).
+
+## 12. Ejecuciones 10–19: registros (v0.7.x) y paso F
+
+Desde la ejecución 10, el conjunto tiene 28 documentos, registros de la BD y 17 vacíos.
+
+| Ejecuciones | Agente | Detectados de 17 | Exactos | Posibles FP | Seguimiento de 5 |
+|---|---|---|---|---|---|
+| 10 | v0.7.0 | 11 | 8 | 20 | 3 |
+| 11–13 | v0.7.1 (en desarrollo) | 15 / 13 / 14 | — | 26 / 37 / 20 | 4 |
+| 14–16 | v0.7.1 | 11.0 (10–12) | 9.7 | 23.3 | 4 |
+| **17–19** | **v0.7.2 (medición final)** | **13.0 (12–14)** | **11.7** | **26.0 (15–33)** | **4** |
+
+El consolidado de las ejecuciones 14–16 está en `docs/medicion_paso_F_v0.7.1.md` y el de las 17–19 en `docs/medicion_paso_F_v0.7.2.md`. La lectura, la revisión de los falsos positivos y las limitaciones están en `docs/medicion_paso_F.md`.

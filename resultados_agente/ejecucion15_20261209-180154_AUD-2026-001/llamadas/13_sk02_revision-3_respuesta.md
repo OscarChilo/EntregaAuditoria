@@ -1,0 +1,21 @@
+# SK-02 — Evaluación de evidencias · Lote Controles Anexo A (A.3.20 a A.3.31)
+
+## Tabla de evaluación
+
+| ID | Requisito | Elementos | Resultado | Evidencia encontrada | Hallazgo propuesto |
+|---|---|---|---|---|---|
+| A.3.20 | Gestionar los medios de almacenamiento con datos en todo su ciclo de vida, según la clasificación. | E1 Falta [SIM-PIMS-26 §2] · E2 Falta [SIM-PIMS-26 §2] | N | SIM-PIMS-26 describe plazos de conservación y métodos de eliminación, pero omite la gestión de medios en su adquisición, uso, transporte y el esquema de clasificación. | SIM-PIMS-26: omite la gestión de los medios en su adquisición, uso, transporte y el esquema de clasificación (A.3.20 E1, E2). |
+| A.3.21 | Verificar que los equipos se borren de forma segura antes de eliminarlos o reutilizarlos. | E1 Falta [SIM-PIMS-26 §2] | N | SIM-PIMS-26 detalla métodos de borrado y destrucción para activos específicos, pero no exige ni verifica el borrado seguro de equipos antes de su eliminación o reutilización. | SIM-PIMS-26: no exige la verificación del borrado seguro de equipos antes de eliminarlos o reutilizarlos (A.3.21 E1). |
+| A.3.22 | Proteger los datos almacenados, tratados o accesibles en los dispositivos de los usuarios. | E1 Falta [SIM-PIMS-05 §5] | N | SIM-PIMS-05 y los documentos del PIMS no establecen medidas específicas para proteger los datos en los dispositivos de los usuarios. | SIM-PIMS-05: no define medidas de protección de los datos en los dispositivos de los usuarios (A.3.22 E1). |
+| A.3.26 | Definir e implementar reglas de uso de criptografía, incluida la gestión de claves. | E1 Falta [SIM-PIMS-05 §3] · E2 Falta [SIM-PIMS-05 §3] · E3 Falta [SIM-PIMS-05 §3] | N | SIM-PIMS-05 menciona genéricamente el control A.3.26 en el tratamiento del riesgo R-05, pero ningún documento define reglas de uso de criptografía ni la gestión de claves. | SIM-PIMS-05: no define reglas de uso de criptografía ni la gestión y aplicación de claves (A.3.26 E1, E2, E3). |
+| A.3.27 | Establecer y aplicar reglas de desarrollo seguro de software y sistemas. | E1 Falta [SIM-PIMS-05 §5] · E2 Falta [SIM-PIMS-05 §5] | N | SIM-PIMS-05 menciona en su sección 4 que la OTI aplica un programa de seguridad, pero no establece ni aplica reglas de desarrollo seguro de software y sistemas. | SIM-PIMS-05: no establece ni aplica reglas de desarrollo seguro de software y sistemas (A.3.27 E1, E2). |
+| A.3.28 | Identificar, especificar y aprobar requisitos de seguridad al desarrollar o adquirir aplicaciones. | E1 Falta [SIM-PIMS-05 §5] · E2 Falta [SIM-PIMS-05 §5] | N | Los documentos evaluados no contienen disposiciones sobre la identificación, especificación y aprobación de requisitos de seguridad en el desarrollo o adquisición de aplicaciones. | SIM-PIMS-05: no contempla la identificación, especificación ni aprobación de requisitos de seguridad en aplicaciones (A.3.28 E1, E2). |
+| A.3.29 | Establecer, documentar, mantener y aplicar principios de ingeniería de sistemas seguros. | E1 Falta [SIM-PIMS-05 §5] · E2 Falta [SIM-PIMS-05 §5] | N | La documentación del PIMS no contiene referencias al establecimiento, documentación, mantenimiento ni aplicación de principios de ingeniería de sistemas seguros. | SIM-PIMS-05: no documenta ni aplica principios de ingeniería de sistemas seguros (A.3.29 E1, E2). |
+| A.3.30 | Dirigir, supervisar y revisar el desarrollo tercerizado. | E1 Falta [SIM-PIMS-05 §5] | N | SIM-PIMS-05 no incluye directrices ni procedimientos sobre la dirección, supervisión y revisión del desarrollo tercerizado de software. | SIM-PIMS-05: no establece directrices para la dirección, supervisión y revisión del desarrollo tercerizado (A.3.30 E1). |
+| A.3.31 | Seleccionar, proteger y gestionar adecuadamente la información de prueba. | E1 Falta [SIM-PIMS-05 §5] | N | Ningún documento del PIMS establece criterios para la selección, protección y gestión adecuada de la información de prueba. | SIM-PIMS-05: no define la selección, protección ni gestión de la información de prueba (A.3.31 E1). |
+
+## Observaciones del agente
+
+- Ninguna.
+
+--- FIN SK-02 ---

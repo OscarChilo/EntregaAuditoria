@@ -1,0 +1,49 @@
+# Registro de auditores calificados del PIMS
+
+> **DOCUMENTO SINTÉTICO — SIMULACIÓN ACADÉMICA.** Elaborado para el TIF de Auditoría de Sistemas (UNSA, 2026-B). No es un documento oficial de la Universidad Nacional de San Agustín de Arequipa. Unidades, personas, cargos, correos y cifras son ficticios.
+
+| Campo | Valor |
+|---|---|
+| Código | SIM-PIMS-18 |
+| Versión | 1.1 |
+| Fecha de aprobación | 2020-11-16 |
+| Elaborado por | Oficina Universitaria de Calidad |
+| Aprobado por | Jefe de la OUIS (coordinador del PIMS) |
+| Clasificación | Uso interno |
+
+## 1. Propósito
+
+Mantener la lista de auditores internos habilitados, con la evidencia de su competencia (formación, experiencia y evaluación), según la cláusula 7.2 de ISO/IEC 27001, con los requisitos adicionales de la cláusula 5 de ISO/IEC 27701:2019 y los criterios de competencia de ISO 19011 (cl. 7).
+
+## 2. Criterios de calificación
+
+| Rol | Formación en auditoría | Conocimiento de la norma | Experiencia mínima |
+|---|---|---|---|
+| Auditor | Curso de auditor interno de sistemas de gestión (≥ 40 h) | ISO/IEC 27701:2019 (≥ 16 h) | 1 auditoría como observador |
+| Auditor líder | Ídem | Ídem | 3 auditorías como auditor |
+
+## 3. Auditores habilitados
+
+| Código | Cargo · persona | Unidad | Rol habilitado | Formación (fecha) | Experiencia | Última evaluación | No puede auditar | Estado |
+|---|---|---|---|---|---|---|---|---|
+| AUD-INT-01 | Auditor interno líder · Miguel Ficticio Flores (persona simulada) | Oficina Universitaria de Calidad (Acreditación) | Auditor líder | Auditor interno ISO/IEC 27001:2013 (40 h) (2018-11-30); ISO/IEC 27701:2019 para auditores (16 h) (2019-09-20) | 2 internas (2 como líder) | 2020-10-16 (AUD-2020-001): satisfactoria | Oficina Universitaria de Calidad (su propia unidad) | Activo |
+| AUD-INT-02 | Auditora interna · Patricia Simulada Vargas (persona simulada) | Oficina Universitaria de Calidad (Acreditación) | Auditor | Auditor interno ISO/IEC 27001:2013 (40 h) (2018-11-30); ISO/IEC 27701:2019 para auditores (16 h) (2019-09-20) | 2 internas (0 como líder) | 2020-10-16 (AUD-2020-001): satisfactoria | Oficina Universitaria de Calidad (su propia unidad) | Activo |
+
+## 4. Evaluación del desempeño
+
+| Auditor | Auditoría evaluada | Resultado | Necesidad de formación |
+|---|---|---|---|
+| AUD-INT-01 | AUD-2020-001 | Satisfactoria | — |
+| AUD-INT-02 | AUD-2020-001 | Satisfactoria | — |
+
+## 5. Reglas
+
+- Ningún auditor audita los procesos de su propia unidad (9.2.2).
+- La responsable del programa (Jefa de la Oficina Universitaria de Calidad) evalúa a cada auditor al terminar cada auditoría; las necesidades de formación se derivan a la Subdirección de Recursos Humanos.
+
+## Historial de cambios
+
+| Versión | Fecha | Cambio |
+|---|---|---|
+| 1.0 | 2019-09-30 | Registro inicial: AUD-INT-01 (líder) y AUD-INT-02. |
+| 1.1 | 2020-11-16 | Evaluación después de AUD-2020-001. |

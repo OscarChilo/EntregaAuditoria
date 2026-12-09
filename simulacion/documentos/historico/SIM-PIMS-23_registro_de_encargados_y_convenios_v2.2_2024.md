@@ -1,0 +1,52 @@
+# Registro de encargados, corresponsables y convenios de tratamiento
+
+> **DOCUMENTO SINTÉTICO — SIMULACIÓN ACADÉMICA.** Elaborado para el TIF de Auditoría de Sistemas (UNSA, 2026-B). No es un documento oficial de la Universidad Nacional de San Agustín de Arequipa. Unidades, personas, cargos, correos y cifras son ficticios.
+
+| Campo | Valor |
+|---|---|
+| Código | SIM-PIMS-23 |
+| Versión | 2.2 |
+| Fecha de aprobación | 2024-08-01 |
+| Elaborado por | Secretaría General |
+| Aprobado por | Oficial de datos personales (encargo) |
+| Clasificación | Uso interno |
+
+## 1. Propósito
+
+Registrar con quién comparte la Universidad el tratamiento de datos personales y en qué términos (controles A.7.2.6 y A.7.2.7 de ISO/IEC 27701:2019) y los convenios en los que la Universidad trata datos por encargo de otra institución (B.8.2.1 a B.8.2.6).
+
+## 2. Encargados del tratamiento (la UNSA es responsable)
+
+| Código | Encargado | Servicio | Activo | Desde | Hasta | Contrato | Estado | Ubicación de los datos |
+|---|---|---|---|---|---|---|---|---|
+| ENC-01 | Proveedor A de aulas virtuales (simulado) | Plataforma de aulas virtuales | ACT-SRV-001 | 2020-09-01 | — | Adenda de encargo del 2021-04-05 (HAL-2020-002) | Vigente | Extranjero |
+| ENC-03 | Proveedor de correo institucional (simulado) | Correo en la nube | ACT-SRV-002 | 2024-08-01 | — | Términos estándar del proveedor (cláusulas de encargo en revisión) | En revisión | Extranjero |
+| ENC-04 | Empresa de digitalización de legajos (simulada) | Digitalización de legajos del personal | ACT-INF-004 | 2023-03-01 | 2023-12-15 | Contrato con cláusulas de confidencialidad y encargo (2023-02) | Terminado; devolución y borrado certificados | Arequipa |
+
+## 3. Corresponsables
+
+| Código | Corresponsable | Tratamiento | Activo | Desde | Reparto de responsabilidades |
+|---|---|---|---|---|---|
+| COR-01 | Universidad socia simulada | Proyecto de investigación conjunto 2023–2026 | ACT-INF-007 | 2023-05-02 | Acuerdo de corresponsabilidad: cada parte atiende las solicitudes de sus participantes; la UNSA custodia los datos |
+
+## 4. Convenios en los que la UNSA es encargada (Centro de Idiomas)
+
+| Código | Institución (responsable) | Desde | Instrucciones documentadas | Devolución o eliminación | Subcontratistas |
+|---|---|---|---|---|---|
+| CNV-01 | Institución en convenio simulada 1 | 2019-03-01 | Instrucciones anexas al convenio (2019; actualizadas 2024) | Devolver resultados y borrar en 30 días | Ninguno |
+| CNV-02 | Institución en convenio simulada 2 | 2022-03-01 | Instrucciones anexas al convenio (2022) | Borrar al año | Ninguno |
+
+## 5. Reglas
+
+- Ningún proveedor accede a datos personales sin contrato de encargo firmado que incluya los controles del Anexo A aplicables; la Oficina de Asesoría Jurídica revisa las cláusulas.
+- Al terminar el servicio se exige la devolución o el borrado con constancia.
+
+## Historial de cambios
+
+| Versión | Fecha | Cambio |
+|---|---|---|
+| 1.0 | 2019-09-02 | Registro inicial: convenio CNV-01 (la UNSA como encargada). |
+| 1.1 | 2021-04-05 | Alta del proveedor A de aulas virtuales con adenda de encargo (HAL-2020-002). |
+| 2.0 | 2022-08-15 | Ciclo 2; convenio CNV-02. |
+| 2.1 | 2023-05-02 | Alta del encargado ENC-04 y del corresponsable COR-01. |
+| 2.2 | 2024-08-01 | Alta del proveedor de correo en la nube. |

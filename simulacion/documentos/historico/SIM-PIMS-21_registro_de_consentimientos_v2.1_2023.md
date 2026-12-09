@@ -1,0 +1,48 @@
+# Registro de consentimientos
+
+> **DOCUMENTO SINTÉTICO — SIMULACIÓN ACADÉMICA.** Elaborado para el TIF de Auditoría de Sistemas (UNSA, 2026-B). No es un documento oficial de la Universidad Nacional de San Agustín de Arequipa. Unidades, personas, cargos, correos y cifras son ficticios.
+
+| Campo | Valor |
+|---|---|
+| Código | SIM-PIMS-21 |
+| Versión | 2.1 |
+| Fecha de aprobación | 2023-12-15 |
+| Elaborado por | Secretaría General |
+| Aprobado por | Oficial de datos personales (encargo) |
+| Clasificación | Uso interno |
+
+## 1. Propósito
+
+Demostrar cuándo y cómo otorgó cada titular su consentimiento (controles A.7.2.3 y A.7.2.4 de ISO/IEC 27701:2019) y cómo lo retiró (A.7.3.4). El registro vive en el Sistema PIMS-UNSA; cada consentimiento guarda la versión del aviso que vio el titular y la evidencia de su otorgamiento.
+
+Hasta 2022 los consentimientos de Bienestar se archivaban en papel en el tópico, sin registro centralizado (HAL-2019-E02 dio origen a este registro).
+
+## 2. Resumen al 2023-12-15
+
+| Activo | Tratamiento | Consentimientos | Revocados | Aviso |
+|---|---|---|---|---|
+| ACT-INF-003 | Bienestar universitario: becas, comedor y atención médica | 4 | 0 | AV-03 |
+| ACT-INF-007 | Participación en investigaciones | 2 | 0 | AV-08 |
+
+## 3. Registro
+
+| Código | Titular | Activo | Método | Fecha | Evidencia | Estado | Observaciones |
+|---|---|---|---|---|---|---|---|
+| C-001 | TIT-0001 | ACT-INF-003 | Papel firmado | 2023-03-07 | Archivo adjunto (huella SHA-256) | Otorgado | — |
+| C-002 | TIT-0002 | ACT-INF-003 | Papel firmado | 2023-04-10 | Archivo adjunto (huella SHA-256) | Otorgado | — |
+| C-003 | TIT-0003 | ACT-INF-003 | Papel firmado | 2023-06-13 | Archivo adjunto (huella SHA-256) | Otorgado | — |
+| C-004 | TIT-0004 | ACT-INF-003 | Papel firmado | 2023-08-16 | Archivo adjunto (huella SHA-256) | Otorgado | — |
+| C-041 | TIT-0041 | ACT-INF-007 | Formulario digital firmado | 2023-03-17 | Archivo adjunto (huella SHA-256) | Otorgado | — |
+| C-042 | TIT-0042 | ACT-INF-007 | Formulario digital firmado | 2023-06-20 | Archivo adjunto (huella SHA-256) | Otorgado | — |
+
+## 4. Reglas
+
+- Sin evidencia del otorgamiento no hay consentimiento: el dueño del proceso adjunta el formulario firmado o el enlace del portal el mismo día.
+- El retiro se registra con su fecha y motivo; desde ese momento el dato no se usa para esa finalidad.
+- La Secretaría General revisa el registro cada trimestre.
+
+## Historial de cambios
+
+| Versión | Fecha | Cambio |
+|---|---|---|
+| 2.1 | 2023-12-15 | Registro inicial en el Sistema PIMS-UNSA: consentimientos de Bienestar e investigación (HAL-2019-E02). |

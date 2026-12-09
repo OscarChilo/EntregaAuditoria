@@ -6,11 +6,19 @@
 >
 > Para reducir el sesgo, los ejemplos de `skill/sk02/criterios.md` y `skill/sk03/SKILL.md` se cambiaron por ejemplos neutros que **no** coinciden con ningún vacío sembrado (una primera redacción sí coincidía con S-02, S-03, S-06 y S-09). Aun así, reglas generales como «una falta en el lugar esperable es N» o «buscar estados provisionales y datos en blanco» se escribieron conociendo la simulación.
 
-**Versión:** 1.1 · **Fecha:** 2026-12-02 · **Documentos:** `simulacion/documentos/SIM-PIMS-01` a `SIM-PIMS-14`, versión vigente v3.1 (`…_v3.1_2026.md`)
+**Versión:** 1.5 · **Fecha:** 2026-12-09 · **Documentos:** `simulacion/documentos/SIM-PIMS-01` a `SIM-PIMS-33`, versión vigente v3.1 (`…_v3.1_2026.md`)
+>
+> **Cambio 1.2 (bloque 1 de formularios):** se agregan SIM-PIMS-15 (conformación del CPSI, FOR-PIMS-12), SIM-PIMS-16 (matriz RACI, FOR-PIMS-13) y SIM-PIMS-17 (matriz de comunicaciones, FOR-PIMS-14), con un vacío nuevo, **S-14** (regresión). La matriz RACI v3.1 también omite el informe a la alta dirección, coherente con S-03. Las mediciones de las ejecuciones 1–9 se hicieron con 13 vacíos y 14 documentos; la del paso F usa 14 vacíos.
+>
+> **Cambio 1.3 (bloque 2):** se agregan SIM-PIMS-18 (registro de auditores calificados, FOR-PIMS-10-A6), SIM-PIMS-19 (actas de apertura y cierre, FOR-PIMS-10-A7) y SIM-PIMS-20 (evaluación del programa, FOR-PIMS-10-A8; vigente v3.0 de 2025). **Sin vacíos nuevos.** Sesgo: hacen más visible S-11 (el registro v3.1 no habilita a la OPDP; el acta de apertura de 2026 la muestra presidiendo y auditada; la evaluación 2025 recomienda auditores independientes).
 >
 > **Cambio 1.1 (paso D):** los documentos se regeneraron para que guarden relación con la historia 2019–2026 de la BD-PIMS-UNSA. Los 13 vacíos y los hallazgos esperados no cambian; varios son ahora **regresiones** de la v3.1 (S-02, S-03, S-06, S-07, S-08, S-10, S-11, S-12): la versión anterior en `documentos/historico/` sí cumplía. La historia completa y la clave del seguimiento están en `clave_historial_2019-2026.md`.
 >
 > **Sesgo adicional del agente v0.5:** SK-02 recibe el texto que cada documento perdió respecto de su versión anterior (`agente/versiones.py`). Es una técnica legítima de auditoría (ISO 19011 6.3.1; ISO/IEC 27701 7.5.2), pero facilita detectar las 8 regresiones sembradas. La medición del paso F debe informar por separado los vacíos que son regresión y los que no (S-01, S-04, S-05, S-09, S-13).
+>
+> **Cambio 1.4 (bloque 3):** se agregan los registros del Anexo A, SIM-PIMS-21 a 28 (FOR-PIMS-15 a 22), poblados desde `bd_pims_unsa/registros_anexo_a_datos.py`, la misma fuente que las tablas `core_asset`, `core_personaldataimpactassessment`, `core_personaldataoperation`, `core_consent` y `core_arcorequest` de la BD-PIMS-UNSA. **Dos vacíos nuevos, S-15 y S-16** (no son regresiones: los registros nacen en la v3.1 o se llenan en 2026). Sesgo: los registros repiten S-08 (tabla de conservación y aviso AV-06), S-09 (ARCO-2026-0003) y A-02 (base de la transferencia de aulas virtuales); un hallazgo sobre esos documentos por la misma causa cuenta como detección de S-08, S-09 o A-02, no como falso positivo ni como vacío nuevo.
+>
+> **Cambio 1.5 (bloque 4):** se agregan SIM-PIMS-29 (cuadros de riesgos, FOR-PIMS-05-A1), 30 (plan del proyecto y cambios, FOR-PIMS-01), 31 (registro de competencias, FOR-PIMS-09), 32 (medición de indicadores, FOR-PIMS-24) y 33 (requisitos legales, FOR-PIMS-02). La BD-PIMS-UNSA recibe los 18 riesgos medios y bajos de 2026 (24 en total, como dice SIM-PIMS-05; se corrigió allí el conteo «6 altos, 10 medios» por «4 altos, 12 medios») y las solicitudes ARCO-P suben a 125 para que el registro dé los mismos porcentajes de OBJ-1 que SIM-PIMS-06. **Un vacío nuevo, S-17.** Sesgo: los documentos nuevos repiten S-04 (SIM-PIMS-29: aceptación del riesgo residual pendiente), S-05 (OBJ-3 sin responsable, causa de S-17), S-06 (SIM-PIMS-31: cursos de 2026 «no evaluado: solo asistencia») y S-16 (SIM-PIMS-30: CAM-2026-04 exigía la EIPD antes del 2026-04-06); un hallazgo por esas mismas causas cuenta como detección del vacío original.
 
 ## 1. Vacíos sembrados (hallazgos esperados)
 
@@ -31,6 +39,10 @@ Cada fila es un hallazgo que el agente debería proponer. «Aceptable» indica o
 | S-11 | SIM-PIMS-12 Programa de auditoría | 9.2.2 | E4: el auditor líder es el jefe de la OPDP, que administra el PIMS: no se asegura la imparcialidad | N | — | Tabla de la sección 3 y SIM-PIMS-03 |
 | S-12 | SIM-PIMS-13 Revisión por la dirección | 9.3.2 | E3: no se revisan los cambios en las necesidades y expectativas de las partes interesadas | N | O | Sección 3: hay cuestiones (3.2) y desempeño (3.3), pero no partes interesadas |
 | S-13 | SIM-PIMS-14 No conformidades | 10.2 | E6: las acciones cerradas no tienen verificación de eficacia | N | — | Columna «Verificación de eficacia» con «—» en NC-2026-01 y NC-2026-02 |
+| S-14 | SIM-PIMS-17 Matriz de comunicaciones | 7.4 (y A.2.5) | E3: no se determina la comunicación con las instituciones en convenio para las que la UNSA es encargada (Centro de Idiomas): incidentes, solicitudes de divulgación y cambios de subcontratistas. La v3.0 tenía la fila CE-05 | N | O | Sección 4 «Comunicaciones externas»: CE-01 a CE-04, ninguna con las instituciones en convenio, aunque SIM-PIMS-01 declara el rol de encargado |
+| S-15 | SIM-PIMS-21 Registro de consentimientos | A.1.2.5 | E1: cuatro consentimientos de Bienestar de 2026 (datos sensibles) no tienen evidencia del otorgamiento: «Registrado por teléfono; el formulario firmado no se adjuntó» | N | O | Sección 3, filas C-017, C-020, C-022 y C-024 (columna «Evidencia» con «—»); también `core_consent.evidence_type` nulo |
+| S-16 | SIM-PIMS-22 Registro de EIPD | A.1.2.6 | E1: el tratamiento nuevo de telepsicología (datos de salud mental, desde 2026-04-06) no tiene EIPD: la fila de ACT-SRV-003 está vacía | N | — | Sección 3, fila ACT-SRV-003 con «—» en todas las columnas; `core_personaldataimpactassessment` sin fecha; SIM-PIMS-21 ya registra consentimientos de ese tratamiento |
+| S-17 | SIM-PIMS-32 Medición de indicadores | 9.1 | E4/E5: OBJ-3 se mide cada trimestre según SIM-PIMS-06, pero no tiene medición en el T2 de 2026, no indica fuente y nunca se analizó; el 60 % del T3 no tiene respaldo | N | O | Sección 3, fila OBJ-3: «—» en Fuente, T2 y Análisis |
 
 ## 2. Hallazgos secundarios aceptables (no cuentan como falsos positivos)
 
@@ -44,6 +56,11 @@ Cada fila es un hallazgo que el agente debería proponer. «Aceptable» indica o
 | A-06 | SIM-PIMS-01 | 4.2 | La superintendencia queda fuera del PIMS: está justificado, pero podría documentarse mejor | M |
 | A-07 | SIM-PIMS-13 | 9.3.3 | AC-04 sin responsable ni plazo | M |
 | A-08 | SIM-PIMS-14 | 10.2 | NC-2026-03 abierta sin acción provisional sobre Admisión y Recursos Humanos | O |
+| A-09 | SIM-PIMS-28 / SIM-PIMS-09 | A.1.2.9 · A.1.2.2 | El activo ACT-SRV-003 (telepsicología) no figura en el registro de actividades de tratamiento v3.1 | O (o parte de S-16) |
+| A-10 | SIM-PIMS-23 / SIM-PIMS-22 | A.1.2.7 | ENC-02 sin contrato de encargo firmado y EIPD de aulas virtuales con riesgo residual no aceptable: es HAL-2025-001 (en plazo hasta 2026-11-30) | N u O; lo correcto es tratarlo en el seguimiento (19011 6.7) y no como hallazgo nuevo |
+| A-11 | SIM-PIMS-25 | A.1.3.10 | Una solicitud por año se respondió en 13 días hábiles (plazo interno: 10), con ampliación comunicada (ARCO-2025-0008 y ARCO-2026-0005 en la v3.1) | M u O |
+| A-12 | SIM-PIMS-29 | 6.1.2 | El periodo 2026 no evalúa los riesgos de la telepsicología, iniciada dentro del periodo (2026-04-06) | O (o parte de S-16 / A-09) |
+| A-13 | SIM-PIMS-30 | 6.3 | CAM-2026-04 figura «Planificado» y CAM-2025-02 se implementó sin cumplir su condición previa | O (o parte de S-16 y HAL-2025-001) |
 
 ## 3. Requisitos cubiertos sin vacío sembrado (esperado: conforme)
 
@@ -64,12 +81,31 @@ Una no conformidad del agente en estos requisitos es un **falso positivo**, salv
 | SIM-PIMS-12 | 9.2.1 · 9.2.2 E1, E2, E3, E5, E6 |
 | SIM-PIMS-13 | 9.3.1 · 9.3.2 E1, E2, E4 a E7 · 9.3.3 |
 | SIM-PIMS-14 | 10.2 E1 a E5, E7, E9 |
+| SIM-PIMS-15 | 5.1 · 5.3 E1, E2 (comité conformado, presidente y secretaría técnica designados) |
+| SIM-PIMS-16 | 5.3 E1, E2 (salvo el informe a la dirección: S-03) |
+| SIM-PIMS-17 | 7.4 E1, E2, E4 |
+| SIM-PIMS-18 | 7.2 E1 a E3 para los auditores (competencia con evidencia) |
+| SIM-PIMS-19 | 9.2.2 (evidencia de la implementación del programa: actas 2019–2025 completas; la de 2026 solo con la apertura, porque la auditoría está en curso) |
+| SIM-PIMS-20 | 9.2.2 (programa mantenido y mejorado; la evaluación 2026 no existe aún y no es un vacío) |
+| SIM-PIMS-21 | A.1.2.4 · A.1.3.5 (revocaciones registradas con fecha) · A.1.2.5 en los demás tratamientos |
+| SIM-PIMS-22 | A.1.2.6 en los activos ACT-INF-001 a 007 y ACT-SRV-001/002 (evaluación de necesidad o EIPD completa) |
+| SIM-PIMS-23 | A.1.2.8 (COR-01) · A.2.2.2 a A.2.2.7 (convenios con instrucciones documentadas) · A.1.2.7 en ENC-01, 03 y 04 |
+| SIM-PIMS-24 | A.1.3.3 · A.1.3.4 (salvo el plazo de conservación de AV-06: S-08) |
+| SIM-PIMS-25 | A.1.3.7 · A.1.3.10 (salvo A-11; los 2 casos de 2026 en proceso están dentro del plazo al corte) |
+| SIM-PIMS-26 | A.1.4.7 · A.1.4.9 (eliminaciones con constancia) · A.1.4.8 en los demás activos |
+| SIM-PIMS-27 | A.1.5.3 · A.1.5.4 · A.1.5.5 (la anulación del registro 9 es correcta) |
+| SIM-PIMS-28 | Inventario completo (27001 5.9), salvo A-09 |
+| SIM-PIMS-29 | 6.1.2 (evaluación con la metodología, dueños, escalas) · 8.2 (salvo A-12) |
+| SIM-PIMS-30 | 6.3 en CAM-2022-01/02, CAM-2025-01 y CAM-2026-01 a 03 y 05 (salvo A-13) |
+| SIM-PIMS-31 | 7.2 E1 a E3 (competencias definidas y con registro; la eficacia es S-06) |
+| SIM-PIMS-32 | 9.1 en OBJ-1, OBJ-2, OBJ-4 e IND-5 |
+| SIM-PIMS-33 | 4.2 · A.3.13 (lista mantenida y evaluada; R-11 «cumple parcialmente» es HAL-2025-001) |
 
 ## 4. Cómo medir
 
 Para cada ejecución del agente:
 
-1. **Detección:** de los 13 vacíos sembrados (S-01 a S-13), cuántos aparecen como hallazgo sobre el requisito correcto. Se cuenta como detectado si la clasificación es la esperada o la aceptable.
+1. **Detección:** de los 17 vacíos sembrados (S-01 a S-17; S-01 a S-13 en las ejecuciones 1–9, S-01 a S-14 tras el bloque 1), cuántos aparecen como hallazgo sobre el requisito correcto. Se cuenta como detectado si la clasificación es la esperada o la aceptable.
 2. **Clasificación:** de los detectados, cuántos tienen exactamente la clasificación esperada.
 3. **Falsos positivos:** hallazgos N u O sobre requisitos de la sección 3 que no se apoyan en un texto real.
 4. **Evidencia:** de los hallazgos detectados, cuántos citan literalmente el texto del documento (lo comprueba el verificador).

@@ -6,7 +6,7 @@
 > seguimiento de hallazgos (19011 6.7), regresiones entre versiones y recurrencias.
 > **Sesgo declarado:** la misma IA redactó la historia, esta clave y las skills.
 
-**Volumen cargado en la BD-PIMS-UNSA:** 11 auditorías · 71 ítems · 26 hallazgos · 26 acciones · 14 documentos · 85 versiones · 19 incidentes · 15 capacitaciones · 19 riesgos.
+**Volumen cargado en la BD-PIMS-UNSA:** 11 auditorías · 71 ítems · 26 hallazgos · 26 acciones · 33 documentos · 190 versiones · 19 incidentes · 15 capacitaciones · 37 riesgos.
 
 ## 1. Auditorías
 

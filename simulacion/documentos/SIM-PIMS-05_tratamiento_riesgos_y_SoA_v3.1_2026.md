@@ -17,7 +17,7 @@ Documentar el tratamiento de los riesgos de privacidad del periodo 2026, los con
 
 ## 2. Resultado de la evaluación (periodo 2026)
 
-La evaluación del periodo abril–junio 2026 (SIM-PIMS-04) identificó 24 riesgos: 2 extremos, 6 altos, 10 medios y 6 bajos.
+La evaluación del periodo abril–junio 2026 (SIM-PIMS-04) identificó 24 riesgos: 2 extremos, 4 altos, 12 medios y 6 bajos (detalle en SIM-PIMS-29).
 
 ## 3. Opciones de tratamiento y controles
 

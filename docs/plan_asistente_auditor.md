@@ -191,7 +191,7 @@ Con Gemini (10 instrucciones de prueba, incluidas 3 ambiguas y 2 maliciosas):
 | Aprobación | Formulario editable con los datos interpretados → borradores editables con casilla por persona → «Aprobar y enviar» |
 | Pruebas | `pruebas/prueba_asistente.py`: 58 comprobaciones sin red (casos 1–10); AppTest de la pestaña y envío SMTP probados con un servidor local de prueba |
 
-Con la ejecución 9 la citación da 8 correos: 5 de advertencia (OPDP, Asesoría Jurídica, Gestión de la Calidad, OTI y
+*(Situación al 2026-12-09 por la mañana; desde el bloque 1 de formularios la citación da **12 correos y ningún ítem sin resolver**: «Secretaría del CPSI» se resuelve con SIM-PIMS-15 y «Dueños de proceso» se envía a cada dueño de los procesos del alcance.)* Con la ejecución 9 la citación daba 8 correos: 5 de advertencia (OPDP, Asesoría Jurídica, Gestión de la Calidad, OTI y
 Recursos Humanos), 3 de atención (Servicios Académicos, Desarrollo Estudiantil y Rectora) y 2 ítems sin resolver
 (HAL-2026-017 «Secretaría del CPSI», HAL-2026-020 «Dueños de proceso»). La OPDP recibe además el reconocimiento por
 HAL-2025-002 (EFICAZ). No hay ningún correo de solo felicitación porque cada responsable con una acción eficaz tiene

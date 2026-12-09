@@ -37,8 +37,14 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("carpeta")
     ap.add_argument("--clave", default=str(RAIZ / "simulacion" / "clave" / "clave_simulacion.md"))
+    ap.add_argument("--salida", help="Archivo de salida (por defecto <carpeta>/medicion.md)")
+    ap.add_argument("--sobrescribir", action="store_true", help="Reemplazar una medicion.md existente")
     a = ap.parse_args()
     carpeta = Path(a.carpeta)
+    salida = Path(a.salida) if a.salida else carpeta / "medicion.md"
+    if salida.exists() and not a.sobrescribir:
+        print(f"Ya existe {salida}: las mediciones guardadas son historial. Use --salida otro.md o --sobrescribir.")
+        return 1
     with (carpeta / "lista_verificacion.csv").open(encoding="utf-8-sig") as f:
         res = {row["Código de requisito"]: row for row in csv.DictReader(f)}
     sembrados, aceptables = leer_clave(Path(a.clave))
@@ -80,10 +86,10 @@ def main() -> int:
     for r in res.values():
         cont[r["Resultado propuesto"]] = cont.get(r["Resultado propuesto"], 0) + 1
     l += ["", "## 3. Distribución de resultados", "", ", ".join(f"{k}: {v}" for k, v in cont.items()), ""]
-    (carpeta / "medicion.md").write_text("\n".join(l), encoding="utf-8")
+    salida.write_text("\n".join(l), encoding="utf-8")
     print(f"Detectados {det}/{len(sembrados)} · exactos {exacta}/{len(sembrados)} · no detectados con alerta "
           f"{alertados}/{len(sembrados) - det} · posibles falsos positivos "
-          f"{len(posibles_fp)} — {carpeta / 'medicion.md'}")
+          f"{len(posibles_fp)} — {salida}")
     return 0
 
 

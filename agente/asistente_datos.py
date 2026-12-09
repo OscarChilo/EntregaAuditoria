@@ -19,6 +19,44 @@ from agente.bd import BD
 from agente.programa import PALABRAS
 
 RE_HAL = re.compile(r"HAL-\d{4}-(?:\d{3}|E\d{2})")
+DIR_DOCS = Path(__file__).resolve().parent.parent / "simulacion" / "documentos"
+# Respaldo si no está SIM-PIMS-15 (conformación del comité, FOR-PIMS-12)
+COMITE_RESPALDO = [("Presidente", "Director General de Administración"), ("Secretaria técnica", "Jefa de la OPDP"),
+                   ("Miembro", "Jefe de la OTI"), ("Miembro", "Jefa de la Oficina de Asesoría Jurídica")]
+
+
+def leer_registro_auditores(carpeta: Path = DIR_DOCS) -> tuple[list[dict], str]:
+    """Auditores internos de la versión vigente de SIM-PIMS-18 (FOR-PIMS-10-A6): código, cargo, persona, unidad, rol,
+    formación y estado. Lista vacía si el registro no existe."""
+    doc = next(iter(sorted(carpeta.glob("SIM-PIMS-18_*.md"))), None) if carpeta.exists() else None
+    if not doc:
+        return [], "sin registro (SIM-PIMS-18)"
+    out = []
+    for linea in doc.read_text(encoding="utf-8").splitlines():
+        c = [x.strip() for x in linea.strip().strip("|").split("|")]
+        if len(c) == 9 and re.match(r"AUD-INT-\d+", c[0]):
+            cargo, _, persona = c[1].partition(" · ")
+            out.append({"codigo": c[0], "cargo": cargo, "persona": persona.replace("(persona simulada)", "").strip(),
+                        "unidad": c[2], "rol": c[3], "formacion": c[4], "experiencia": c[5],
+                        "activo": c[8].startswith("Activo")})
+    version = re.search(r"_v([\d.]+)_", doc.name)
+    return out, f"SIM-PIMS-18 v{version.group(1) if version else '?'}"
+
+
+def leer_comite(carpeta: Path = DIR_DOCS) -> tuple[list[tuple[str, str]], str]:
+    """(rol, cargo) del comité según la versión vigente de SIM-PIMS-15 (tabla «Conformación»), y la fuente.
+    Las filas sin titular fijo («Según designación anual») se omiten: no hay a quién escribir sin adivinar."""
+    doc = next(iter(sorted(carpeta.glob("SIM-PIMS-15_*.md"))), None) if carpeta.exists() else None
+    if not doc:
+        return COMITE_RESPALDO, "respaldo (sin SIM-PIMS-15)"
+    filas = []
+    for linea in doc.read_text(encoding="utf-8").splitlines():
+        celdas = [x.strip() for x in linea.strip().strip("|").split("|")]
+        if len(celdas) == 5 and re.match(r"(Presidente|Secretari|Miembro)", celdas[0]) and \
+                "designación anual" not in celdas[3]:
+            filas.append((celdas[0], celdas[1]))
+    version = re.search(r"_v([\d.]+)_", doc.name)
+    return (filas or COMITE_RESPALDO), f"SIM-PIMS-15 v{version.group(1) if version else '?'}"
 
 # Grupos de la citación (regla en código; plan_asistente_auditor.md §4)
 GRUPOS = {
@@ -94,6 +132,7 @@ class Contexto:
                          for u in self.bd.tabla("auth_user") if u["id"] in perfiles]
         self.activos = [u for u in self.usuarios if u["is_active"]]
         self._cache: dict[str, dict | None] = {}
+        self.comite, self.fuente_comite = leer_comite()
 
     # ---------- personas ----------
     def nombres(self) -> list[str]:
@@ -126,7 +165,10 @@ class Contexto:
         if not c:
             return None
         objetivo, motivo = c, "mismo cargo"
-        if "coordinador del pims" in bruto:
+        rol_comite = self._rol_comite(c)
+        if rol_comite:
+            objetivo, motivo = canon(rol_comite[1]), f"{rol_comite[0].lower()} del comité ({self.fuente_comite})"
+        elif "coordinador del pims" in bruto:
             objetivo, motivo = "jefe de la opdp", "rol de coordinador del PIMS: lo ejerce la OPDP desde 2025-04"
         else:
             for viejo, nuevo in EQUIVALENCIAS:
@@ -145,6 +187,29 @@ class Contexto:
                            key=lambda x: -x[0])
         if parecidos and parecidos[0][0] >= 0.9 and (len(parecidos) == 1 or parecidos[1][0] < 0.9):
             return self._persona(parecidos[0][1], cargo, "coincidencia aproximada del cargo")
+        return None
+
+    def responsables(self, cargo: str) -> list[dict]:
+        """Como resolver(), pero un colectivo («Dueños de proceso») se expande a los dueños de los procesos del alcance
+        de la auditoría (core_process + plan), cada uno con su propio correo."""
+        if canon(cargo).startswith("duenos de proceso") and cargo not in self.asignaciones:
+            out = {}
+            for pr in self.procesos_en_alcance():
+                r = self.resolver(pr["responsible"])
+                if r:
+                    out.setdefault(r["user_id"], dict(r, cargo_registrado=cargo,
+                                                      motivo=f"dueño de {pr['code']} (hallazgo dirigido a los dueños de proceso)"))
+            return list(out.values())
+        r = self.resolver(cargo)
+        return [r] if r else []
+
+    def _rol_comite(self, c: str) -> tuple[str, str] | None:
+        """«Secretaría del CPSI», «secretario técnico del comité», «presidente del CSI» → (rol, cargo) de SIM-PIMS-15."""
+        if not re.search(r"\b(cpsi|csi|comite)\b", c):
+            return None
+        for clave in ("secretari", "presiden"):
+            if clave in c:
+                return next(((r, cg) for r, cg in self.comite if canon(r).startswith(clave)), None)
         return None
 
     # ---------- hallazgos e implicados ----------
@@ -183,13 +248,14 @@ class Contexto:
         """Una entrada por persona con todos sus ítems y el grupo más grave. Lo que no se resuelve va aparte."""
         personas, sin_resolver = {}, []
         for it in self.items():
-            p = self.resolver(it["responsable"])
-            if not p:
+            todos = self.responsables(it["responsable"])
+            if not todos:
                 sin_resolver.append(it)
                 continue
-            e = personas.setdefault(p["user_id"], dict(p, items=[], cargos_registrados=set()))
-            e["items"].append(it)
-            e["cargos_registrados"].add(it["responsable"])
+            for p in todos:
+                e = personas.setdefault(p["user_id"], dict(p, items=[], cargos_registrados=set()))
+                e["items"].append(it)
+                e["cargos_registrados"].add(it["responsable"])
         for cargo in incluir_cargos or []:
             p = self.resolver(cargo)
             if not p:
@@ -240,11 +306,12 @@ class Contexto:
                 continue
             p = dict(p, vencida=p["plazo"] < hoy.isoformat(),
                      dias=(date.fromisoformat(p["plazo"]) - hoy).days, resumen=_corto(p["accion"], 140))
-            r = self.resolver(p["responsable"])
-            if not r:
+            todos = self.responsables(p["responsable"])
+            if not todos:
                 sin_resolver.append(p)
                 continue
-            personas.setdefault(r["user_id"], dict(r, items=[]))["items"].append(p)
+            for r in todos:
+                personas.setdefault(r["user_id"], dict(r, items=[]))["items"].append(p)
         for e in personas.values():
             e["items"].sort(key=lambda i: i["plazo"])
             e["codigos"] = [i["codigo"] for i in e["items"]]
@@ -293,8 +360,10 @@ class Contexto:
         return out[:maximo]
 
     # ---------- reuniones de apertura y cierre (ISO 19011:2026 6.4.3 y 6.4.10) ----------
-    CPSI = ["Director General de Administración", "Jefe de la OTI", "Jefa de la Oficina de Asesoría Jurídica",
-            "Jefa de la OPDP"]  # Modelo institucional §4: lo preside el DGA; OTI, asesoría legal y coordinador del PIMS
+    @property
+    def CPSI(self) -> list[str]:
+        """Integrantes del comité con titular fijo (SIM-PIMS-15 vigente)."""
+        return [cargo for _, cargo in self.comite]
 
     def procesos_en_alcance(self) -> list[dict]:
         """Procesos que nombra el alcance del plan (mismas palabras clave que el programa plurianual)."""
@@ -354,12 +423,12 @@ class Contexto:
             if clas not in clases:
                 continue
             p = resp.get(h["N.°"], {})
-            r = self.resolver(p.get("Responsable", ""))
+            todos = self.responsables(p.get("Responsable", ""))
             out.append({"Hallazgo": h["N.°"], "Clasificación": clas,
                         "Reabre": h.get("Reabre") if h.get("Reabre") not in (None, "", "—") else "",
                         "Requisito": h["Requisitos"], "Descripción": h["Descripción"],
                         "Responsable registrado": p.get("Responsable", ""),
-                        "Responsable hoy": r["cargo"] if r else "SIN RESOLVER",
+                        "Responsable hoy": "; ".join(r["cargo"] for r in todos) or "SIN RESOLVER",
                         "Corrección inmediata": p.get("Corrección inmediata", ""),
                         "Acción correctiva propuesta": p.get("Acción correctiva", ""),
                         "Fecha compromiso": p.get("Fecha compromiso", ""),

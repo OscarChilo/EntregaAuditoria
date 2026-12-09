@@ -186,7 +186,7 @@ with tab2:
     st.subheader("Agente de evidencias y auditoría")
     with st.expander("▶ Ejecutar una auditoría nueva", expanded=False):
         plan = json.loads(PLAN_SIMULACION.read_text(encoding="utf-8"))
-        origen2 = st.radio("Evidencias", ["Evidencias de demostración (14 documentos simulados)", "Subir documentos"],
+        origen2 = st.radio("Evidencias", ["Evidencias de demostración (33 documentos simulados)", "Subir documentos"],
                            horizontal=True)
         evid = DIR_SIMULACION
         if origen2 == "Subir documentos":

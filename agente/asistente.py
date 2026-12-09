@@ -800,31 +800,46 @@ def canon_area(t: str) -> str:
 
 
 def revisar_equipo(ctx: Contexto) -> tuple[str, list[str]]:
-    """Competencia (capacitaciones registradas en core_training*) e imparcialidad (¿audita su propia unidad?)."""
+    """Competencia (registro de auditores SIM-PIMS-18 y capacitaciones de core_training*) e imparcialidad
+    (¿audita su propia unidad?)."""
+    from agente.asistente_datos import leer_registro_auditores
     equipo, areas = ctx.equipo_auditor(), ctx.areas_auditadas()
     if not equipo:
         return "No se encontró el equipo auditor de esta auditoría en la BD-PIMS-UNSA.", []
+    registro, fuente = leer_registro_auditores()
     l = [f"# Revisión del equipo auditor — {ctx.auditoria}", "",
-         "> Criterios: competencia de los auditores (ISO 19011:2026, cl. 7) y objetividad e imparcialidad del proceso "
-         "de auditoría (ISO/IEC 27701:2025 9.2.2). Datos: core_audit, core_userprofile y core_training*. DOCUMENTO "
-         "SINTÉTICO — SIMULACIÓN ACADÉMICA.", "",
-         "| Rol | Cargo | Unidad | ¿Audita su propia unidad? | Capacitaciones registradas | Observación |",
-         "|---|---|---|---|---|---|"]
+         "> Criterios: competencia de los auditores (ISO 19011:2026, cl. 7; ISO/IEC 27701:2025 7.2) y objetividad e "
+         "imparcialidad del proceso de auditoría (ISO/IEC 27701:2025 9.2.2). Datos: core_audit, core_userprofile, "
+         f"core_training* y el registro de auditores calificados ({fuente}). DOCUMENTO SINTÉTICO — SIMULACIÓN ACADÉMICA.", "",
+         f"| Rol | Cargo | Unidad | ¿Audita su propia unidad? | ¿En el registro de auditores ({fuente})? | "
+         "Formación y capacitaciones | Observación |",
+         "|---|---|---|---|---|---|---|"]
     propuestas = []
     for e in equipo:
         propia = any(canon_area(e["area"]) == canon_area(a) for a in areas)
+        reg = next((r for r in registro if r["activo"] and canon_area(r["cargo"]) == canon_area(e["cargo"])), None)
         rel = [c for c in e["capacitaciones"] if re.search(r"auditor|19011|27701", c, re.I)]
         obs = []
+        if registro and not reg:
+            obs.append("no figura como auditor habilitado en el registro")
         if propia:
             obs.append("no debe auditar los procesos de su propia unidad")
             propuestas.append(f"Reasignar la verificación de los procesos de «{e['area']}» a un auditor de otra unidad "
                               f"({e['rol']}).")
-        if not rel:
+        if not rel and not reg:
             obs.append("sin capacitación registrada en auditoría (ISO 19011) ni en ISO/IEC 27701:2025")
             propuestas.append(f"Derivar a Capacitación: formación en auditoría interna e ISO/IEC 27701:2025 para "
                               f"{e['cargo']}.")
+        formacion = "; ".join(([reg["formacion"]] if reg else []) + e["capacitaciones"]) or "—"
         l.append(f"| {e['rol']} | {e['cargo']} | {e['area']} | {'**Sí**' if propia else 'No'} | "
-                 f"{'; '.join(e['capacitaciones']) or '—'} | {'; '.join(obs) or 'sin observaciones'} |")
+                 f"{reg['codigo'] + ' (' + reg['rol'] + ')' if reg else ('**No**' if registro else '—')} | {formacion} | "
+                 f"{'; '.join(obs) or 'sin observaciones'} |")
+    en_equipo = {canon_area(e["cargo"]) for e in equipo}
+    libres = [r for r in registro if r["activo"] and canon_area(r["cargo"]) not in en_equipo
+              and not any(canon_area(r["unidad"]) == canon_area(a) for a in areas)]
+    if libres and propuestas:  # hay algo que corregir y auditores habilitados que no son de las áreas auditadas
+        propuestas.append("Auditores habilitados disponibles en el registro: " + "; ".join(
+            f"{r['codigo']} {r['rol'].lower()} ({r['cargo']}, {r['experiencia']})" for r in libres) + ".")
     l += ["", "## Propuestas", ""] + ([f"{k}. {x}" for k, x in enumerate(propuestas, 1)] or ["Ninguna."])
     l += ["", "El equipo auditor y el responsable del programa de auditoría deciden; el asistente solo señala lo que "
           "muestran los registros."]

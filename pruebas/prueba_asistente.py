@@ -62,7 +62,7 @@ check(it["accion"] == "citar_implicados" and it["origen"] == "modelo" and not it
 check(not it["avisos"], f"no debería haber avisos de procedencia: {it['avisos']}")
 lote = A.preparar(it, ctx, HOY, "Ana Prueba", "Auditora interna", "m", f)
 por = {b["cargo"]: b for b in lote["borradores"]}
-check(len(lote["borradores"]) == 8, f"8 borradores, hay {len(lote['borradores'])}")
+check(len(lote["borradores"]) == 12, f"12 borradores (8 + 4 dueños de proceso de HAL-2026-020), hay {len(lote['borradores'])}")
 check(por["Jefe de la OTI"]["origen_texto"].startswith("plantilla") and por["Jefe de la OTI"]["avisos"],
       "el párrafo inválido (código ajeno y fecha) debe reemplazarse por el respaldo")
 check(por["Rectora"]["origen_texto"].startswith("modelo"), "el párrafo válido se usa")
@@ -76,7 +76,9 @@ check(all("¿qué necesita" in b["cuerpo"].lower() or "qué necesita su unidad" 
 enviado = " ".join(str(x) for x in f.enviado)
 check(not any(n in enviado for n in ctx.nombres() if " " in n) and "@" not in enviado,
       "a Gemini no se envían nombres ni correos")
-check(len(lote["sin_resolver"]) == 2, "2 responsables sin resolver")
+check(not lote["sin_resolver"], "sin responsables por resolver (CPSI desde SIM-PIMS-15; dueños de proceso expandidos)")
+check(por["Directora de Admisión"]["grupo"] == "G2" and "HAL-2026-020" in por["Directora de Admisión"]["cuerpo"],
+      "HAL-2026-020 llega a cada dueño de proceso")
 
 # 2. Aprobación selectiva, edición y lista blanca
 with tempfile.TemporaryDirectory() as tmp:
@@ -146,13 +148,15 @@ check("VENCIDA" in juridica["cuerpo"] and "HAL-2025-001" in juridica["cuerpo"], 
 check(not any("HAL-2025-E02" in b["cuerpo"] for b in l["borradores"]), "E02 reabierta no se recuerda")
 it = A.interpretar("Prepara las entrevistas", ctx, HOY, "m", None)
 l = A.preparar(it, ctx, HOY, "Ana", "Auditora", "m", None)
-check(l["documento"].count("## ") == 8, "8 guías")
+check(l["documento"].count("## ") == 12, "12 guías")
 
 # 6. Asignación manual de un responsable sin resolver
 ctx2 = Contexto(EJ, asignaciones={"Secretaría del CPSI": 15})
 imp = ctx2.implicados()
-check(len(imp["sin_resolver"]) == 1 and any(p["cargo"] == "Director General de Administración" for p in imp["personas"]),
-      "asignación manual")
+check(not imp["sin_resolver"] and any(p["cargo"] == "Director General de Administración" for p in imp["personas"]),
+      "la asignación manual del auditor prevalece sobre SIM-PIMS-15")
+r = Contexto(EJ).resolver("Secretaría del CPSI")
+check(r and r["cargo"].startswith("Jefa de la OPDP") and "SIM-PIMS-15" in r["motivo"], "secretaría del CPSI desde SIM-PIMS-15")
 
 # 7. Felicitación pura (G3): un responsable cuyas únicas acciones fueron eficaces
 ctx3 = Contexto(EJ)
@@ -211,6 +215,11 @@ check("audita su propia unidad" in b["cuerpo"] and "1 oportunidad de mejora" in 
 it = A.interpretar("Revisa el equipo auditor", ctx, HOY, "m", None)
 l = A.preparar(it, ctx, HOY, "Ana", "Auditora", "m", None)
 check(l["documento"].count("| **Sí** |") == 2 and not l["borradores"], "dos auditores de la OPDP; sin correos")
+check(l["documento"].count("no figura como auditor habilitado") == 3 and "AUD-INT-01" in l["documento"]
+      and "SIM-PIMS-18" in l["documento"], "registro de auditores: nadie del equipo habilitado; propone AUD-INT-01")
+from agente.asistente_datos import leer_registro_auditores  # noqa: E402
+reg, _ = leer_registro_auditores()
+check([r["codigo"] for r in reg if r["activo"]] == ["AUD-INT-01", "AUD-INT-03"], "registro: 2 auditores activos")
 
 # 13. Fase 3 sin Mailpit: aviso, sin error
 import os  # noqa: E402

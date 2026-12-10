@@ -17,3 +17,18 @@
 **Si falla la conexión:** todo lo marcado con cuota 0 funciona sin internet a Gemini (las ejecuciones guardadas están en el repositorio).
 
 **No ejecutar una auditoría nueva en vivo:** tarda de 6 a 8 minutos y usa unas 17 solicitudes y ≈ 1 millón de tokens. Mostrar la ejecución guardada.
+
+## Preguntas del auditor durante la exposición
+
+Respuestas comprobadas el 2026-12-09 con la Ejecución 19 y `gemini-3.5-flash-lite`. Las del Asistente y el Chat usan 1 solicitud cada una; el detalle del hallazgo no usa IA.
+
+| Pregunta | Dónde | Qué responde la aplicación |
+|---|---|---|
+| ¿Cuántas auditorías hay en el alcance seleccionado? | **Asistente** (escribirla tal cual) | 11 auditorías registradas en la BD-PIMS-UNSA (2019–2026: 8 internas y 3 externas); la seleccionada es AUD-2026-001, interna, del 2026-11-09 al 2026-11-20, en curso. Sin IA: **Inicio** muestra las 19 ejecuciones del agente sobre AUD-2026-001 |
+| ¿Qué acciones correctivas están vencidas? Muéstrame la fecha límite y el responsable confirmado | **Asistente** | Tabla con HAL-2025-001: Jefa de la Oficina de Asesoría Jurídica, plazo 2026-11-30, origen BD-PIMS-UNSA (**confirmado**), 60 % de avance. Explicar: los planes de AUD-2026-001 son propuestas del agente y aún no tienen responsable confirmado |
+| Muéstrame un hallazgo y dime qué criterio evalúa, qué documento lo respalda y en qué página o fragmento aparece | **Revisión del equipo → Detalle por hallazgo**, elegir **HAL-2026-006** | Criterio 7.2 E4; documento SIM-PIMS-07 v3.1, § 3. Acciones de capacitación 2026; el fragmento del documento y la marca «Cita literal comprobada». Se comprueba **sin IA**. Los SIM-PIMS no tienen páginas: la ubicación es la sección; en un PDF subido sí se indica la página |
+| ¿Estos resultados demuestran que la UNSA cumple con toda la ISO/IEC 27701:2025? | **Chat** sobre la Ejecución 19 | No: hay no conformidades, observaciones y requisitos sin evidencia; los resultados son propuestas pendientes de revisión y el agente no certifica. Agregar: la evidencia es sintética y la auditoría es documental (sin entrevistas ni pruebas en campo) |
+
+**Para mostrar que el agente se equivoca y se detecta:** elegir **HAL-2026-004**. La aplicación marca «Literal, en otro documento»: el agente citó SIM-PIMS-06, pero el texto está en SIM-PIMS-05 v3.1, § 6. Riesgo residual. HAL-2026-001 sale «No encontrada» porque el agente citó el nombre del archivo: por eso cada hallazgo pasa por la revisión del equipo.
+
+**Evitar en vivo:** pedir la tercera pregunta en el Chat. El modelo a veces copia una fila de tabla o atribuye la cita a otro documento (el verificador lo avisa, pero distrae); el detalle del hallazgo da la misma respuesta comprobada.

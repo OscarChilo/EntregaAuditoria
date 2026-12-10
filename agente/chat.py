@@ -60,6 +60,9 @@ def responder(pregunta: str, carpeta: Path, historial: list[dict], modelo: str,
     avisos = []
     for m in re.finditer(r"[\"“«]([^\"”»]{12,}?)[\"”»]\s*\[([A-Za-z0-9._-]+)?", r["texto"]):
         cat = verificar.clasificar_cita(m.group(1), m.group(2), docs) if docs else "sin documentos para comparar"
-        if cat != "literal":
+        if cat == "literal en otro documento":
+            donde = ", ".join(verificar.documentos_con_cita(m.group(1), docs))
+            avisos.append(f"La cita es literal, pero está en {donde}, no en {m.group(2)}: «{m.group(1)[:90]}»")
+        elif cat != "literal":
             avisos.append(f"Cita {cat}: «{m.group(1)[:90]}»")
     return {"texto": r["texto"], "avisos": avisos, "uso": r.get("uso")}

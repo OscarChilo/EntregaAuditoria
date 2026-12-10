@@ -97,6 +97,12 @@ def clasificar_cita(cita: str, codigo: str | None, docs: dict[str, str], toleran
     return "no literal"
 
 
+
+def documentos_con_cita(cita: str, docs: dict[str, str]) -> list[str]:
+    """Códigos de los documentos donde la cita es literal (para indicar dónde está realmente)."""
+    partes = [norm(p) for p in re.split(RE_ELISION, sin_eco_de_referencia(cita)) if norm(p)]
+    return [c for c, t in docs.items() if partes and all(p in t for p in partes)]
+
 # ---------------------------------------------------------------------------------------------------------------
 # Citas débiles (agente v0.7.1): literales, pero no demuestran el elemento (criterios.md §2)
 # ---------------------------------------------------------------------------------------------------------------

@@ -482,12 +482,29 @@ class Contexto:
             l.append(f"- {e['cargo']} | {NOMBRE_GRUPO[e['grupo']]} | " + "; ".join(desc(i) for i in e["items"]))
         for it in imp["sin_resolver"]:
             l.append(f"- (responsable sin resolver: {it['responsable']}) | {it['codigo']} {it['estado']}")
+        if self.bd is not None:  # programa de auditorías registrado (core_audit); sin nombres de personas
+            auds = self.bd.auditorias()
+            n_hal = {}
+            for f in self.bd.tabla("core_auditfinding"):
+                n_hal[f["audit_id"]] = n_hal.get(f["audit_id"], 0) + 1
+            estado_a = {"P": "planificada", "R": "en curso", "C": "cerrada"}
+            l.append(f"Auditorías registradas en la BD-PIMS-UNSA (core_audit): {len(auds)} en total, "
+                     f"{sum(a['audit_type'] == 'I' for a in auds)} internas y {sum(a['audit_type'] == 'E' for a in auds)} "
+                     f"externas; la auditoría seleccionada en la aplicación es {self.auditoria}. "
+                     "Código | tipo | fechas | estado | hallazgos registrados | alcance:")
+            l += [f"- {a['audit_code']} | {'interna' if a['audit_type'] == 'I' else 'externa'} | {a['start_date']} a "
+                  f"{a['end_date']} | {estado_a.get(a['status'], a['status'])} | {n_hal.get(a['id'], 0)} | "
+                  f"{_corto(a['scope'] or '', 110)}" for a in auds]
         l.append("Planes de acción ABIERTOS (los únicos que pueden estar vencidos; los demás ya se cerraron o se "
                  "reemplazaron por el plan de un hallazgo reabierto) — código | responsable | plazo | estado | avance | "
-                 "acción:")
+                 "origen | acción. Origen «BD-PIMS-UNSA» = plan de una auditoría anterior registrado en "
+                 "core_auditactionplan: su responsable y su plazo están confirmados. Origen «propuesta …» = plan "
+                 "propuesto por el agente en esta ejecución: responsable y plazo son propuestas, aún sin confirmar por el "
+                 "equipo auditor ni por el área.")
         l += [f"- {p['codigo']} | {p['responsable']} | {p['plazo']} | "
-              f"{'VENCIDO' if p['plazo'] < hoy.isoformat() else 'en plazo'} | {p['avance']} % | {_corto(p['accion'], 120)}"
-              for p in self.planes_abiertos()]
+              f"{'VENCIDO' if p['plazo'] < hoy.isoformat() else 'en plazo'} | {p['avance']} % | "
+              f"{'BD-PIMS-UNSA (confirmado)' if p['origen'] == 'BD-PIMS-UNSA' else p['origen']} | "
+              f"{_corto(p['accion'], 120)}" for p in self.planes_abiertos()]
         l.append("Requisitos sin evidencia: " + ", ".join(f["Código de requisito"] for f in self.lista
                                                           if f["Resultado propuesto"] == "Sin evidencia"))
         l.append("<<<FIN DE LOS DATOS>>>")

@@ -23,7 +23,10 @@ def cargar(carpeta: Path) -> list[dict]:
     for ruta in sorted(carpeta.iterdir()):
         if ruta.suffix.lower() not in documento.FORMATOS or ruta.stem.lower() == "readme":
             continue
-        texto = "\n".join(documento.extraer_paginas(str(ruta)))
+        paginas = documento.extraer_paginas(str(ruta))
+        # con varias páginas (PDF), una marca por página para poder ubicar la evidencia; los .md son una sola página
+        texto = paginas[0] if len(paginas) == 1 else \
+            "\n".join(f"[página {k}]\n{p}" for k, p in enumerate(paginas, 1))
         if _es_clave(ruta, texto):
             raise ValueError(f"{ruta.name} contiene la clave de la simulación: el agente no puede leerla.")
         m = RE_CODIGO.search(texto)

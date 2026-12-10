@@ -76,7 +76,7 @@ if password and not st.session_state.get("autenticado"):
         st.error("Contraseña incorrecta.")
     st.stop()
 
-from agente import asistente, chat, formularios_pims, medir, revision  # noqa: E402
+from agente import asistente, chat, evidencias, formularios_pims, medir, revision, ubicar  # noqa: E402
 from agente.asistente_datos import NOMBRE_GRUPO, Contexto  # noqa: E402
 from agente.auditar import auditar  # noqa: E402
 from agente.bd import BD  # noqa: E402
@@ -137,6 +137,15 @@ def selector_modelo(clave_widget: str) -> str:
     opciones = {f"{v} ({k})": v for k, v in MODELOS.items()}
     defecto = next(i for i, v in enumerate(opciones.values()) if v == MODELO_ACTIVO)
     return opciones[st.selectbox("Modelo", list(opciones), index=defecto, key=clave_widget)]
+
+
+@st.cache_data(show_spinner=False)
+def docs_evidencia(carpeta: str) -> list[dict]:
+    """Documentos de evidencia (para ubicar las citas); se leen una vez por sesión del servidor."""
+    try:
+        return evidencias.cargar(Path(carpeta))
+    except Exception:  # carpeta ausente o ilegible: las citas quedan «no encontrada»
+        return []
 
 
 def nombre_ejecucion(nombre: str) -> str:
@@ -464,17 +473,43 @@ def pagina_revision():
         estados = [h["Clasificación"], dec]
         st.html("<div>" + "".join(ui.insignia(e) for e in estados)
                 + (f'<small>Reabre {h["Reabre"]}</small>' if h.get("Reabre", "—") not in ("", "—") else "") + "</div>")
-        st.markdown(f"**Requisitos:** {h['Requisitos']}")
-        st.markdown(h["Descripción"])
-        ui.cita(h.get("Evidencia", "") or "—", "Evidencia citada por el agente")
         lista = {f["Código de requisito"]: f for f in leer_csv(C / "lista_verificacion.csv")}
-        for req in re.findall(r"(?:A\.\d+(?:\.\d+)*|\d+(?:\.\d+)+)", h["Requisitos"])[:3]:
+        reqs = re.findall(r"(?:A\.\d+(?:\.\d+)*|\d+(?:\.\d+)+)", h["Requisitos"])[:3]
+        st.markdown("**Criterio que evalúa**")
+        for req in reqs:
+            f = lista.get(req)
+            st.markdown(f"- **{h['Requisitos'] if len(reqs) == 1 else req}** ({f.get('Norma', 'ISO/IEC 27701:2025') if f else 'ISO/IEC 27701:2025'})"
+                        + (f": {f.get('Requisito', '')}" if f else ""))
+        st.markdown("**Qué propone el agente**")
+        st.markdown(h["Descripción"])
+        st.markdown("**Documento que lo respalda y dónde aparece** · comprobado sin IA contra los documentos")
+        ev_dir = C / "evidencias" if (C / "evidencias").exists() else DIR_SIMULACION
+        pruebas = {r["Código"]: r for r in leer_csv(C / "pruebas_registros.csv")}
+        encontradas = ubicar.citas(h.get("Evidencia", ""))
+        if not encontradas:
+            ui.cita(h.get("Evidencia", "") or "—", "Evidencia citada por el agente (sin referencia a un documento)")
+        for ci in encontradas:
+            u = ubicar.ubicar(ci["cita"], ci["codigo"], docs_evidencia(str(ev_dir)), pruebas)
+            nota = {"en otro documento": f" · el agente indicó {ci['codigo']}",
+                    "no encontrada": " · revise la cita: no aparece así en el documento",
+                    "aproximada": " · casi literal (alguna palabra cambiada u omitida)",
+                    "falta declarada": " · el agente indica que el documento no contiene el elemento"}.get(u["estado"], "")
+            st.html("<div>" + ui.insignia(u["estado"]) + f"<small>{ubicar.etiqueta(u) if u['documento'] else ci['codigo']}"
+                    f"{nota}</small></div>")
+            if u["fragmento"]:
+                ui.cita(u["fragmento"], "Fragmento del documento · " + ubicar.etiqueta(u))
+            if ci["cita"]:
+                st.caption("Cita del agente: «" + ci["cita"][:300] + "»")
+        if not (C / "evidencias").exists() and not meta.get("bd"):
+            st.caption("Ejecución anterior al paso D: se compara con los documentos vigentes de la simulación, que "
+                       "pueden ser de otra versión.")
+        for req in reqs:
             f = lista.get(req)
             if f:
-                with st.container(border=True):
-                    st.html("<div>" + ui.insignia(f.get("Resultado propuesto", "")) + f"<small>{req} · lista de verificación</small></div>")
-                    st.markdown(f"_{f.get('Requisito', '')}_")
+                with st.expander(f"{req} en la lista de verificación"):
+                    st.html("<div>" + ui.insignia(f.get("Resultado propuesto", "")) + "</div>")
                     st.markdown(f.get("Evidencia encontrada", ""))
+                    st.caption(f.get("Elementos (detalle)", ""))
         plan = next((p for p in leer_csv(C / "plan_accion.csv") if p["Hallazgo"] == elegido), None)
         if plan:
             with st.expander("Plan de acción propuesto"):

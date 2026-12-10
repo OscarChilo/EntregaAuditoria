@@ -184,6 +184,12 @@ exec(compile(src, ruta, "exec"), {{"__file__": ruta, "__name__": "__main__"}})
     comprobar(any(t.label == "Historial de decisiones" for t in at3.tabs), "revisión: pestaña de historial")
     comprobar("Pendientes" in html(at3), "revisión: indicadores")
     comprobar(any(b.label == "Guardar revisión del equipo" for b in at3.button), "revisión: botón guardar")
+    det = next(s_ for s_ in at3.selectbox if s_.label == "Hallazgo")
+    det.select("HAL-2026-004").run()
+    sin_excepciones(at3, "revisión: detalle de un hallazgo")
+    comprobar("Literal, en otro documento" in html(at3) and "SIM-PIMS-05 v3.1 · § 6. Riesgo residual" in html(at3),
+              "detalle: documento, versión y sección comprobados sin IA")
+    comprobar(any("Criterio que evalúa" in m.value for m in at3.markdown), "detalle: criterio que evalúa")
     # el guardado y el historial se prueban con el módulo (data_editor no se puede editar desde AppTest)
     from agente import revision  # noqa: E402
     carpeta = tmp / "resultados_agente" / origen.name

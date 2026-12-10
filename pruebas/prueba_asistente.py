@@ -230,5 +230,13 @@ check(any("Mailpit" in a for a in l["avisos"]), "sin Mailpit: aviso")
 check(A._texto_propio("Necesito apoyo.\n\nEl mar, 9 dic 2026, X escribió:\n> citado") == "Necesito apoyo.",
       "quita el texto citado")
 
+# 14. Consultas de la exposición: auditorías registradas y responsable confirmado (sin nombres de personas)
+datos = ctx.bloque_consulta(HOY)
+check("11 en total, 8 internas y 3 externas" in datos and "- AUD-2019-001 | interna" in datos
+      and "- AUD-2026-001 | interna" in datos and "en curso" in datos, "consulta: auditorías de la BD con su estado")
+check("BD-PIMS-UNSA (confirmado)" in datos and "| propuesta AUD-2026-001 |" in datos,
+      "consulta: origen confirmado o propuesto de cada plan")
+check("Ficticia" not in datos and "Ficticio" not in datos, "consulta: sin nombres de personas")
+
 print(f"OK {ok} · FALLAS {fallas}")
 sys.exit(1 if fallas else 0)

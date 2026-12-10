@@ -115,6 +115,8 @@ El diseño visual se adaptó de la propuesta alternativa del equipo (`InformeInf
 
 La auditoría se elige una sola vez en el menú lateral y vale para todas las secciones. `?seccion=Resultados` en la URL abre una sección directamente.
 
+**Dónde aparece cada evidencia** (`agente/ubicar.py`): en **Revisión del equipo → Detalle por hallazgo**, cada cita se busca sin IA en los documentos y se muestran el documento, la versión, la sección (o la página en un PDF) y el fragmento, con su estado: literal, en otro documento, aproximada, no encontrada, falta declarada o prueba sobre registros (RG-…). En la Ejecución 19: 31 literales, 3 aproximadas, 1 en otro documento, 5 no encontradas, 5 de registros y 1 falta declarada. El Asistente responde además cuántas auditorías hay en la BD y distingue los responsables confirmados (BD) de los propuestos; el Chat indica en qué documento está de verdad una cita mal atribuida. Preguntas típicas del auditor: `docs/guion_demostracion.md`.
+
 **Revisión con historial** (`agente/revision.py`): reclasificar o descartar exige un motivo; si falta, no se guarda nada. `revision_equipo.csv` guarda la decisión vigente (la usan los formularios revisados) y conserva el revisor y la fecha de las filas que no cambian. `revision_equipo_historial.csv` agrega una fila por cada cambio (anterior → nueva, motivo, revisor y fecha) y nunca se reescribe.
 
 ## Agente v0.6: asistente del auditor

@@ -21,6 +21,10 @@ ESTADOS = {
     "Pendiente": ("Pendiente", "neutral"), "Confirmado": ("Confirmado", "verde"),
     "Reclasificado a N": ("Reclasificado a N", "azul"), "Reclasificado a O": ("Reclasificado a O", "azul"),
     "Reclasificado a M": ("Reclasificado a M", "azul"), "Descartado": ("Descartado", "rojo"),
+    "literal": ("Cita literal comprobada", "verde"), "en otro documento": ("Literal, en otro documento", "ambar"),
+    "aproximada": ("Cita aproximada", "ambar"), "no encontrada": ("No encontrada", "rojo"),
+    "falta declarada": ("Falta declarada", "neutral"), "prueba sobre registros": ("Prueba sobre registros", "azul"),
+    "documento inexistente": ("Documento inexistente", "rojo"), "no comprobable": ("No comprobable", "neutral"),
     "EFICAZ": ("Eficaz", "verde"), "NO EFICAZ": ("No eficaz", "rojo"), "EN PLAZO": ("En plazo", "azul"),
 }
 

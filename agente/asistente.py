@@ -949,8 +949,11 @@ def responder(pregunta: str, ctx: Contexto, hoy: date, modelo: str, llm=None) ->
              "dan; cita los códigos (HAL-…, AUD-…, requisitos) y cargos, nunca nombres de personas. Si piden una "
              "lista (acciones, auditorías), preséntala como tabla Markdown breve. Si preguntan por el responsable "
              "«confirmado», distingue el origen del plan: los de la BD-PIMS-UNSA están confirmados; los propuestos "
-             "por el agente en esta ejecución todavía no. Si preguntan por auditorías «del alcance», usa las "
-             "registradas en la BD e indica cuál es la seleccionada. Si los datos no alcanzan para responder, dilo.")
+             "por el agente en esta ejecución todavía no. Si preguntan cuántas auditorías hay (o «en el alcance»), da "
+             "primero el número de auditorías registradas en la BD (internas y externas, con su lista) y después "
+             "cuál es la seleccionada. Los niveles de riesgo van de menor a mayor: bajo, medio, alto, extremo; si "
+             "piden riesgos «altos», incluye también los extremos e indica el nivel de cada uno. Si los datos no "
+             "alcanzan para responder, dilo.")
     datos = ctx.bloque_consulta(hoy)
     r = llm.generar(instr, [datos, f"Pregunta del auditor: {pregunta}"], modelo)
     if "error" in r:

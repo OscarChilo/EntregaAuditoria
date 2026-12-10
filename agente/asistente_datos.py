@@ -545,6 +545,8 @@ class Contexto:
         nivel_r = {"L": "bajo", "M": "medio", "H": "alto", "C": "extremo"}
         l.append(f"Riesgos de privacidad del periodo vigente (core_riskevaluation): {len(rs)} — código | nivel | "
                  "puntaje | dueño (cargo) | descripción:")
+        altos = [f"{r['risk_code']} ({nivel_r.get(r['controlled_severity'])})" for r in rs if r["controlled_severity"] in ("H", "C")]
+        l.append(f"Riesgos de nivel alto o superior (alto + extremo): {len(altos)} — " + ", ".join(altos))
         l += [f"- {r['risk_code']} | {nivel_r.get(r['controlled_severity'], r['controlled_severity'])} | "
               f"{r['controlled_score']} | {r.get('risk_owner') or '—'} | {_corto(r.get('description') or '', 90)}" for r in rs]
         return l

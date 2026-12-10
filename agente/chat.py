@@ -22,10 +22,35 @@ def _csv_compacto(ruta: Path, columnas: list[str]) -> str:
     return "\n".join(l)
 
 
+def _leer(ruta: Path) -> list[dict]:
+    if not ruta.exists():
+        return []
+    with ruta.open(encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+
+def resumen_conteos(carpeta: Path) -> str:
+    """Conteos calculados sin IA: el modelo los usa tal cual en vez de contarlos (evita cifras equivocadas)."""
+    from collections import Counter
+    lista = Counter(f.get("Resultado propuesto", "") for f in _leer(carpeta / "lista_verificacion.csv"))
+    hall = Counter(f.get("Clasificación", "") for f in _leer(carpeta / "hallazgos.csv"))
+    seg = Counter(f.get("Resultado", "") for f in _leer(carpeta / "seguimiento.csv"))
+    rev = Counter(f.get("Revisión del equipo", "") for f in _leer(carpeta / "revision_equipo.csv"))
+    l = ["<<<RESUMEN DE LA EJECUCIÓN (conteos calculados sin IA; úsalos tal cual)>>>",
+         f"- Requisitos evaluados: {sum(lista.values())} — " + ", ".join(f"{k}: {v}" for k, v in sorted(lista.items())),
+         f"- Hallazgos propuestos: {sum(hall.values())} — N: {hall.get('N', 0)}, O: {hall.get('O', 0)}, M: {hall.get('M', 0)}"]
+    if seg:
+        l.append("- Seguimiento de hallazgos anteriores: " + ", ".join(f"{k} {v}" for k, v in sorted(seg.items())))
+    l.append("- Revisión del equipo: " + (", ".join(f"{k}: {v}" for k, v in sorted(rev.items()) if k)
+                                         if rev else "sin decisiones registradas (todo está pendiente)"))
+    return "\n".join(l)
+
+
 def contexto(carpeta: Path, carpeta_evidencias: Path | None = None) -> tuple[str, dict[str, str]]:
     """Texto de contexto y {código: texto normalizado} de los documentos, para verificar citas."""
     partes, docs = [], {}
     if (carpeta / "lista_verificacion.csv").exists():  # ejecución del agente
+        partes.append(resumen_conteos(carpeta))
         partes.append("<<<RESULTADOS DE LA AUDITORÍA (propuestos por el agente)>>>\n"
                       + _csv_compacto(carpeta / "lista_verificacion.csv",
                                       ["Código de requisito", "Requisito", "Resultado propuesto", "Alerta del verificador",

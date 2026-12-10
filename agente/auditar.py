@@ -49,7 +49,7 @@ def esperar_cuota(ventana: list[tuple[float, int]], tokens: int, aviso=print, ah
         espera = 60 - (t - ventana[0][0]) + 1
         aviso(f"    Pausa de {espera:.0f} s para no superar {TPM_MAX // 1000} mil tokens por minuto")
         dormir(espera)
-AGENTE_VERSION = "0.7.2"  # 0.2: Anexo A completo y 9 lotes · 0.3: segunda pasada y resultado ajustado ·
+AGENTE_VERSION = "0.8.0"  # 0.2: Anexo A completo y 9 lotes · 0.3: segunda pasada y resultado ajustado ·
 #                         0.3.1: citas aproximadas toleradas y regla de ausencia total ·
 #                         0.4: temperatura 0,2 y SK-03 v0.2 (un hallazgo por resultado N/O/M, respuesta JSON) ·
 #                         0.4.1: la temperatura 0,2 solo en SK-03; SK-02 y SK-04 con la del modelo ·
@@ -63,6 +63,8 @@ AGENTE_VERSION = "0.7.2"  # 0.2: Anexo A completo y 9 lotes · 0.3: segunda pasa
 #                                RG-09 estado de aprobación de los documentos ·
 #                         0.7.2: filas con «|» dentro de las citas y sin columna de hallazgo: el resultado es la
 #                                primera celda válida (en las ejecuciones 14–16 tres filas perdían su resultado)
+#                         0.8.0: formularios FOR-PIMS-10-A3, A4 y A5 llenos (borrador; la versión revisada aplica la
+#                                revisión del equipo). No cambia el análisis: los resultados son los de la v0.7.2
 TAM_REVISION = 15  # filas por llamada en la segunda pasada
 TEMPERATURA = 0.2  # v0.4: todas las llamadas · desde la v0.4.1: solo la redacción de SK-03
 
@@ -552,6 +554,11 @@ def auditar(plan: dict, carpeta_evidencias, etiqueta: str = "", modelo: str | No
     meta["hallazgos"] = {k: sum(1 for h in hallazgos if h["clasificacion"] == k) for k in "NOM"}
     meta["observaciones"] = len(observaciones)
     guardar_meta()
+    try:  # agente v0.8: borradores de FOR-PIMS-10-A3, A4 y A5 (sin IA; la versión revisada se genera en la app)
+        from agente import formularios_pims
+        formularios_pims.escribir(carpeta, carpeta / "formularios_pims")
+    except Exception as ex:  # los formularios no deben impedir entregar la auditoría
+        aviso(f"No se pudieron generar los formularios FOR-PIMS: {ex}")
     return {"ok": True, "carpeta": carpeta,
             "mensaje": f"Listo: {len(resultados)} requisitos · {meta['conteos']} · hallazgos {meta['hallazgos']} · "
                        f"{len(observaciones)} observaciones — {_rel(carpeta)}"}

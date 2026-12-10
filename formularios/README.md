@@ -69,10 +69,18 @@ Esta carpeta contiene los formularios ISO 27001:2013 que entregó el docente (`I
 
 ## Relación con `formatos_salida_agente/`
 
-`formatos_salida_agente/` contiene los formatos de salida que el agente ya produce. Estos formularios son los **documentos del sistema de gestión** que los respaldan. Cuando el equipo los apruebe:
+`formatos_salida_agente/` contiene los **archivos de trabajo** del agente, con los campos de las tablas del Sistema PIMS-UNSA: listas, hallazgos y planes en CSV, el script SQL y el informe técnico. Estos formularios son los **documentos del sistema de gestión** que exige el procedimiento FOR-PIMS-10.
 
-- `formatos_salida_agente/informe_auditoria.md` → reemplazarlo por FOR-PIMS-10-A4;
-- `formatos_salida_agente/programa_auditoria.md` → reemplazarlo por FOR-PIMS-10-A1;
-- `formatos_salida_agente/lista_verificacion.md` → agregarle las columnas «Pregunta» y «Revisión humana» de FOR-PIMS-10-A3.
+**Desde el agente v0.8 (2026-12-09)**, `agente/formularios_pims.py` llena con los resultados de cada ejecución los formularios que el procedimiento manda usar:
 
-Estos reemplazos se harán en el paso E (ajustes al agente), para no romper las ejecuciones guardadas.
+| Paso de FOR-PIMS-10 | Formulario lleno | De dónde salen los datos |
+|---|---|---|
+| 6.2 Revisión de la información documentada | **FOR-PIMS-10-A3** Lista de verificación: preguntas de esta plantilla, aplicabilidad según la declaración entregada, resultado, evidencia y revisión humana | `lista_verificacion.csv`, `seguimiento.csv` |
+| 6.8 Informe | **FOR-PIMS-10-A4** Informe: contenidos a)–k) de 19011 6.5.1, resumen por tabla, grado de cumplimiento, conclusiones de SK-04 y firma | plan, `hallazgos.csv`, `plan_accion.csv`, `informe_auditoria.md` |
+| 6.10 Seguimiento | **FOR-PIMS-10-A5** Seguimiento entre auditorías e indicadores para 9.3.2 d) | `seguimiento.csv`, `hallazgos.csv`, `plan_accion.csv` |
+
+Se generan dos versiones:
+- el **borrador**, con las propuestas del agente, en `formularios_pims/` de cada ejecución nueva;
+- la **revisada**, que aplica `revision_equipo.csv`: el hallazgo confirmado queda, el reclasificado cambia de clase, el descartado sale y el pendiente se marca con ⚠. Mientras quede algún pendiente, su estado es «no apto para firma».
+
+Ambas se descargan en la app (🔎 Auditoría → 📋 Formularios del PIMS) o con `python -m agente.formularios_pims <ejecución> [--revisado]`. El agente no firma: los campos de aprobación quedan para el auditor líder. FOR-PIMS-10-A1 (programa plurianual) sigue saliendo como `programa_auditoria.md`.

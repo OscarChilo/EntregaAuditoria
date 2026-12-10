@@ -69,7 +69,7 @@ if password and not st.session_state.get("autenticado"):
         st.error("Contraseña incorrecta.")
     st.stop()
 
-from agente import asistente, chat, medir  # noqa: E402
+from agente import asistente, chat, formularios_pims, medir  # noqa: E402
 from agente.asistente_datos import NOMBRE_GRUPO, Contexto  # noqa: E402
 from agente.auditar import auditar  # noqa: E402
 from agente.bd import BD  # noqa: E402
@@ -247,8 +247,8 @@ with tab2:
         extra = [(n, a) for n, a in (("Seguimiento", "seguimiento.md"), ("Cambios entre versiones", "comparacion_versiones.md"),
                                     ("Programa plurianual", "programa_auditoria.md"),
                                     ("Pruebas sobre registros", "pruebas_registros.md")) if (c / a).exists()]
-        sub1, sub2, sub3, *sub_extra = st.tabs(["Lista de verificación", "Hallazgos y revisión", "Planes de acción"]
-                                               + [n for n, _ in extra])
+        sub1, sub2, sub3, sub_f, *sub_extra = st.tabs(["Lista de verificación", "Hallazgos y revisión", "Planes de acción",
+                                                       "📋 Formularios del PIMS"] + [n for n, _ in extra])
         for t, (_, a) in zip(sub_extra, extra):  # agente v0.5: BD-PIMS-UNSA
             with t:
                 st.markdown((c / a).read_text(encoding="utf-8"))
@@ -292,6 +292,34 @@ with tab2:
                 st.success("Revisión guardada en revision_equipo.csv (las propuestas del agente no se modifican).")
         with sub3:
             st.dataframe(leer_csv(c / "plan_accion.csv"), use_container_width=True, hide_index=True)
+        with sub_f:  # agente v0.8: FOR-PIMS-10-A3, A4 y A5 llenos (procedimiento FOR-PIMS-10 §6.2, 6.8 y 6.10)
+            st.caption("Lista de verificación (FOR-PIMS-10-A3), informe (A4) y seguimiento de hallazgos (A5) llenos con "
+                       "esta ejecución. El **borrador** contiene las propuestas del agente; la versión **revisada** aplica "
+                       "la revisión del equipo (pestaña «Hallazgos y revisión»). El agente no firma: aprueba el auditor líder.")
+            hay_rev = (c / "revision_equipo.csv").exists()
+            tipo_f = st.radio("Versión", ["Borrador del agente", "Revisada por el equipo"], horizontal=True,
+                              index=1 if hay_rev else 0, key=f"form_tipo_{ver}")
+            forms = {}
+            if tipo_f.startswith("Revisada") and not hay_rev:
+                st.info("Primero registre y guarde la revisión del equipo en la pestaña «Hallazgos y revisión».")
+            else:
+                try:
+                    forms = formularios_pims.generar(c, revisado=tipo_f.startswith("Revisada"))
+                except Exception as ex:  # ejecuciones antiguas con otro formato
+                    st.error(f"No se pudieron generar los formularios de esta ejecución: {ex}")
+            if forms:
+                elegido_f = st.selectbox("Formulario", list(forms), key=f"form_sel_{ver}")
+                buf = io.BytesIO()
+                with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+                    for nombre_f, texto_f in forms.items():
+                        z.writestr(nombre_f, texto_f)
+                f1, f2 = st.columns(2)
+                f1.download_button(f"Descargar {elegido_f}", forms[elegido_f].encode("utf-8"), elegido_f,
+                                   key=f"form_dl_{ver}")
+                f2.download_button("Los tres formularios (.zip)", buf.getvalue(),
+                                   f"formularios_PIMS_{meta['plan']['codigo']}_"
+                                   f"{'revisado' if tipo_f.startswith('Revisada') else 'borrador'}.zip", key=f"form_zip_{ver}")
+                st.markdown(forms[elegido_f])
         d1, d2, d3, d4 = st.columns(4)
         d4.download_button("Informe de auditoría (.md)", (c / "informe_auditoria.md").read_bytes(),
                            f"informe_{meta['plan']['codigo']}.md")

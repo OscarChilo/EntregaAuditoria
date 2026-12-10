@@ -1,19 +1,19 @@
-# Guion de demostración (10–12 minutos)
+# Guion de demostración (12–13 minutos)
 
 **Antes de empezar:** abrir la aplicación (local: `.\.venv\Scripts\python.exe -m streamlit run app.py`; o el enlace de Streamlit Cloud) y comprobar que no aparece el aviso «No hay clave». Tener a mano la carpeta `simulacion/documentos/`.
 
 | Min. | Qué mostrar | Qué decir | Cuota |
 |---|---|---|---|
-| 0–1 | Pestaña **Acerca de** | Qué hace la herramienta, sobre qué norma (ISO/IEC 27701:2025) y que sus resultados son propuestas que el equipo revisa | 0 |
-| 1–3 | **Evaluar política** → ejecución guardada de la política de la UNSA | Cada fila: criterio ISO con página, cita literal con página, estado y recomendación. El aviso de verificación es automático | 0 |
-| 3–4 | (Opcional) **Evaluar** la política de Infounsa | Una sola llamada; se guarda todo lo enviado y la respuesta original | 1 |
-| 4–7 | **Auditoría** → ejecución 3 | 108 requisitos (cláusulas 4–10 y 78 controles del Anexo A). Lista de verificación con **alertas** del verificador; filtrar «solo filas con alerta» | 0 |
-| 7–8 | **Hallazgos y revisión** | Hallazgos N / O / M con evidencia y planes de acción con responsable y fecha. Marcar uno como «Confirmado» y guardar: eso es la revisión humana | 0 |
-| 8–9 | **Medir la precisión del agente** | Conjunto de prueba con 13 vacíos sembrados: 7 detectados; las alertas guían al revisor. Explicar por qué no es un auditor autónomo | 0 |
-| 9–10 | **Descargar** los CSV | Formato del módulo Auditorías del Sistema PIMS-UNSA: se cargan en unsa.27k.pe | 0 |
-| 10–11 | **Chat**: «¿Por qué 7.2 es una no conformidad?» | Respuesta con cita literal verificada | 1 |
-| 11–12 | Cierre | Cobertura, límites (catálogos de A.2/A.3 y elementos pendientes de revisión humana) y próximos pasos | 0 |
+| 0–1 | Pestaña **Acerca de** | Qué hace la herramienta, sobre qué norma (ISO/IEC 27701:2025, integrada con 27001 y 42001) y que sus resultados son propuestas que el equipo revisa | 0 |
+| 1–2 | **Evaluar política** → ejecución guardada de la política de la UNSA | Cada fila: criterio ISO, cita literal, estado y recomendación. La verificación es automática | 0 |
+| 2–5 | **Auditoría** → **ejecucion19** (la primera de la lista) | 108 requisitos (cláusulas 4–10 y 78 controles del Anexo A) sobre 28 documentos SIM-PIMS y los registros de la BD-PIMS-UNSA. Filtrar «solo filas con alerta». Mostrar las pestañas **Pruebas sobre registros** (RG-01 a RG-09, sin IA, sin datos personales), **Seguimiento** (hallazgos de 2025: en plazo, no eficaz, reabiertos) y **Cambios entre versiones** (regresiones de la v3.1) | 0 |
+| 5–6 | **Hallazgos y revisión** | Hallazgos N / O / M con evidencia y planes de acción. Marcar uno «Confirmado», otro «Reclasificado a O» y otro «Descartado» con una nota, y guardar: esa es la revisión humana | 0 |
+| 6–8 | **📋 Formularios del PIMS** | Primero el **borrador** de FOR-PIMS-10-A4: el informe que exige nuestro procedimiento, lleno por el agente y con la firma pendiente. Después la versión **revisada**: el descartado desapareció, el reclasificado cambió y el estado dice si está listo para firmar. Mostrar también A3 (lista con preguntas y aplicabilidad según la declaración) y A5 (seguimiento entre auditorías) | 0 |
+| 8–9 | **Medir la precisión del agente** | 17 vacíos sembrados; en el paso F, 13 de 17 detectados en promedio en 3 ejecuciones (`docs/medicion_paso_F.md`). Por qué no es un auditor autónomo: falsos positivos y vacíos que no ve (S-10, S-14) | 0 |
+| 9–11 | **🤝 Asistente**: «Prepárame un resumen para el Rector» y «Revisa la competencia e imparcialidad del equipo auditor» | El asistente toma los destinatarios de la BD y no envía nada sin aprobación. Hallazgo: 2 de los 3 auditores son de la OPDP, el área auditada | 2–4 |
+| 11–12 | **Chat**: «¿Por qué 7.2 es una no conformidad?» | Respuesta con cita literal verificada | 1 |
+| 12–13 | Cierre | Ciclo completo: evidencias y registros → lista → hallazgos → revisión humana → formularios FOR-PIMS → carga en la BD (`carga_BD-PIMS-UNSA.sql`) → Acciones Correctivas. Límites y próximos pasos | 0 |
 
 **Si falla la conexión:** todo lo marcado con cuota 0 funciona sin internet a Gemini (las ejecuciones guardadas están en el repositorio).
 
-**No ejecutar una auditoría nueva en vivo:** tarda varios minutos y usa unas 12 solicitudes. Mostrar la ejecución guardada.
+**No ejecutar una auditoría nueva en vivo:** tarda de 6 a 8 minutos y usa unas 17 solicitudes y ≈ 1 millón de tokens. Mostrar la ejecución guardada.

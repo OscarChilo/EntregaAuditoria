@@ -287,5 +287,11 @@ check("cuota diaria" in G.mensaje_error(e) and "por minuto" in G.mensaje_error("
 check("Ficha del agente" in open(Path(__file__).resolve().parents[1] / "agente" / "chat_instrucciones.md",
                                  encoding="utf-8").read(), "chat: ficha del agente en las instrucciones")
 
+check("Riesgos de nivel alto o superior (alto + extremo): 6 — R-01 (extremo), R-02 (extremo)" in datos, "consulta: riesgos altos incluye extremos")
+from agente import chat as CH  # noqa: E402
+rc = CH.resumen_conteos(EJ)
+check("Hallazgos propuestos:" in rc and "Sin evidencia" in rc and "calculados sin IA" in rc
+      and rc in CH.contexto(EJ)[0], "chat: resumen de conteos sin IA en el contexto")
+
 print(f"OK {ok} · FALLAS {fallas}")
 sys.exit(1 if fallas else 0)

@@ -946,13 +946,19 @@ def responder(pregunta: str, ctx: Contexto, hoy: date, modelo: str, llm=None) ->
         return ("Las consultas necesitan Gemini. Sin IA, revise las pestañas de la ejecución o pida «recordar "
                 "planes» o «pedir evidencia», que se resuelven con datos.", [])
     instr = ("Eres el asistente del equipo auditor. Responde en español, en 2 a 6 frases, solo con los datos que se te "
-             "dan; cita los códigos (HAL-…, requisitos) y cargos, nunca nombres de personas. Si los datos no "
-             "alcanzan para responder, dilo.")
-    r = llm.generar(instr, [ctx.bloque_consulta(hoy), f"Pregunta del auditor: {pregunta}"], modelo)
+             "dan; cita los códigos (HAL-…, AUD-…, requisitos) y cargos, nunca nombres de personas. Si piden una "
+             "lista (acciones, auditorías), preséntala como tabla Markdown breve. Si preguntan por el responsable "
+             "«confirmado», distingue el origen del plan: los de la BD-PIMS-UNSA están confirmados; los propuestos "
+             "por el agente en esta ejecución todavía no. Si preguntan por auditorías «del alcance», usa las "
+             "registradas en la BD e indica cuál es la seleccionada. Si los datos no alcanzan para responder, dilo.")
+    datos = ctx.bloque_consulta(hoy)
+    r = llm.generar(instr, [datos, f"Pregunta del auditor: {pregunta}"], modelo)
     if "error" in r:
-        return f"Error de la API: {r['error']}", []
+        from conexion.gemini import mensaje_error
+        return mensaje_error(r["error"]), []
     texto = r["texto"].strip()
-    existentes = {i["codigo"] for i in ctx.items()} | {p["codigo"] for p in ctx.planes_abiertos()}
+    existentes = {i["codigo"] for i in ctx.items()} | {p["codigo"] for p in ctx.planes_abiertos()} | \
+        set(RE_HAL.findall(datos))
     inventados = sorted(set(RE_HAL.findall(texto)) - existentes) + codigos_mal_escritos(texto)
     avisos = [f"La respuesta menciona códigos que no existen en los datos: {', '.join(inventados)}."] \
         if inventados else []

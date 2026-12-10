@@ -66,7 +66,8 @@ def evaluar(archivo: str, nombre: str | None = None, fuente: str = "no indicada"
     aviso(f"Enviando {nombre} ({len(paginas)} págs.) a {modelo}, Skill v{version_sk} — una sola llamada ...")
     r = generar(instrucciones, partes, modelo)
     if "error" in r:
-        return {"ok": False, "mensaje": f"Error de la API: {r['error']}", "carpeta": None}
+        from conexion.gemini import mensaje_error
+        return {"ok": False, "mensaje": mensaje_error(r["error"]), "carpeta": None}
 
     v = insumos.verificar(r["texto"], r["finish_reason"], paginas, estado_cat, version_sk,
                           con_plantilla=True, dir_instrucciones=dir_instr)

@@ -91,7 +91,7 @@ Hay dos versiones:
 - el **borrador**, con las propuestas del agente, en `formularios_pims/` de la ejecución;
 - la **revisada**, que aplica la revisión del equipo registrada en la app.
 
-Se ven y descargan en 🔎 Auditoría → 📋 Formularios del PIMS (también para las ejecuciones guardadas) o con:
+Se ven y descargan en **Informes y formularios → Formularios del PIMS** (también para las ejecuciones guardadas) o con:
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m agente.formularios_pims "resultados_agente\ejecucion19_*" --salida formularios_salida
@@ -99,6 +99,25 @@ Se ven y descargan en 🔎 Auditoría → 📋 Formularios del PIMS (también pa
 ```
 
 Los formularios se arman sin IA a partir de los archivos de la ejecución y no cambian el análisis: los resultados son los de la v0.7.2. Los campos de firma y aprobación quedan para el equipo auditor. Pruebas: `pruebas/prueba_formularios.py`.
+
+## Interfaz v0.9: menú lateral y revisión con historial
+
+El diseño visual se adaptó de la propuesta alternativa del equipo (`InformeInformacion/Otra_Alternativa_Agente/`): menú lateral azul marino, tarjetas de indicadores, insignias de estado, línea de etapas y citas (`agente/interfaz.css`, `agente/presentacion.py`). Las pantallas de la alternativa leen sus propios expedientes; aquí se conectaron a `resultados_agente/`. El motor del agente no cambió.
+
+| Sección | Qué hay |
+|---|---|
+| Inicio | Ejecuciones, evaluaciones de política, hallazgos y pendientes de revisión; actividad reciente; seguimiento de la auditoría anterior |
+| Ejecutar auditoría | Plan y evidencias, botón de ejecución y **etapas** de la ejecución seleccionada (evidencias, registros, SK-02, seguimiento 19011 6.7, SK-03, SK-04, verificación, formularios, revisión) con las solicitudes a Gemini |
+| Resultados | Lista de verificación filtrable, planes de acción, seguimiento, pruebas sobre registros, cambios entre versiones, programa y precisión |
+| Revisión del equipo | Decisión por hallazgo, detalle con la evidencia citada y el requisito, e **historial de decisiones** |
+| Informes y formularios | Informe, FOR-PIMS-10-A3/A4/A5 (borrador o revisado), verificación y descargas |
+| Evaluar política · Chat · Asistente · Acerca de | Como antes |
+
+La auditoría se elige una sola vez en el menú lateral y vale para todas las secciones. `?seccion=Resultados` en la URL abre una sección directamente.
+
+**Dónde aparece cada evidencia** (`agente/ubicar.py`): en **Revisión del equipo → Detalle por hallazgo**, cada cita se busca sin IA en los documentos y se muestran el documento, la versión, la sección (o la página en un PDF) y el fragmento, con su estado: literal, en otro documento, aproximada, no encontrada, falta declarada o prueba sobre registros (RG-…). En la Ejecución 19: 31 literales, 3 aproximadas, 1 en otro documento, 5 no encontradas, 5 de registros y 1 falta declarada. El Asistente responde además cuántas auditorías hay en la BD y distingue los responsables confirmados (BD) de los propuestos; el Chat indica en qué documento está de verdad una cita mal atribuida. **Preguntas no previstas:** el Asistente recibe además el equipo auditor (cargos), incidentes del año, riesgos del periodo y el motivo de cada seguimiento (anonimizado); el Chat tiene una ficha del agente (N/O/M, medición del paso F, límites) y remite a la sección correcta cuando el dato no está en la ejecución; ante un 429 por minuto Gemini se reintenta y los errores se muestran en español. Preguntas típicas del auditor: `docs/guion_demostracion.md`.
+
+**Revisión con historial** (`agente/revision.py`): reclasificar o descartar exige un motivo; si falta, no se guarda nada. `revision_equipo.csv` guarda la decisión vigente (la usan los formularios revisados) y conserva el revisor y la fecha de las filas que no cambian. `revision_equipo_historial.csv` agrega una fila por cada cambio (anterior → nueva, motivo, revisor y fecha) y nunca se reescribe.
 
 ## Agente v0.6: asistente del auditor
 
@@ -199,7 +218,7 @@ Sin clave, la aplicación permite revisar las ejecuciones guardadas, pero no eje
 .\.venv\Scripts\python.exe -X utf8 pruebas\prueba_formularios.py
 ```
 
-(La primera prueba las reglas del verificador de citas. La segunda es una prueba de humo de la interfaz con `AppTest`: acceso con contraseña, pestañas y botón «Ejecutar auditoría» con el agente simulado; no llama a Gemini.)
+(La primera prueba las reglas del verificador de citas. La segunda es una prueba de humo de la interfaz con `AppTest`: acceso con contraseña, las nueve secciones del menú con ejecuciones nuevas y antiguas, el botón «Ejecutar auditoría» con el agente simulado y la revisión del equipo con su historial sobre una copia temporal; no llama a Gemini.)
 
 > **Cuota de Gemini:** con 28 documentos y las pruebas sobre registros, cada llamada de SK-02 lleva ~47 000 a 52 000 tokens estimados (unas 17 llamadas con la segunda pasada y el seguimiento; Google cuenta ≈ 1 millón de tokens de entrada por auditoría). `agente/auditar.py` espera lo necesario para no pasar de 150 000 tokens estimados por minuto (el nivel gratuito admite 250 000, pero Google cuenta más tokens que la estimación); una auditoría completa tarda unos minutos más.
 

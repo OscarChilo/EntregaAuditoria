@@ -230,5 +230,62 @@ check(any("Mailpit" in a for a in l["avisos"]), "sin Mailpit: aviso")
 check(A._texto_propio("Necesito apoyo.\n\nEl mar, 9 dic 2026, X escribió:\n> citado") == "Necesito apoyo.",
       "quita el texto citado")
 
+# 14. Consultas de la exposición: auditorías registradas y responsable confirmado (sin nombres de personas)
+datos = ctx.bloque_consulta(HOY)
+check("11 en total, 8 internas y 3 externas" in datos and "- AUD-2019-001 | interna" in datos
+      and "- AUD-2026-001 | interna" in datos and "en curso" in datos, "consulta: auditorías de la BD con su estado")
+check("BD-PIMS-UNSA (confirmado)" in datos and "| propuesta AUD-2026-001 |" in datos,
+      "consulta: origen confirmado o propuesto de cada plan")
+check("Ficticia" not in datos and "Ficticio" not in datos, "consulta: sin nombres de personas")
+
+# 15. Preguntas no previstas: más datos de la BD (solo cargos) y errores de Gemini comprensibles
+check("Auditor líder (cargo): Jefa de la OPDP" in datos and "Equipo auditor (cargos):" in datos,
+      "consulta: equipo auditor por cargos")
+check("Incidentes registrados en 2026 (core_incident): 7" in datos and "- INC-2026-002 |" in datos,
+      "consulta: incidentes del año")
+check("Riesgos de privacidad del periodo vigente (core_riskevaluation): 24" in datos and "- R-01 | extremo |" in datos,
+      "consulta: riesgos del periodo, de mayor a menor")
+check("Seguimiento de hallazgos anteriores" in datos and all(f"- {f['Hallazgo']} | {f['Requisito (edición)']} |" in datos and f"| {f['Resultado']} |" in datos for f in ctx.seguimiento) and ctx.seguimiento, "consulta: seguimiento con motivo y reapertura")
+nombres = [n for n in ctx.bd.personas() if n in datos]
+check(not nombres, f"consulta: ningún nombre de persona de la BD ({nombres[:2]})")
+
+from google.genai import errors  # noqa: E402
+from conexion import gemini as G  # noqa: E402
+
+
+def err(code, msg, status="RESOURCE_EXHAUSTED"):
+    return errors.APIError(code, {"error": {"code": code, "message": msg, "status": status}})
+
+
+por_minuto = err(429, "Quota exceeded for metric: input_token_count, limit: 250000 PerMinute. Please retry in 12.5s.")
+diario = err(429, "Quota exceeded for metric: generate_content_free_tier_requests PerDay. Please retry in 3s.")
+check(G.espera_429(por_minuto) == 14.5 and G.espera_429(diario) is None
+      and G.espera_429(err(503, "overloaded", "UNAVAILABLE")) is None, "espera_429: solo el límite por minuto")
+
+
+class Falso:
+    def __init__(self, fallos):
+        self.fallos, self.models = list(fallos), self
+
+    def generate_content(self, **_):
+        if self.fallos:
+            raise self.fallos.pop(0)
+        return "respuesta"
+
+
+dormidas = []
+r, intentos, e = G._llamar(Falso([por_minuto, por_minuto]), "m", "x", None, dormir=dormidas.append)
+check(r == "respuesta" and e is None and dormidas == [14.5, 14.5], "429 por minuto: espera y reintenta (2 veces)")
+r, _, e = G._llamar(Falso([por_minuto] * 3), "m", "x", None, dormir=dormidas.append)
+check(r is None and e.startswith("429"), "429 por minuto: se rinde tras 2 reintentos")
+dormidas.clear()
+r, _, e = G._llamar(Falso([diario]), "m", "x", None, dormir=dormidas.append)
+check(r is None and not dormidas, "429 diario: no espera")
+check("cuota diaria" in G.mensaje_error(e) and "por minuto" in G.mensaje_error("429 RESOURCE_EXHAUSTED - x PerMinute")
+      and "saturado" in G.mensaje_error("503 UNAVAILABLE - x") and "GEMINI_API_KEY" in G.mensaje_error("403 X - y"),
+      "mensaje_error en español según el caso")
+check("Ficha del agente" in open(Path(__file__).resolve().parents[1] / "agente" / "chat_instrucciones.md",
+                                 encoding="utf-8").read(), "chat: ficha del agente en las instrucciones")
+
 print(f"OK {ok} · FALLAS {fallas}")
 sys.exit(1 if fallas else 0)

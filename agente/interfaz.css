@@ -1,0 +1,87 @@
+/* Diseño de la interfaz (v0.9). Adaptado de la propuesta alternativa del equipo (Fase 6.1):
+   menú lateral, tarjetas de indicadores, insignias de estado, etapas y citas.
+   Las clases .st-key-* corresponden a claves explícitas de contenedores en app.py; algunos selectores usan
+   atributos del DOM de Streamlit 1.41 y deben revisarse al actualizar esa dependencia. */
+:root { --pims-marino:#112c49; --pims-azul:#1556a0; --pims-tinta:#162f49; --pims-sec:#465d70;
+  --pims-linea:#ccd9e3; --pims-papel:#fff; --pims-fondo:#f4f7fa; }
+[data-testid="stMainBlockContainer"] {max-width:92rem; padding-top:3.3rem; padding-bottom:4rem;}
+h1,h2,h3 {color:var(--pims-marino);text-wrap:balance;letter-spacing:-.02em}
+h1 {font-size:clamp(1.72rem,3vw,2.4rem);line-height:1.13;}
+h2 {font-size:1.45rem;} h3 {font-size:1.18rem;}
+
+/* menú lateral */
+[data-testid="stSidebar"] {background:var(--pims-marino);color:#f8fbff;}
+[data-testid="stSidebar"] label,[data-testid="stSidebar"] p,[data-testid="stSidebar"] small,
+[data-testid="stSidebar"] h1,[data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3 {color:#f4f8fd;}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {color:#b9cde0;}
+[data-testid="stSidebar"] [role="radiogroup"] {gap:.2rem}
+.st-key-pims_nav [role="radiogroup"] label {display:flex;width:100%;border-radius:.5rem;min-height:2.45rem;
+  padding:.42rem .7rem;margin:0;color:#d5e1eb;gap:.55rem;align-items:center}
+.st-key-pims_nav [role="radiogroup"] label:hover {background:#203f60;}
+.st-key-pims_nav label:has(input:checked) {background:#254d75;box-shadow:inset 3px 0 #85c3ff;font-weight:650}
+.st-key-pims_nav label:has(input:focus-visible),label:has(input:focus-visible) {outline:2px solid #66a9ee;outline-offset:1px;}
+.st-key-pims_nav label > div:first-child {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.st-key-pims_nav label::before {content:"";flex:0 0 1.1rem;height:1.1rem;background:center / contain no-repeat var(--nav-icon);}
+.pims-marca {display:flex;align-items:center;gap:.7rem;margin-bottom:1.1rem;padding-bottom:1rem;border-bottom:1px solid #39536d;}
+.pims-marca b {color:#fff;font-size:1.12rem}.pims-marca small {display:block;color:#c2d5e8;font-size:.79rem}
+.pims-marca i {font-style:normal;display:grid;place-items:center;border:1px solid #7499bf;border-radius:.55rem;
+  width:2.8rem;height:2.8rem;color:#e8f2fd;font-size:.78rem;font-weight:750;letter-spacing:.04em;flex:0 0 auto}
+
+/* tarjetas de indicadores */
+.pims-metricas {display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:.8rem;margin:.3rem 0 .6rem}
+.pims-kpi,.pims-etapas li {background:var(--pims-papel);border:1px solid var(--pims-linea);border-radius:.7rem;padding:1rem 1.05rem;min-width:0;}
+.pims-kpi {display:flex;flex-direction:column;gap:.35rem;border-top:3px solid var(--acento,#728697);}
+.azul {--acento:#225fa6;--suave:#e9f1fc}.verde {--acento:#196644;--suave:#e6f4ec}
+.ambar {--acento:#855211;--suave:#fff2d9}.rojo {--acento:#a5323f;--suave:#fcecef}
+.neutral {--acento:#4c6275;--suave:#edf1f5}
+.pims-kpi span,.pims-etapas span,.pims-cita figcaption {font-weight:650;color:var(--pims-sec);font-size:.81rem}
+.pims-kpi strong {color:var(--pims-marino);font-size:2.1rem;line-height:1.05;font-variant-numeric:tabular-nums}
+.pims-kpi small,.pims-etapas small,.pims-actividad small,.pims-actividad time {font-size:.78rem;color:var(--pims-sec);}
+
+/* insignias de estado (siempre con texto, no solo color) */
+.pims-pill {display:inline-flex;align-items:center;gap:.4rem;padding:.18rem .56rem;border-radius:2rem;
+  background:var(--suave);color:var(--acento);font-size:.8rem;font-weight:650;margin:0 .25rem .25rem 0}
+.pims-pill::before {content:"";background:var(--acento);border-radius:50%;width:.43rem;height:.43rem;}
+
+.pims-pares {display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin:.2rem 0 .6rem}
+.pims-pares span {white-space:nowrap;display:inline-flex;align-items:center;gap:.1rem}
+.pims-pares small {color:var(--pims-sec);font-size:.8rem}
+
+/* actividad reciente */
+.pims-actividad,.pims-etapas {list-style:none;padding:0;margin:0;}
+.pims-actividad li {position:relative;display:flex;align-items:center;justify-content:space-between;gap:.65rem;
+ padding:.6rem .2rem .6rem 1rem;border-bottom:1px solid #dce4eb;overflow-wrap:anywhere;}
+.pims-actividad li::before {content:"";position:absolute;left:0;width:.38rem;height:.38rem;border-radius:50%;background:#4581b3;}
+.pims-actividad strong,.pims-actividad small {display:block}.pims-actividad time {text-align:right;white-space:nowrap}
+
+/* etapas de la ejecución */
+.pims-etapas {display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.45rem;margin:.3rem 0 .8rem}
+.pims-etapas li {display:grid;align-content:start;gap:.35rem;border-top:3px solid var(--acento);padding:.75rem}
+.pims-etapas small {color:var(--acento)}.pims-etapas strong {line-height:1.25;font-size:.95rem;color:var(--pims-marino)}
+
+/* citas de evidencia */
+.pims-cita {margin:.2rem 0 .6rem;padding:.75rem 1rem;border-left:3px solid #4d7eab;background:#edf4fa;border-radius:.25rem}
+.pims-cita blockquote {border:0;margin:.4rem 0 0;padding:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--pims-tinta)}
+
+[data-testid="stForm"] {background:var(--pims-papel)}
+details {background:#fff;border-radius:.55rem;}
+[data-testid="stMetric"] {background:#fff;border:1px solid var(--pims-linea);border-radius:.6rem;padding:.65rem 1rem;}
+@media (max-width:900px) {.pims-metricas {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px) {
+ [data-testid="stMainBlockContainer"] {padding:3.3rem 1rem 2rem}
+ .pims-etapas {grid-template-columns:1fr}
+ .pims-etapas li {border-top:1px solid var(--pims-linea);border-left:3px solid var(--acento);}
+ .pims-kpi {padding:.72rem}.pims-kpi strong {font-size:1.65rem}.pims-metricas {gap:.45rem}
+ .pims-actividad li {flex-wrap:wrap}.pims-actividad time {text-align:left}
+}
+
+/* iconos del menú (en el orden de navegacion.PAGINAS) */
+.st-key-pims_nav label:nth-of-type(1) {--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23dcecff%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%203h7v7H3z%20M14%203h7v7h-7z%20M3%2014h7v7H3z%20M14%2014h7v7h-7z%22/%3E%3C/svg%3E");}
+.st-key-pims_nav label:nth-of-type(2) {--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23dcecff%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%203l14%209-14%209z%22/%3E%3C/svg%3E");}
+.st-key-pims_nav label:nth-of-type(3) {--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23dcecff%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%207h7l2%203h9v11H3z%20M3%207V4h8l2%203h6v3%22/%3E%3C/svg%3E");}
+.st-key-pims_nav label:nth-of-type(4) {--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23dcecff%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%204h12v15H3z%20M8%2012l3%203%209-10%22/%3E%3C/svg%3E");}
+.st-key-pims_nav label:nth-of-type(5) {--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23dcecff%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%202h10l4%204v16H5z%20M8%2010h8%20M8%2014h8%20M8%2018h5%22/%3E%3C/svg%3E");}
+.st-key-pims_nav label:nth-of-type(6) {--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23dcecff%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202l8%203v6c0%205-3.5%209-8%2011-4.5-2-8-6-8-11V5z%20M9%2012l2%202%204-4%22/%3E%3C/svg%3E");}
+.st-key-pims_nav label:nth-of-type(7) {--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23dcecff%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204h16v12H8l-4%204z%20M8%209h8%20M8%2012h5%22/%3E%3C/svg%3E");}
+.st-key-pims_nav label:nth-of-type(8) {--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23dcecff%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%205h18v14H3z%20M3%206l9%207%209-7%22/%3E%3C/svg%3E");}
+.st-key-pims_nav label:nth-of-type(9) {--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23dcecff%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203a9%209%200%201%200%200%2018a9%209%200%201%200%200-18z%20M12%2010v7%20M12%207v.5%22/%3E%3C/svg%3E");}

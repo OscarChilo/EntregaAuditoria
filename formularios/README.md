@@ -83,4 +83,4 @@ Se generan dos versiones:
 - el **borrador**, con las propuestas del agente, en `formularios_pims/` de cada ejecución nueva;
 - la **revisada**, que aplica `revision_equipo.csv`: el hallazgo confirmado queda, el reclasificado cambia de clase, el descartado sale y el pendiente se marca con ⚠. Mientras quede algún pendiente, su estado es «no apto para firma».
 
-Ambas se descargan en la app (🔎 Auditoría → 📋 Formularios del PIMS) o con `python -m agente.formularios_pims <ejecución> [--revisado]`. El agente no firma: los campos de aprobación quedan para el auditor líder. FOR-PIMS-10-A1 (programa plurianual) sigue saliendo como `programa_auditoria.md`.
+Ambas se descargan en la app (Informes y formularios → Formularios del PIMS) o con `python -m agente.formularios_pims <ejecución> [--revisado]`. El agente no firma: los campos de aprobación quedan para el auditor líder. FOR-PIMS-10-A1 (programa plurianual) sigue saliendo como `programa_auditoria.md`.

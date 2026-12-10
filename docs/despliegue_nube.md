@@ -42,14 +42,14 @@ APP_PASSWORD = "su-contraseña"
 
 1. El enlace pide la contraseña. Con una contraseña incorrecta aparece «Contraseña incorrecta».
 2. No aparece el aviso «No hay clave de Gemini». Si aparece, revise **Settings → Secrets**.
-3. En **🔎 Auditoría** se ven las ejecuciones guardadas. La primera es la **ejecucion19** (medición del paso F).
-4. En **📄 Evaluar política**, «Evaluar» con la política de ejemplo hace 1 solicitud y tarda unos 30 s.
-5. En **💬 Chat**, una pregunta sobre la ejecución 19 hace 1 solicitud.
+3. En el menú lateral, **Auditoría seleccionada** lista las ejecuciones guardadas. La primera es la **Ejecución 19** (medición del paso F); **Inicio** y **Resultados** muestran sus indicadores.
+4. En **Evaluar política**, «Evaluar» con la política de ejemplo hace 1 solicitud y tarda unos 30 s.
+5. En **Chat**, una pregunta sobre la ejecución 19 hace 1 solicitud.
 6. Para la demostración, una auditoría nueva hace unas 17 solicitudes, usa ≈ 1 millón de tokens y tarda **6–8 minutos**. El agente espera solo para no pasar el límite por minuto. Lance solo **una a la vez**.
 
 ## 4. Diferencias con la versión local
 
-- **Asistente del auditor (🤝):** en la nube no hay Mailpit. Los correos se generan como `.eml` y se descargan, pero no se entregan a un buzón, y el caso «revisar respuestas» no tiene buzón que leer. Las respuestas se pueden probar en local con Docker (`README.md`, «Agente v0.6»).
+- **Asistente del auditor:** en la nube no hay Mailpit. Los correos se generan como `.eml` y se descargan, pero no se entregan a un buzón, y el caso «revisar respuestas» no tiene buzón que leer. Las respuestas se pueden probar en local con Docker (`README.md`, «Agente v0.6»).
 - **Los archivos nuevos no son permanentes:** lo que se genera en la nube (ejecuciones, revisiones del equipo, lotes del asistente) se borra cuando la aplicación se reinicia o se actualiza. Use los botones **Descargar** para conservarlo.
 - **La aplicación se duerme** tras un tiempo sin uso. Al abrirla de nuevo tarda unos segundos en despertar.
 - **Datos:** envíe solo documentos públicos o sintéticos. En el nivel gratuito, Google puede usar el contenido enviado.
@@ -60,7 +60,7 @@ APP_PASSWORD = "su-contraseña"
 Se clonó la rama desde GitHub en una carpeta nueva y se creó un entorno con Python 3.12 instalando solo `requirements.txt`, como en la nube:
 
 - Pruebas sin red: verificador 30, coherencia 892 y asistente 62, sin fallas.
-- `streamlit.testing.v1.AppTest`, sin secretos, con contraseña y con un `secrets.toml` como el de la nube: 11 pestañas sin excepciones. El acceso con contraseña funciona.
+- `streamlit.testing.v1.AppTest`, sin secretos, con contraseña y con un `secrets.toml` como el de la nube: 11 pestañas sin excepciones (interfaz anterior a la v0.9; la v0.9 la cubre `pruebas/prueba_app.py`). El acceso con contraseña funciona.
 - Con la clave real, la evaluación de política tardó 26 s y el chat 9 s. Una auditoría completa desde el botón de la app hizo 17 llamadas sin errores: 108 requisitos, 19 N y 14 O, y 11 de 17 vacíos sembrados detectados. Esa cifra está un poco por debajo del rango del paso F (12–14), dentro de la variación del modelo.
 - **Fallo encontrado y corregido:** el botón «Ejecutar auditoría» fallaba siempre con «Expanders may not be nested inside other expanders», porque `st.status` estaba dentro del expander del formulario. Ahora se ejecuta fuera de él, y lo comprueba `pruebas/prueba_app.py`.
 

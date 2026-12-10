@@ -114,6 +114,43 @@ chequear(v[0]["etiqueta"] == "NO EFICAZ" and v[0]["clasificacion_reapertura"] ==
 chequear(v[1]["etiqueta"] == "EFICAZ", "controles del Anexo A de otra edición: no se comparan")
 chequear(v[2]["etiqueta"] == "EFICAZ", "requisito conforme: sigue eficaz")
 
+# chat: dónde está realmente una cita atribuida a otro documento
+from agente import verificar as _v  # noqa: E402
+_docs = {"SIM-PIMS-05": _v.norm("Nota de la OPDP: el plan se presentó al CPSI el 2026-07-20."), "SIM-PIMS-06": _v.norm("Otro texto.")}
+chequear(_v.clasificar_cita("el plan se presentó al CPSI", "SIM-PIMS-06", _docs) == "literal en otro documento"
+         and _v.documentos_con_cita("el plan se presentó al CPSI", _docs) == ["SIM-PIMS-05"], "cita en otro documento: se indica cuál")
+
+# evidencias: un PDF de varias páginas lleva una marca por página; un .md, ninguna
+import tempfile as _tf  # noqa: E402
+from pathlib import Path as _P  # noqa: E402
+from agente import evidencias as _ev  # noqa: E402
+from motor import documento as _doc  # noqa: E402
+_orig = _doc.extraer_paginas
+with _tf.TemporaryDirectory() as _d:
+    (_P(_d) / "pol.pdf").write_bytes(b"x")
+    (_P(_d) / "doc.md").write_text("# Documento\ntexto", encoding="utf-8")
+    _doc.extraer_paginas = lambda r: ["uno", "dos"] if r.endswith(".pdf") else _orig(r)
+    try:
+        _l = {d["archivo"]: d["texto"] for d in _ev.cargar(_P(_d))}
+    finally:
+        _doc.extraer_paginas = _orig
+chequear(_l["pol.pdf"] == "[página 1]\nuno\n[página 2]\ndos" and "[página" not in _l["doc.md"], "marcas de página solo en PDF")
+
+# ubicar: documento, versión, sección y fragmento de una cita (sin IA), con los documentos de la simulación
+from agente import ubicar as _u  # noqa: E402
+_sim = _ev.cargar(_P(__file__).resolve().parents[1] / "simulacion" / "documentos")
+_x = _u.ubicar("el plan se presentó al CPSI el 2026-07-20", "SIM-PIMS-06", _sim)
+chequear(_x["estado"] == "en otro documento" and _u.etiqueta(_x) == "SIM-PIMS-05 v3.1 · § 6. Riesgo residual"
+         and "Nota de la OPDP" in _x["fragmento"], "ubicar: cita en otro documento, con versión y sección")
+_x = _u.ubicar("Principio: 2. Proporcionalidad: se recogen solo los datos necesarios.", "SIM-PIMS-02", _sim)
+chequear(_x["estado"] == "aproximada" and _x["seccion"] == "3. Principios", "ubicar: cita aproximada en su sección")
+chequear(_u.ubicar("texto que no existe en ningún documento", "SIM-PIMS-02", _sim)["estado"] == "no encontrada",
+         "ubicar: cita inexistente")
+_x = _u.ubicar("x" * 10, "RG-03", _sim, {"RG-03": {"Tabla de la BD": "core_asset", "Prueba": "P", "Población": "5"}})
+chequear(_x["estado"] == "prueba sobre registros" and "core_asset" in _u.etiqueta(_x), "ubicar: evidencia de la BD")
+chequear([c["codigo"] for c in _u.citas('"uno dos tres cuatro" [SIM-PIMS-01 §2] · Falta [SIM-PIMS-03 §2]')]
+         == ["SIM-PIMS-01", "SIM-PIMS-03"], "ubicar: citas y faltas declaradas")
+
 print(f"OK {ok} · FALLAS {len(fallas)}")
 for f in fallas:
     print(" -", f)

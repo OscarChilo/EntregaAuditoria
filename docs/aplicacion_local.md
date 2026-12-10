@@ -1,6 +1,6 @@
 # Aplicación web en local
 
-Interfaz del proyecto (`app.py`, Streamlit) con cuatro pestañas: **Evaluar política (SK-01)**, **Auditoría (agente)**, **Chat** y **Acerca de**.
+Interfaz del proyecto (`app.py`, Streamlit) con un menú lateral de nueve secciones: **Inicio**, **Ejecutar auditoría**, **Resultados**, **Revisión del equipo**, **Informes y formularios**, **Evaluar política (SK-01)**, **Chat**, **Asistente** y **Acerca de**. La auditoría se elige una vez en el menú lateral.
 
 ## Abrirla (Windows, terminal de VS Code en PowerShell)
 
@@ -37,7 +37,7 @@ Se abre en el navegador en `http://localhost:8501`. Para detenerla: `Ctrl+C` en 
 
 ## Revisión humana
 
-En **Auditoría → Hallazgos y revisión**, el equipo marca cada hallazgo como Confirmado, Reclasificado o Descartado, escribe su nombre y pulsa **Guardar revisión del equipo**. Se guarda en `revision_equipo.csv` dentro de la carpeta de la ejecución; las propuestas del agente no se modifican.
+En **Revisión del equipo → Decidir**, el equipo marca cada hallazgo como Confirmado, Reclasificado o Descartado (estos dos con motivo obligatorio), escribe su nombre y pulsa **Guardar revisión del equipo**. La decisión vigente se guarda en `revision_equipo.csv` y cada cambio se agrega a `revision_equipo_historial.csv`, dentro de la carpeta de la ejecución; las propuestas del agente no se modifican. **Detalle por hallazgo** muestra la evidencia citada, el requisito y el historial de ese hallazgo.
 
 ## Contraseña (opcional en local, obligatoria en la nube)
 

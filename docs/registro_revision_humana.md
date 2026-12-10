@@ -12,4 +12,4 @@ Solo se registra lo que el equipo confirmó expresamente.
 | 2026-11-05 | Tablas A.2 y A.3 (`skill/comun/anexo_a_tablas_a2_a3.md`): V-23 y V-24 | Comprobado |
 | 2026-11-05 | Elementos verificables de la Tabla A.1 (`skill/sk01/elementos.md`) | Revisados, de acuerdo. El archivo no se modificó porque pertenece a la primera entrega; su línea de estado sigue diciendo «pendiente de revisión humana» y este registro la actualiza |
 
-Pendiente: la decisión del equipo sobre cada hallazgo se registra en la aplicación (Auditoría → Hallazgos y revisión → `revision_equipo.csv`).
+Pendiente: la decisión del equipo sobre cada hallazgo se registra en la aplicación (Revisión del equipo → `revision_equipo.csv`, con el historial en `revision_equipo_historial.csv`).

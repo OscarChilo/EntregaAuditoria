@@ -3,6 +3,7 @@
 La clave se lee de GEMINI_API_KEY y nunca se imprime ni se guarda.
 """
 
+import re
 import time
 
 from google import genai
@@ -11,18 +12,53 @@ from google.genai import errors, types
 ESPERAS_503 = [30, 60, 120]  # segundos entre reintentos ante "503 UNAVAILABLE"
 
 
-def _llamar(client, modelo: str, contenido, config) -> tuple:
-    """generate_content con reintentos solo ante 503. Devuelve (respuesta, intentos, error)."""
-    intentos = []
-    for espera in ESPERAS_503 + [None]:
+REINTENTOS_429_MINUTO = 2  # el límite por minuto se libera solo; la cuota diaria no
+RE_REINTENTO = re.compile(r"retry in ([\d.]+)\s*s", re.I)
+
+
+def espera_429(e) -> float | None:
+    """Segundos a esperar si el 429 es por el límite POR MINUTO (tokens o solicitudes); None si es diario u otro."""
+    texto = f"{e.message or ''} {getattr(e, 'details', '') or ''}"
+    if e.code != 429 or re.search(r"per ?day|PerDay", texto, re.I):
+        return None
+    if not re.search(r"per ?minute|PerMinute", texto, re.I):
+        return None
+    m = RE_REINTENTO.search(texto)
+    return min(float(m.group(1)) + 2, 75) if m else 60
+
+
+def _llamar(client, modelo: str, contenido, config, dormir=time.sleep) -> tuple:
+    """generate_content con reintentos ante 503 (saturación) y ante 429 por el límite por minuto, esperando lo que
+    indica Google. Una cuota diaria agotada no se reintenta. Devuelve (respuesta, intentos, error)."""
+    intentos, esperas_503, quedan_429 = [], list(ESPERAS_503), REINTENTOS_429_MINUTO
+    while True:
         try:
             return client.models.generate_content(model=modelo, contents=contenido, config=config), intentos, None
         except errors.APIError as e:
             intentos.append(f"{e.code} {e.status}")
-            # Solo se reintenta la saturación temporal (503); una cuota agotada (429) no.
-            if e.code != 503 or espera is None:
+            espera = None
+            if e.code == 503 and esperas_503:
+                espera = esperas_503.pop(0)
+            elif e.code == 429 and quedan_429 and espera_429(e) is not None:
+                espera, quedan_429 = espera_429(e), quedan_429 - 1
+            if espera is None:
                 return None, intentos, f"{e.code} {e.status} - {e.message}"
-            time.sleep(espera)
+            dormir(espera)
+
+
+def mensaje_error(error: str) -> str:
+    """Texto para la persona usuaria (en español) a partir del error técnico de la API."""
+    if error.startswith("429"):
+        if re.search(r"per ?day|PerDay", error, re.I):
+            return ("Se agotó la cuota diaria gratuita de Gemini para este modelo. Pruebe con otro modelo del selector "
+                    "o mañana. Las secciones con resultados guardados siguen funcionando sin IA.")
+        return ("Gemini alcanzó su límite gratuito por minuto y no respondió tras esperar. Espere un minuto y vuelva "
+                "a preguntar. Las secciones con resultados guardados siguen funcionando sin IA.")
+    if error.startswith("503"):
+        return "El servicio de Gemini está saturado en este momento. Intente de nuevo en unos minutos."
+    if error.startswith(("401", "403")) or "API key" in error:
+        return "La clave de Gemini no es válida o no tiene permiso. Revise GEMINI_API_KEY."
+    return f"Gemini devolvió un error: {error[:200]}"
 
 
 def _uso(r) -> dict:

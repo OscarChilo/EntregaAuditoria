@@ -954,7 +954,8 @@ def responder(pregunta: str, ctx: Contexto, hoy: date, modelo: str, llm=None) ->
     datos = ctx.bloque_consulta(hoy)
     r = llm.generar(instr, [datos, f"Pregunta del auditor: {pregunta}"], modelo)
     if "error" in r:
-        return f"Error de la API: {r['error']}", []
+        from conexion.gemini import mensaje_error
+        return mensaje_error(r["error"]), []
     texto = r["texto"].strip()
     existentes = {i["codigo"] for i in ctx.items()} | {p["codigo"] for p in ctx.planes_abiertos()} | \
         set(RE_HAL.findall(datos))

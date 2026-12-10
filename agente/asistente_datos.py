@@ -15,7 +15,7 @@ from datetime import date, timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
 
-from agente.bd import BD
+from agente.bd import BD, anonimizar
 from agente.programa import PALABRAS
 
 RE_HAL = re.compile(r"HAL-\d{4}-(?:\d{3}|E\d{2})")
@@ -507,8 +507,47 @@ class Contexto:
               f"{_corto(p['accion'], 120)}" for p in self.planes_abiertos()]
         l.append("Requisitos sin evidencia: " + ", ".join(f["Código de requisito"] for f in self.lista
                                                           if f["Resultado propuesto"] == "Sin evidencia"))
+        l += self._contexto_bd()
         l.append("<<<FIN DE LOS DATOS>>>")
-        return "\n".join(l)
+        # defensa: ningún nombre de persona registrado en la BD sale hacia el modelo, solo cargos
+        return anonimizar("\n".join(l), self.bd.personas())
+
+    def _contexto_bd(self) -> list[str]:
+        """Equipo auditor (cargos), seguimiento con su motivo, incidentes del año y riesgos del periodo (BD-PIMS-UNSA)."""
+        l, a = [], self.bd.auditoria(self.auditoria) or {}
+        cargo = lambda t: (re.search(r"\((.+)\)\s*$", t.strip()) or re.search(r"(.+)", t)).group(1)  # noqa: E731
+        if a:
+            l.append(f"Auditoría seleccionada {self.auditoria}: {a.get('name', '')}. Fechas {a.get('start_date')} a "
+                     f"{a.get('end_date')}. Auditor líder (cargo): {cargo(a.get('lead_auditor') or '—')}. Equipo "
+                     "auditor (cargos): " + "; ".join(cargo(x) for x in (a.get("audit_team") or "").split(";") if x.strip())
+                     + f". Áreas involucradas: {a.get('involved_areas') or '—'}. Objetivo: {_corto(a.get('objective') or '', 200)}")
+        if self.seguimiento:
+            l.append("Seguimiento de hallazgos anteriores (ISO 19011 6.7). Cómo se decidió: «regla del programa» = por el "
+                     "avance y el plazo de la acción en core_auditactionplan; «SK-02 (N)» o «SK-02 (O)» = el modelo volvió a "
+                     "evaluar el requisito en esta auditoría y lo clasificó N u O, por eso la acción no fue eficaz aunque el "
+                     "documento se haya modificado; la evidencia es la cita en que se basó. Hallazgo | requisito | acción "
+                     "comprometida | plazo | resultado | cómo se decidió | evidencia | reapertura:")
+            l += [f"- {f.get('Hallazgo')} | {f.get('Requisito (edición)', '')} | {_corto(f.get('Acción comprometida', ''), 120)}"
+                  f" | {f.get('Plazo', '')} | {f.get('Resultado')} | {f.get('Origen del resultado', '')} | "
+                  f"{_corto(f.get('Evidencia', ''), 220)} | {f.get('Reapertura', '—')}" for f in self.seguimiento]
+        anio = str(a.get("start_date") or "")[:4] or str(date.today().year)
+        tipos = {"UA": "acceso no autorizado", "DL": "fuga o pérdida de datos", "MW": "malware", "PH": "phishing",
+                 "DS": "denegación de servicio", "HE": "error humano", "DV": "robo o pérdida de dispositivo", "OT": "otro"}
+        niv = {"L": "baja", "M": "media", "H": "alta", "C": "crítica"}
+        est = {"O": "abierto", "P": "en proceso", "C": "cerrado"}
+        inc = self.bd.incidentes(f"{anio}-01-01", f"{anio}-12-31")
+        l.append(f"Incidentes registrados en {anio} (core_incident): {len(inc)} — código | fecha | tipo | severidad | "
+                 "estado | ¿datos personales? | título:")
+        l += [f"- {i['incident_code']} | {i['incident_date']} | {tipos.get(i['incident_type'], i['incident_type'])} | "
+              f"{niv.get(i['severity'], i['severity'])} | {est.get(i['status'], i['status'])} | "
+              f"{'sí' if i.get('involves_personal_data') else 'no'} | {_corto(i.get('title') or '', 90)}" for i in inc]
+        rs = sorted(self.bd.riesgos(str(a.get("start_date") or date.today())), key=lambda r: -(r["controlled_score"] or 0))
+        nivel_r = {"L": "bajo", "M": "medio", "H": "alto", "C": "extremo"}
+        l.append(f"Riesgos de privacidad del periodo vigente (core_riskevaluation): {len(rs)} — código | nivel | "
+                 "puntaje | dueño (cargo) | descripción:")
+        l += [f"- {r['risk_code']} | {nivel_r.get(r['controlled_severity'], r['controlled_severity'])} | "
+              f"{r['controlled_score']} | {r.get('risk_owner') or '—'} | {_corto(r.get('description') or '', 90)}" for r in rs]
+        return l
 
 
 # ---------- respuestas de los implicados (decisión 4 del equipo) ----------

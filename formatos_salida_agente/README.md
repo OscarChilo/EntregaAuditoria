@@ -4,6 +4,8 @@ Formatos que usa el agente para entregar sus resultados. Están **calcados de lo
 
 > **Provisionales:** si el docente entrega plantillas propias para este tipo de agente, reemplazan a estas. Basta con ajustar los archivos de esta carpeta y el formato de las skills.
 
+> **Desde el agente v0.8**, estos archivos de trabajo se acompañan de los formularios oficiales llenos: FOR-PIMS-10-A3, A4 y A5, en borrador y en versión revisada por el equipo (ver `formularios/README.md`, «Relación con `formatos_salida_agente/`»).
+
 | Plantilla | Para qué | Campos del Sistema PIMS-UNSA que alimenta |
 |---|---|---|
 | `programa_auditoria.md` | Programa anual (9.2.2) | — (documento; se sube a Gestión Documental) |

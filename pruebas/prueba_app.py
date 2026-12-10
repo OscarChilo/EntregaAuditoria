@@ -57,6 +57,17 @@ if sel is not None and sel.options:
         sin_excepciones(at, f"ver {opcion}")
         sel = next(s for s in at.selectbox if s.label == "Ejecución")
 
+# pestaña de formularios del PIMS (agente v0.8)
+comprobar("📋 Formularios del PIMS" in [t.label for t in at.tabs], "pestaña Formularios del PIMS")
+sel_f = next((s for s in at.selectbox if s.label == "Formulario"), None)
+comprobar(sel_f is not None and len(sel_f.options) == 3, "tres formularios FOR-PIMS para elegir")
+if sel_f is not None:
+    for opcion in sel_f.options:
+        sel_f.select(opcion).run()
+        sin_excepciones(at, f"ver {opcion}")
+        comprobar(any(opcion.split("_")[0] in m.value for m in at.markdown), f"vista previa de {opcion.split('_')[0]}")
+        sel_f = next(s for s in at.selectbox if s.label == "Formulario")
+
 radio = next((r for r in at.radio if "Subir documentos" in r.options), None)
 if radio is not None:
     radio.set_value("Subir documentos").run()

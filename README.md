@@ -80,6 +80,26 @@ El modelo recibe solo códigos, fechas, cargos y conteos: **ningún nombre, corr
 
 **v0.7.2 (paso F):** cuando el modelo escribe «|» dentro de una celda, la fila se reconstruye. El resultado es la primera celda válida desde la 4.ª columna, y antes esas filas se perdían. `agente/medir_varias.py` consolida varias ejecuciones con la media y el rango.
 
+## Agente v0.8: formularios del PIMS llenos
+
+Al terminar cada auditoría, el agente llena los formularios que manda el procedimiento FOR-PIMS-10:
+- **FOR-PIMS-10-A3**, la lista de verificación: preguntas, aplicabilidad según la declaración, resultado, evidencia y revisión humana;
+- **FOR-PIMS-10-A4**, el informe: contenidos a)–k) de ISO 19011 6.5.1, grado de cumplimiento por cláusula, conclusiones y firma del auditor líder;
+- **FOR-PIMS-10-A5**, el seguimiento entre auditorías.
+
+Hay dos versiones:
+- el **borrador**, con las propuestas del agente, en `formularios_pims/` de la ejecución;
+- la **revisada**, que aplica la revisión del equipo registrada en la app.
+
+Se ven y descargan en 🔎 Auditoría → 📋 Formularios del PIMS (también para las ejecuciones guardadas) o con:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m agente.formularios_pims "resultados_agente\ejecucion19_*" --salida formularios_salida
+.\.venv\Scripts\python.exe -X utf8 -m agente.formularios_pims "resultados_agente\<ejecución>" --revisado
+```
+
+Los formularios se arman sin IA a partir de los archivos de la ejecución y no cambian el análisis: los resultados son los de la v0.7.2. Los campos de firma y aprobación quedan para el equipo auditor. Pruebas: `pruebas/prueba_formularios.py`.
+
 ## Agente v0.6: asistente del auditor
 
 Plan y criterios: `docs/plan_asistente_auditor.md`. Trabaja sobre una ejecución v0.5 (con `seguimiento.csv`) y la BD-PIMS-UNSA. Es distinto de `asistente/`, que guarda la identidad del asistente conversacional del paso 3 del curso.
@@ -176,6 +196,7 @@ Sin clave, la aplicación permite revisar las ejecuciones guardadas, pero no eje
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 pruebas\prueba_verificador.py
 .\.venv\Scripts\python.exe -X utf8 pruebas\prueba_app.py
+.\.venv\Scripts\python.exe -X utf8 pruebas\prueba_formularios.py
 ```
 
 (La primera prueba las reglas del verificador de citas. La segunda es una prueba de humo de la interfaz con `AppTest`: acceso con contraseña, pestañas y botón «Ejecutar auditoría» con el agente simulado; no llama a Gemini.)

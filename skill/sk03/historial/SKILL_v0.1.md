@@ -5,15 +5,15 @@ version: 0.1
 marco_de_referencia: ISO/IEC 27701:2025, 10.2
 archivos:
   plantillas:
-    - ../../plantillas/hallazgos.md
-    - ../../plantillas/plan_accion.md
+    - ../../formatos_salida_agente/hallazgos.md
+    - ../../formatos_salida_agente/plan_accion.md
 ---
 
 # SK-03 — Redacción de hallazgos y planes de acción
 
 ## 1. Propósito
 
-Convertir los resultados N, O y M de SK-02 en hallazgos redactados para el módulo Auditorías de GESTITEL y proponer un plan de acción para cada uno.
+Convertir los resultados N, O y M de SK-02 en hallazgos redactados para el módulo Auditorías del Sistema PIMS-UNSA y proponer un plan de acción para cada uno.
 
 ## 2. Activación
 

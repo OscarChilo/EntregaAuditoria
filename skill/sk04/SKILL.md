@@ -4,7 +4,7 @@ nombre: Conclusiones del informe de auditoría
 version: 0.1
 marco_de_referencia: ISO/IEC 27701:2025, 9.2
 archivos:
-  plantilla: ../../plantillas/informe_auditoria.md
+  plantilla: ../../formatos_salida_agente/informe_auditoria.md
 ---
 
 # SK-04 — Conclusiones del informe de auditoría

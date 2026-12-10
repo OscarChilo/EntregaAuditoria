@@ -1,0 +1,29 @@
+id,username,nombres,apellidos,unidad,cargo_2019_2021,cargo_desde_2022,rol_sistema,rol_pims,desde,hasta
+1,csimulado.huaman,Carlos,Simulado Huamán,OTI,Jefe de la OUIS,Jefe de la OTI,Editor,2019–2022-06: coordinador del PIMS y secretario técnico del CSI · desde 2022-07: responsable de seguridad de la información (A.3) · miembro del comité,2019-01-02,
+2,lficticia.quispe,Lucía,Ficticia Quispe,SG-TDA,Responsable de trámite documentario,Jefa de la Unidad de Trámite Documentario y Atención al Usuario,Editor,2022-07 a 2025-03: oficial de datos personales por encargo y secretaria técnica del CPSI · dueña del proceso de trámite y ARCO-P,2019-01-02,
+3,rficticia.mamani,Rosa,Ficticia Mamani,OPDP,—,Jefa de la OPDP (Oficial de Datos Personales),Administrador,Desde 2025-04: coordinadora del PIMS y oficial de datos personales · secretaria técnica del CPSI,2025-04-01,
+4,jsimulado.condori,Jorge,Simulado Condori,OPDP,—,Analista de protección de datos personales,Editor,Registro de actividades de tratamiento · EIPD · ARCO-P,2025-06-02,
+5,asimulada.torres,Ana,Simulada Torres,CAL,Jefa de la Oficina Universitaria de Calidad,Jefa de la Oficina de Gestión de la Calidad,Auditor,Responsable del programa de auditoría (19011 5.4) · miembro del CSI hasta 2022-06,2019-01-02,
+6,mficticio.flores,Miguel,Ficticio Flores,CAL-ACR,Auditor interno líder,Auditor interno líder,Auditor,Auditor líder de las auditorías internas 2019–2025,2019-01-02,
+7,psimulada.vargas,Patricia,Simulada Vargas,CAL-ACR,Auditora interna,Auditora interna,Auditor,Auditora interna (equipo 2019–2023),2019-01-02,2023-12-31
+8,dficticio.rojas,Diego,Ficticio Rojas,CAL-ACR,—,Auditor interno,Auditor,Auditor interno (equipo desde 2024),2024-01-02,
+9,eficticia.apaza,Elena,Ficticia Apaza,AJ,Jefa de la Oficina Universitaria de Asesoría Legal,Jefa de la Oficina de Asesoría Jurídica,Lector,Asesora legal del PIMS · miembro del comité,2019-01-02,
+10,rsimulado.chavez,Raúl,Simulado Chávez,SG,Secretario General,Secretario General,Lector,Custodio de resoluciones y actas,2019-01-02,
+11,vficticio.paredes,Víctor,Ficticio Paredes,RECT,Rector,Rector,Lector,Alta dirección (gestión simulada 2019–2021),2019-01-02,2021-06-30
+12,msimulada.cornejo,Mariela,Simulada Cornejo,RECT,Rectora,Rectora,Lector,Alta dirección (gestión simulada desde 2021-07),2021-07-01,
+13,hficticio.salas,Hugo,Ficticio Salas,VRA,Vicerrector Académico,Vicerrector Académico,Lector,Alta dirección,2019-01-02,
+14,sficticia.medina,Silvia,Ficticia Medina,VRI,Vicerrectora de Investigación,Vicerrectora de Investigación,Lector,Alta dirección,2019-01-02,
+15,osimulado.benavente,Óscar,Simulado Benavente,DIGA,Director General de Administración,Director General de Administración,Lector,Preside el comité (CSI 2019–2021 · CPSI desde 2022),2019-01-02,
+16,tficticia.zegarra,Teresa,Ficticia Zegarra,ADM,Directora Universitaria de Admisión,Directora de Admisión,Editor,Dueña del proceso de admisión,2019-01-02,
+17,fsimulado.linares,Fernando,Simulado Linares,SAC,Director Universitario de Formación Académica,Director de Servicios Académicos,Editor,Dueño del proceso de matrícula y registro académico,2019-01-02,
+18,gficticia.pinto,Gloria,Ficticia Pinto,BIE,Subdirectora de Bienestar Universitario,Jefa de la Unidad de Salud y Psicopedagogía,Editor,Dueña del proceso de bienestar y salud (datos sensibles),2019-01-02,
+19,jsimulado.ccama,Julio,Simulado Ccama,RRHH,Subdirector de Recursos Humanos,Jefe de la Unidad de Recursos Humanos,Editor,Dueño del proceso de personal · capacitación del PIMS,2019-01-02,
+20,cficticia.neyra,Carmen,Ficticia Neyra,EGR,Directora Universitaria de Desarrollo Estudiantil,"Jefa de la Unidad de Desarrollo Estudiantil, del Egresado y Graduado",Editor,Dueña del proceso de seguimiento de egresados,2019-01-02,
+21,aficticio.gamarra,Alberto,Ficticio Gamarra,INV,Director Universitario de Gestión de la Investigación,Director de Investigación,Editor,Dueño del proceso de gestión de la investigación,2019-01-02,
+22,nsimulada.delgado,Nora,Simulada Delgado,PLAN,Jefa de la Oficina Universitaria de Planeamiento,"Jefa de la Oficina de Planeamiento, Presupuesto y Modernización",Lector,Indicadores del PIMS (9.1),2019-01-02,
+23,isimulado.mendoza,Iván,Simulado Mendoza,OTI-INF,—,Jefe de la Unidad de Infraestructura Tecnológica y Soporte Técnico,Editor,Gestión de incidentes de seguridad,2022-07-01,
+24,kficticia.ramos,Karina,Ficticia Ramos,OTI-SIS,—,"Jefa de la Unidad de Sistemas de Información, Redes y Telecomunicaciones",Editor,Administración técnica del Sistema PIMS-UNSA,2022-07-01,
+25,auditor.externo.2019,Auditor externo,Ciclo 1 (simulado),EXT,Auditor líder del organismo de certificación (simulado),—,Auditor,Auditoría externa AUD-2019-002 (acceso temporal),2019-11-04,2019-12-20
+26,auditor.externo.2022,Auditor externo,Ciclo 2 (simulado),EXT,—,Auditor líder del organismo de certificación (simulado),Auditor,Auditoría externa AUD-2022-002 (acceso temporal),2022-11-07,2022-12-16
+27,auditor.externo.2025,Auditor externo,Ciclo 3 (simulado),EXT,—,Auditor líder del organismo de certificación (simulado),Auditor,Auditoría externa AUD-2025-002 (acceso temporal),2025-11-03,2025-12-19
+28,wficticio.huanca,Walter,Ficticio Huanca,CPBS,Director del Centro de Idiomas,Director del Centro de Idiomas,Editor,Dueño del proceso de enseñanza de idiomas (la UNSA actúa como encargada para instituciones en convenio),2019-01-02,

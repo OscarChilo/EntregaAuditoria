@@ -30,7 +30,7 @@ def contexto(carpeta: Path, carpeta_evidencias: Path | None = None) -> tuple[str
                       + _csv_compacto(carpeta / "lista_verificacion.csv",
                                       ["Código de requisito", "Requisito", "Resultado propuesto", "Alerta del verificador",
                                        "Evidencia encontrada", "Elementos (detalle)"]))
-        for nombre in ("hallazgos.csv", "plan_accion.csv", "revision_equipo.csv"):
+        for nombre in ("hallazgos.csv", "plan_accion.csv", "seguimiento.csv", "revision_equipo.csv"):
             if (carpeta / nombre).exists():
                 with (carpeta / nombre).open(encoding="utf-8-sig") as f:
                     cab = next(csv.reader(f), [])

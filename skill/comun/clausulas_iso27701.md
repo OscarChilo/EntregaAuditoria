@@ -1,6 +1,6 @@
 # Catálogo de requisitos del sistema de gestión — ISO/IEC 27701:2025, cláusulas 4 a 10
 
-**Versión:** 0.1.1 · **Estado:** leído visualmente por la IA (Claude) el 2026-10-27 y **comprobado por el equipo** en el PDF (V-19 a V-22, §5, confirmación expresa del 27-10-2026). Las columnas «Evidencia típica» y «Módulo GESTITEL» siguen siendo metodología del equipo.
+**Versión:** 0.1.1 · **Estado:** leído visualmente por la IA (Claude) el 2026-10-27 y **comprobado por el equipo** en el PDF (V-19 a V-22, §5, confirmación expresa del 27-10-2026). Las columnas «Evidencia típica» y «Módulo PIMS-UNSA» siguen siendo metodología del equipo.
 
 **Fuente:** ISO/IEC 27701:2025(en), 2.ª edición, páginas impresas 4–14 (= páginas 10–20 del PDF; la página del PDF es la impresa + 6).
 
@@ -9,7 +9,7 @@
 - Son **paráfrasis en español** de los requisitos de las cláusulas 4 a 10, con sus elementos verificables. No reproducen el texto de la norma: para citarla textualmente se recurre al PDF.
 - Complementa al catálogo del Anexo A (`skill/sk01/catalogo_iso27701.md`, 78 controles). Juntos cubren **las cláusulas 4–10 y el Anexo A**, con orientaciones seleccionadas del Anexo B. No cubren las cláusulas 1–3 ni los Anexos C–F.
 - Lo usa el agente de evidencias y auditoría (SK-02 a SK-04). **No** lo usa SK-01, que evalúa políticas públicas.
-- Las columnas «Evidencia típica» y «Módulo GESTITEL» son **metodología del equipo** (ayudas para buscar evidencia), no requisitos de la norma.
+- Las columnas «Evidencia típica» y «Módulo PIMS-UNSA» son **metodología del equipo** (ayudas para buscar evidencia), no requisitos de la norma.
 
 ## 1. Convenciones
 
@@ -25,7 +25,7 @@
 
 ### Cláusula 4 — Contexto de la organización
 
-| ID | Título (en) | Paráfrasis | Elementos | ID-R | Pág. norma / PDF | Evidencia típica (equipo) | Módulo GESTITEL (equipo) |
+| ID | Título (en) | Paráfrasis | Elementos | ID-R | Pág. norma / PDF | Evidencia típica (equipo) | Módulo PIMS-UNSA (equipo) |
 |---|---|---|---|---|---|---|---|
 | 4.1 | Understanding the organization and its context | Determinar las cuestiones externas e internas que afectan al PIMS y el rol de la organización en el tratamiento. | E1 cuestiones externas e internas relevantes para el propósito y los resultados del PIMS · E2 determinación de si el cambio climático es una cuestión relevante · E3 determinación del rol: responsable (incluido corresponsable) o encargado · E4 si actúa en ambos roles, roles separados, cada uno con su conjunto de controles | — | 4–5 / 10–11 | Documento de contexto o de alcance; análisis de cuestiones (p. ej., FODA, PESTEL) | Gestión documental; Procesos |
 | 4.2 | Understanding the needs and expectations of interested parties | Determinar las partes interesadas, sus requisitos y cuáles se atienden con el PIMS. | E1 partes interesadas relevantes · E2 sus requisitos relevantes · E3 cuáles de esos requisitos se abordan con el PIMS · E4 incluye a quienes tienen intereses o responsabilidades en el tratamiento, entre ellos los titulares | — | 5 / 11 | Matriz de partes interesadas | Gestión documental |
@@ -34,7 +34,7 @@
 
 ### Cláusula 5 — Liderazgo
 
-| ID | Título (en) | Paráfrasis | Elementos | ID-R | Pág. norma / PDF | Evidencia típica (equipo) | Módulo GESTITEL (equipo) |
+| ID | Título (en) | Paráfrasis | Elementos | ID-R | Pág. norma / PDF | Evidencia típica (equipo) | Módulo PIMS-UNSA (equipo) |
 |---|---|---|---|---|---|---|---|
 | 5.1 | Leadership and commitment | La alta dirección demuestra liderazgo y compromiso con el PIMS. | E1 política y objetivos de privacidad establecidos y compatibles con la dirección estratégica · E2 requisitos del PIMS integrados en los procesos · E3 recursos disponibles · E4 comunicación de la importancia del PIMS · E5 el PIMS logra sus resultados · E6 dirección y apoyo a las personas · E7 promoción de la mejora continua · E8 apoyo a otros roles de dirección | — | 6 / 12 | Actas de dirección; resoluciones; asignación de presupuesto | Gestión documental |
 | 5.2 | Privacy policy | La alta dirección establece una política de privacidad con contenidos mínimos y la difunde. | E1 apropiada al propósito de la organización · E2 marco para fijar objetivos de privacidad · E3 compromiso de cumplir los requisitos aplicables · E4 compromiso de mejora continua del PIMS · E5 disponible como información documentada · E6 comunicada dentro de la organización · E7 disponible para las partes interesadas, según corresponda | disponible | 6–7 / 12–13 | Política de privacidad interna aprobada y su difusión | Gestión documental |
@@ -42,7 +42,7 @@
 
 ### Cláusula 6 — Planificación
 
-| ID | Título (en) | Paráfrasis | Elementos | ID-R | Pág. norma / PDF | Evidencia típica (equipo) | Módulo GESTITEL (equipo) |
+| ID | Título (en) | Paráfrasis | Elementos | ID-R | Pág. norma / PDF | Evidencia típica (equipo) | Módulo PIMS-UNSA (equipo) |
 |---|---|---|---|---|---|---|---|
 | 6.1.1 | Actions to address risks and opportunities — General | Determinar riesgos y oportunidades (a partir de 4.1 y 4.2) y planificar acciones para abordarlos. | E1 riesgos y oportunidades determinados considerando 4.1 y 4.2 · E2 acciones planificadas · E3 cómo se integran en los procesos del PIMS · E4 cómo se evalúa su eficacia | — | 7 / 13 | Plan de acciones sobre riesgos y oportunidades | Riesgos |
 | 6.1.2 | Privacy risk assessment | Definir y aplicar un proceso de evaluación de riesgos de privacidad. | E1 criterios de aceptación del riesgo · E2 criterios para realizar las evaluaciones · E3 resultados coherentes, válidos y comparables entre evaluaciones · E4 identificación de riesgos de privacidad y de seguridad dentro del alcance · E5 identificación de los dueños del riesgo · E6 análisis de consecuencias para la organización **y para los titulares** · E7 probabilidad realista · E8 niveles de riesgo · E9 comparación con los criterios y priorización · E10 información documentada del proceso conservada | conservar | 7–8 / 13–14 | Metodología de riesgos de privacidad; matriz de evaluación | Metodología; Riesgos (DPIIA) |
@@ -52,7 +52,7 @@
 
 ### Cláusula 7 — Apoyo
 
-| ID | Título (en) | Paráfrasis | Elementos | ID-R | Pág. norma / PDF | Evidencia típica (equipo) | Módulo GESTITEL (equipo) |
+| ID | Título (en) | Paráfrasis | Elementos | ID-R | Pág. norma / PDF | Evidencia típica (equipo) | Módulo PIMS-UNSA (equipo) |
 |---|---|---|---|---|---|---|---|
 | 7.1 | Resources | Determinar y proporcionar los recursos para el PIMS. | E1 recursos determinados · E2 recursos proporcionados | — | 10 / 16 | Presupuesto; plan de recursos | Gestión documental |
 | 7.2 | Competence | Determinar y asegurar la competencia del personal que influye en el desempeño de privacidad. | E1 competencia necesaria determinada · E2 personas competentes por educación, formación o experiencia · E3 acciones para adquirir competencia, cuando corresponda · E4 evaluación de la eficacia de esas acciones · E5 información documentada como evidencia de competencia | disponible | 10 / 16 | Perfiles de puesto; plan de capacitación; registros y evaluaciones | Capacitaciones |
@@ -64,7 +64,7 @@
 
 ### Cláusula 8 — Operación
 
-| ID | Título (en) | Paráfrasis | Elementos | ID-R | Pág. norma / PDF | Evidencia típica (equipo) | Módulo GESTITEL (equipo) |
+| ID | Título (en) | Paráfrasis | Elementos | ID-R | Pág. norma / PDF | Evidencia típica (equipo) | Módulo PIMS-UNSA (equipo) |
 |---|---|---|---|---|---|---|---|
 | 8.1 | Operational planning and control | Planificar, implementar y controlar los procesos del PIMS y las acciones de la cláusula 6. | E1 criterios para los procesos · E2 control de los procesos según esos criterios · E3 información documentada que dé confianza de que se ejecutaron según lo planificado · E4 control de cambios planificados y revisión de cambios no previstos · E5 control de procesos, productos o servicios externos relevantes | disponible (en la medida necesaria) | 12 / 18 | Procedimientos operativos; registros de ejecución; contratos con proveedores | Procesos; Gestión documental |
 | 8.2 | Privacy risk assessment | Evaluar los riesgos de privacidad a intervalos planificados o ante cambios significativos. | E1 evaluaciones a intervalos planificados · E2 evaluaciones ante cambios significativos · E3 aplica los criterios de 6.1.2 · E4 resultados conservados | conservar | 12 / 18 | Informes de evaluación de riesgos por periodo | Riesgos (periodos de riesgo); EIPD |
@@ -72,7 +72,7 @@
 
 ### Cláusula 9 — Evaluación del desempeño
 
-| ID | Título (en) | Paráfrasis | Elementos | ID-R | Pág. norma / PDF | Evidencia típica (equipo) | Módulo GESTITEL (equipo) |
+| ID | Título (en) | Paráfrasis | Elementos | ID-R | Pág. norma / PDF | Evidencia típica (equipo) | Módulo PIMS-UNSA (equipo) |
 |---|---|---|---|---|---|---|---|
 | 9.1 | Monitoring, measurement, analysis and evaluation | Determinar qué, cómo y cuándo se mide y evaluar el desempeño del PIMS. | E1 qué se monitorea y mide · E2 métodos que aseguren resultados válidos · E3 cuándo se monitorea y mide · E4 cuándo se analizan y evalúan los resultados · E5 información documentada de los resultados · E6 evaluación del desempeño y la eficacia del PIMS | disponible | 12 / 18 | Fichas de indicadores; informes de desempeño | Dashboard ejecutivo |
 | 9.2.1 | Internal audit — General | Realizar auditorías internas a intervalos planificados. | E1 auditorías a intervalos planificados · E2 verifican la conformidad con los requisitos propios de la organización · E3 verifican la conformidad con esta norma · E4 verifican que el PIMS se implementa y mantiene eficazmente | — | 13 / 19 | Programa e informes de auditoría | Auditorías |
@@ -83,7 +83,7 @@
 
 ### Cláusula 10 — Mejora
 
-| ID | Título (en) | Paráfrasis | Elementos | ID-R | Pág. norma / PDF | Evidencia típica (equipo) | Módulo GESTITEL (equipo) |
+| ID | Título (en) | Paráfrasis | Elementos | ID-R | Pág. norma / PDF | Evidencia típica (equipo) | Módulo PIMS-UNSA (equipo) |
 |---|---|---|---|---|---|---|---|
 | 10.1 | Continual improvement | Mejorar continuamente la conveniencia, adecuación y eficacia del PIMS. | E1 mejora continua demostrable | — | 14 / 20 | Registro de mejoras; tendencia de indicadores | Dashboard; Auditorías |
 | 10.2 | Nonconformity and corrective action | Ante una no conformidad, reaccionar, analizar causas, actuar y verificar la eficacia. | E1 reacción: controlar, corregir y atender consecuencias · E2 revisión de la no conformidad · E3 determinación de causas · E4 búsqueda de no conformidades similares · E5 acciones implementadas · E6 revisión de la eficacia de las acciones · E7 cambios al PIMS si es necesario · E8 acciones apropiadas a los efectos · E9 información documentada de la naturaleza de las no conformidades, las acciones y sus resultados | disponible | 14 / 20 | Registro de no conformidades y acciones correctivas | Auditorías (hallazgos y planes de acción) |
@@ -93,14 +93,14 @@
 ## 3. Relación con el Anexo A (para el agente)
 
 - 6.1.3 exige comparar los controles con el Anexo A y producir la **declaración de aplicabilidad**: el agente puede auditar los controles del Anexo A (catálogo de SK-01) como parte de 6.1.3.
-- La plataforma GESTITEL trae precargados los 69 requisitos y los 93 controles de **ISO/IEC 27001:2022**. Este catálogo **no** establece una correspondencia oficial con ellos: el PDF disponible no la contiene (sus Anexos C–F relacionan la norma con ISO/IEC 29100, el RGPD, ISO/IEC 27018/29151 y la edición 2019). Cualquier relación que use el equipo es metodológica y debe marcarse así.
+- El Sistema PIMS-UNSA trae precargados los 69 requisitos y los 93 controles de **ISO/IEC 27001:2022**. Este catálogo **no** establece una correspondencia oficial con ellos: el PDF disponible no la contiene (sus Anexos C–F relacionan la norma con ISO/IEC 29100, el RGPD, ISO/IEC 27018/29151 y la edición 2019). Cualquier relación que use el equipo es metodológica y debe marcarse así.
 
 ## 4. Cuándo un hallazgo es no conformidad (metodología del equipo)
 
 - **No conformidad (N):** falta un elemento de un requisito con «shall», o la evidencia lo contradice.
 - **Observación (O):** el elemento existe, pero de forma débil, incompleta o con riesgo de incumplir.
 - **Oportunidad de mejora (M):** el requisito se cumple y se puede mejorar, o falta algo que la norma solo recomienda («should»).
-- La clasificación N / O / M coincide con la del módulo de Auditorías de GESTITEL.
+- La clasificación N / O / M coincide con la del módulo de Auditorías del Sistema PIMS-UNSA.
 
 ## 5. Registro de comprobación
 

@@ -10,10 +10,10 @@
 | 4–7 | **Auditoría** → ejecución 3 | 108 requisitos (cláusulas 4–10 y 78 controles del Anexo A). Lista de verificación con **alertas** del verificador; filtrar «solo filas con alerta» | 0 |
 | 7–8 | **Hallazgos y revisión** | Hallazgos N / O / M con evidencia y planes de acción con responsable y fecha. Marcar uno como «Confirmado» y guardar: eso es la revisión humana | 0 |
 | 8–9 | **Medir la precisión del agente** | Conjunto de prueba con 13 vacíos sembrados: 7 detectados; las alertas guían al revisor. Explicar por qué no es un auditor autónomo | 0 |
-| 9–10 | **Descargar** los CSV | Formato del módulo Auditorías de GESTITEL: se cargan en unsa.27k.pe | 0 |
+| 9–10 | **Descargar** los CSV | Formato del módulo Auditorías del Sistema PIMS-UNSA: se cargan en unsa.27k.pe | 0 |
 | 10–11 | **Chat**: «¿Por qué 7.2 es una no conformidad?» | Respuesta con cita literal verificada | 1 |
 | 11–12 | Cierre | Cobertura, límites (catálogos de A.2/A.3 y elementos pendientes de revisión humana) y próximos pasos | 0 |
 
 **Si falla la conexión:** todo lo marcado con cuota 0 funciona sin internet a Gemini (las ejecuciones guardadas están en el repositorio).
 
-**No ejecutar una auditoría nueva en vivo:** tarda varios minutos y usa unas 11 solicitudes. Mostrar la ejecución guardada.
+**No ejecutar una auditoría nueva en vivo:** tarda varios minutos y usa unas 12 solicitudes. Mostrar la ejecución guardada.

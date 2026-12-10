@@ -125,3 +125,36 @@ Las respuestas originales (`llamadas/*_respuesta.md`) no se modificaron: las dos
 | 5 | v0.3.1 | 8 de 13 | 7 | 15 | 10 de 24 |
 | 6 | v0.4 | 4 de 13 | 4 | 21 | 27 de 27 |
 | 7 | v0.4.1 | 8 de 13 | 5 | 22 | 34 de 34 |
+| 8 | v0.5.0 (reprocesada) | 7 de 13 | 3 | 21 | — |
+| 9 | v0.5.1 | 8 de 13 | 4 | 21 | — |
+
+## 11. Ejecuciones 8 y 9 — BD-PIMS-UNSA, historia 2019–2026 y seguimiento (agente v0.5)
+
+> Desde la ejecución 8 los 14 documentos de 2026 son la **v3.1** regenerada en el paso D (8 de los 13 vacíos son
+> regresiones respecto de la v3.0). Las ejecuciones 1–7 usaron los documentos anteriores: no se comparan directamente.
+
+| | Ejecución 8 (`ejecucion8_20261202-215757_AUD-2026-001`) | Ejecución 9 (`ejecucion9_20261202-222400_AUD-2026-001`) |
+|---|---|---|
+| Agente / modelo | v0.5.0, gemini-3.5-flash-lite (reprocesada con v0.5.1: filas de 5 columnas) | v0.5.1, gemini-3.5-flash-lite (15 llamadas, sin errores) |
+| Vacíos sembrados detectados | 7 de 13 · exactos 3 | **8 de 13** · exactos 4 |
+| No detectados | S-02, S-03, S-06, S-07, S-09, S-10 | S-05, S-07, S-09, S-10, S-11 |
+| Posibles falsos positivos | 21 | 21 |
+| Seguimiento de HAL-2025 (esperado: 001 EN PLAZO, 002/003/E02 NO EFICAZ, E01 EFICAZ) | 4 de 5 (E01 salió NO EFICAZ por cita no literal) | 3 de 5 (002 salió EFICAZ por juicio del modelo; E01 NO EFICAZ por cita con 79 % de coincidencia < 85 %) |
+
+**Lectura:** las reglas sin IA del seguimiento (EN PLAZO y acción vencida) acertaron siempre; los errores son de juicio
+o de cita del modelo liviano. La variación entre ejecuciones sigue siendo alta (con el mismo total cambian 4 vacíos).
+S-11 no detectado por requisito en la 9 sí aparece por el seguimiento (HAL-2025-003 se reabre); la medición actual no
+lo cuenta. La ejecución con `gemini-3.8-flash` no se pudo hacer el 2026-12-02 (503 por saturación de Google).
+
+## 12. Ejecuciones 10–19: registros (v0.7.x) y paso F
+
+Desde la ejecución 10, el conjunto tiene 28 documentos, registros de la BD y 17 vacíos.
+
+| Ejecuciones | Agente | Detectados de 17 | Exactos | Posibles FP | Seguimiento de 5 |
+|---|---|---|---|---|---|
+| 10 | v0.7.0 | 11 | 8 | 20 | 3 |
+| 11–13 | v0.7.1 (en desarrollo) | 15 / 13 / 14 | — | 26 / 37 / 20 | 4 |
+| 14–16 | v0.7.1 | 11.0 (10–12) | 9.7 | 23.3 | 4 |
+| **17–19** | **v0.7.2 (medición final)** | **13.0 (12–14)** | **11.7** | **26.0 (15–33)** | **4** |
+
+El consolidado de las ejecuciones 14–16 está en `docs/medicion_paso_F_v0.7.1.md` y el de las 17–19 en `docs/medicion_paso_F_v0.7.2.md`. La lectura, la revisión de los falsos positivos y las limitaciones están en `docs/medicion_paso_F.md`.

@@ -9,6 +9,7 @@ elemento: eso lo revisa el equipo con medicion.md.
 
 import argparse
 import csv
+import glob
 import re
 import sys
 from pathlib import Path
@@ -26,7 +27,8 @@ def leer_clave(ruta: Path) -> tuple[list[dict], set[str]]:
     for linea in ruta.read_text(encoding="utf-8").splitlines():
         c = celdas(linea) if linea.startswith("|") else []
         if c and re.fullmatch(r"S-\d+", c[0]):
-            sembrados.append({"id": c[0], "doc": c[1], "req": c[2], "elemento": c[3], "esperado": c[4],
+            ids = RE_ID.findall(c[2])  # «7.4 (y A.2.5)» -> 7.4: el requisito principal es el primero
+            sembrados.append({"id": c[0], "doc": c[1], "req": ids[0] if ids else c[2], "elemento": c[3], "esperado": c[4],
                               "aceptable": c[5] if c[5] != "—" else ""})
         elif c and re.fullmatch(r"A-\d+", c[0]):
             aceptables |= set(RE_ID.findall(c[2]))
@@ -37,8 +39,15 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("carpeta")
     ap.add_argument("--clave", default=str(RAIZ / "simulacion" / "clave" / "clave_simulacion.md"))
+    ap.add_argument("--salida", help="Archivo de salida (por defecto <carpeta>/medicion.md)")
+    ap.add_argument("--sobrescribir", action="store_true", help="Reemplazar una medicion.md existente")
     a = ap.parse_args()
-    carpeta = Path(a.carpeta)
+    coinciden = sorted(glob.glob(a.carpeta))  # PowerShell no expande comodines
+    carpeta = Path(coinciden[-1] if coinciden else a.carpeta)
+    salida = Path(a.salida) if a.salida else carpeta / "medicion.md"
+    if salida.exists() and not a.sobrescribir:
+        print(f"Ya existe {salida}: las mediciones guardadas son historial. Use --salida otro.md o --sobrescribir.")
+        return 1
     with (carpeta / "lista_verificacion.csv").open(encoding="utf-8-sig") as f:
         res = {row["Código de requisito"]: row for row in csv.DictReader(f)}
     sembrados, aceptables = leer_clave(Path(a.clave))
@@ -80,10 +89,10 @@ def main() -> int:
     for r in res.values():
         cont[r["Resultado propuesto"]] = cont.get(r["Resultado propuesto"], 0) + 1
     l += ["", "## 3. Distribución de resultados", "", ", ".join(f"{k}: {v}" for k, v in cont.items()), ""]
-    (carpeta / "medicion.md").write_text("\n".join(l), encoding="utf-8")
+    salida.write_text("\n".join(l), encoding="utf-8")
     print(f"Detectados {det}/{len(sembrados)} · exactos {exacta}/{len(sembrados)} · no detectados con alerta "
           f"{alertados}/{len(sembrados) - det} · posibles falsos positivos "
-          f"{len(posibles_fp)} — {carpeta / 'medicion.md'}")
+          f"{len(posibles_fp)} — {salida}")
     return 0
 
 

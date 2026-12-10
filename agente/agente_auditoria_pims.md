@@ -23,5 +23,5 @@
 |---|---|---|
 | `skill/comun/clausulas_iso27701.md` | 30 requisitos de las cláusulas 4–10, con elementos | v0.1.1, comprobado por el equipo (V-19 a V-22) |
 | `skill/sk01/catalogo_iso27701.md` y `skill/sk01/elementos.md` | 78 controles del Anexo A y sus elementos | v0.6.2, 18 de 18 comprobaciones humanas; elementos pendientes |
-| `plantillas/` | Formatos alineados con el módulo Auditorías de GESTITEL | Provisionales |
+| `formatos_salida_agente/` | Formatos alineados con el módulo Auditorías del Sistema PIMS-UNSA | Provisionales |
 | Documentos de evidencia | Los que entrega el equipo auditor (en la simulación, `simulacion/documentos/`) | — |

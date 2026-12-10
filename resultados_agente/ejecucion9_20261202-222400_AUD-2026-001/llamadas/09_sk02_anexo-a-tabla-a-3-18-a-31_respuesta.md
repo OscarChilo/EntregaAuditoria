@@ -1,0 +1,25 @@
+# SK-02 — Evaluación de evidencias · Lote Anexo A — Tabla A.3 (18 a 31)
+
+| ID | Requisito | Elementos | Resultado | Evidencia encontrada | Hallazgo propuesto |
+|---|---|---|---|---|---|
+| A.3.18 | Identificar, documentar, revisar y firmar acuerdos de confidencialidad con el personal y terceros. | E1 Falta · E2 Falta · E3 Falta | Sin evidencia | Ningún documento entregado menciona la identificación, documentación, revisión o firma de acuerdos de confidencialidad con el personal o terceros. | — |
+| A.3.19 | Definir y hacer cumplir reglas de escritorio y pantalla limpios. | E1 Falta · E2 Falta | Sin evidencia | Ningún documento entregado define o verifica el cumplimiento de reglas de escritorio y pantalla limpios. | — |
+| A.3.20 | Gestionar los medios de almacenamiento con datos en todo su ciclo de vida, según la clasificación. | E1 Falta · E2 Falta | Sin evidencia | Ningún documento entregado trata la gestión de los medios de almacenamiento ni su relación con el esquema de clasificación. | — |
+| A.3.21 | Verificar que los equipos se borren de forma segura antes de eliminarlos o reutilizarlos. | E1 Falta | Sin evidencia | Ningún documento entregado aborda la verificación de borrado seguro de equipos antes de su eliminación o reutilización. | — |
+| A.3.22 | Proteger los datos almacenados, tratados o accesibles en los dispositivos de los usuarios. | E1 Falta | Sin evidencia | Ningún documento entregado detalla medidas específicas para proteger los datos en los dispositivos de los usuarios. | — |
+| A.3.23 | Implementar tecnologías y procedimientos de autenticación segura según las restricciones de acceso. | E1 Respalda ← "A.3.23 Autenticación segura (doble factor)" [SIM-PIMS-05 §3] · E2 Falta | O | SIM-PIMS-05 §3 identifica la tecnología de autenticación segura (doble factor), pero no detalla su vinculación con las restricciones de acceso. | SIM-PIMS-05 §3 menciona el doble factor pero no evidencia su aplicación conforme a las restricciones de acceso (A.3.23 E2). |
+| A.3.24 | Mantener y probar con regularidad copias de seguridad de los datos y sistemas. | E1 Respalda ← "copia de seguridad diaria." [SIM-PIMS-08 §4] · E2 Falta | O | SIM-PIMS-08 §4 menciona copias de seguridad diarias, pero no documenta pruebas regulares de las mismas. | SIM-PIMS-08 §4 indica copias de seguridad pero omite su prueba regular (A.3.24 E2). |
+| A.3.25 | Generar, guardar, proteger y analizar registros de actividad, excepciones y fallos. | E1 Respalda ← "bitácora de seguridad de la plataforma." [SIM-PIMS-08 §4] · E2 Respalda ← "bitácora de seguridad de la plataforma." [SIM-PIMS-08 §5] · E3 Falta | O | SIM-PIMS-08 §4 y §5 indican que se generan y protegen registros mediante la bitácora de seguridad, sin evidenciar su análisis periódico. | SIM-PIMS-08 §4 y §5 registran y protegen la actividad pero no evidencian su análisis (A.3.25 E3). |
+| A.3.26 | Definir e implementar reglas de uso de criptografía, incluida la gestión de claves. | E1 Falta · E2 Falta · E3 Falta | Sin evidencia | Ningún documento entregado define reglas de criptografía ni de gestión de claves, a pesar de mencionarse genéricamente en SIM-PIMS-05 §3. | — |
+| A.3.27 | Establecer y aplicar reglas de desarrollo seguro de software y sistemas. | E1 Falta · E2 Falta | Sin evidencia | Ningún documento entregado establece o aplica reglas de desarrollo seguro de software. | — |
+| A.3.28 | Identificar, especificar y aprobar requisitos de seguridad al desarrollar o adquirir aplicaciones. | E1 Falta · E2 Falta | Sin evidencia | Ningún documento entregado aborda la identificación o aprobación de requisitos de seguridad para el desarrollo o adquisición de aplicaciones. | — |
+| A.3.29 | Establecer, documentar, mantener y aplicar principios de ingeniería de sistemas seguros. | E1 Falta · E2 Falta | Sin evidencia | Ningún documento entregado documenta o aplica principios de ingeniería de sistemas seguros. | — |
+| A.3.30 | Dirigir, supervisar y revisar el desarrollo tercerizado. | E1 Falta | Sin evidencia | Ningún documento entregado detalla la dirección, supervisión o revisión específica del desarrollo tercerizado. | — |
+| A.3.31 | Seleccionar, proteger y gestionar adecuadamente la información de prueba. | E1 Falta | Sin evidencia | Ningún documento entregado trata la selección, protección o gestión de información de prueba. | — |
+
+## Observaciones del agente
+
+- Los controles del Anexo A analizados en este lote (A.3.18 al A.3.21, A.3.22, A.3.26 al A.3.31) no cuentan con evidencia documental en los archivos proporcionados (`SIM-PIMS-01` al `SIM-PIMS-14`). Dado que la norma ISO/IEC 27701:2025 no exige información documentada obligatoria de carácter general para cada uno de estos controles específicos de manera aislada (su cumplimiento suele depender de la implementación técnica y registros operativos no adjuntados), su estado se registra estrictamente como «Sin evidencia» de acuerdo con la regla de silencio total.
+- Los controles A.3.23, A.3.24 y A.3.25 presentan evidencias parciales en los documentos de gestión general, motivando una propuesta de resultado tipo **Observación (O)** por elementos faltantes.
+
+--- FIN SK-02 ---

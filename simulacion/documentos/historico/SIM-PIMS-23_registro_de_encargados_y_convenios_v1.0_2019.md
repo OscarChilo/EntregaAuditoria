@@ -1,0 +1,36 @@
+# Registro de encargados, corresponsables y convenios de tratamiento
+
+> **DOCUMENTO SINTÉTICO — SIMULACIÓN ACADÉMICA.** Elaborado para el TIF de Auditoría de Sistemas (UNSA, 2026-B). No es un documento oficial de la Universidad Nacional de San Agustín de Arequipa. Unidades, personas, cargos, correos y cifras son ficticios.
+
+| Campo | Valor |
+|---|---|
+| Código | SIM-PIMS-23 |
+| Versión | 1.0 |
+| Fecha de aprobación | 2019-09-02 |
+| Elaborado por | Oficina Universitaria de Informática y Sistemas (OUIS) |
+| Aprobado por | Jefe de la OUIS (coordinador del PIMS) |
+| Clasificación | Uso interno |
+
+## 1. Propósito
+
+Registrar con quién comparte la Universidad el tratamiento de datos personales y en qué términos (controles A.7.2.6 y A.7.2.7 de ISO/IEC 27701:2019) y los convenios en los que la Universidad trata datos por encargo de otra institución (B.8.2.1 a B.8.2.6).
+
+## 2. Encargados del tratamiento (la UNSA es responsable)
+
+| Código | Encargado | Servicio | Activo | Desde | Hasta | Contrato | Estado | Ubicación de los datos |
+|---|---|---|---|---|---|---|---|---|
+
+## 3. Corresponsables
+
+Ninguno a la fecha.
+
+## 4. Convenios en los que la UNSA es encargada (Centro de Idiomas)
+
+| Código | Institución (responsable) | Desde | Instrucciones documentadas | Devolución o eliminación | Subcontratistas |
+|---|---|---|---|---|---|
+| CNV-01 | Institución en convenio simulada 1 | 2019-03-01 | Instrucciones anexas al convenio (2019) | Devolver resultados y borrar en 30 días | Ninguno |
+
+## 5. Reglas
+
+- Ningún proveedor accede a datos personales sin contrato de encargo firmado que incluya los controles del Anexo A aplicables; la Oficina Universitaria de Asesoría Legal revisa las cláusulas.
+- Al terminar el servicio se exige la devolución o el borrado con constancia.

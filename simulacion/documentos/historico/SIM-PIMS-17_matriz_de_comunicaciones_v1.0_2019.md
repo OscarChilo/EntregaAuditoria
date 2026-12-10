@@ -1,0 +1,56 @@
+# Matriz de comunicaciones del PIMS
+
+> **DOCUMENTO SINTÉTICO — SIMULACIÓN ACADÉMICA.** Elaborado para el TIF de Auditoría de Sistemas (UNSA, 2026-B). No es un documento oficial de la Universidad Nacional de San Agustín de Arequipa. Unidades, personas, cargos, correos y cifras son ficticios.
+
+| Campo | Valor |
+|---|---|
+| Código | SIM-PIMS-17 |
+| Versión | 1.0 |
+| Fecha de aprobación | 2019-09-02 |
+| Elaborado por | Oficina Universitaria de Informática y Sistemas (OUIS) |
+| Aprobado por | Comité de Seguridad de la Información (CSI) — Acta simulada N.° 0165-2019-CSI |
+| Clasificación | Uso interno |
+
+## 1. Propósito
+
+Determinar las comunicaciones internas y externas del PIMS: qué, cuándo, a quién, quién y cómo, según la cláusula 7.4 de ISO/IEC 27001, con los requisitos adicionales de la cláusula 5 de ISO/IEC 27701:2019.
+
+## 2. Comunicaciones internas
+
+| N.° | Qué (E1) | Quién comunica | A quién (E3) | Cuándo (E2) | Cómo (E4) | Registro |
+|---|---|---|---|---|---|---|
+| CI-01 | Política de privacidad y sus cambios | Jefe de la OUIS (coordinador del PIMS) | Todo el personal | Al aprobarse y en cada cambio | Intranet y correo institucional | Constancia de publicación |
+| CI-02 | Designaciones y roles del PIMS | Secretaría General | Personas designadas y personal de sus unidades | Al emitirse la resolución | Resolución y correo institucional | Cargo de notificación |
+| CI-03 | Convocatoria, agenda y actas del comité | Secretaría técnica del CSI (SIM-PIMS-15) | Integrantes del CSI | 7 días antes de cada sesión ordinaria | Correo institucional | Acta |
+| CI-04 | Resultados de la evaluación de riesgos y plan de tratamiento | Jefe de la OUIS (coordinador del PIMS) | Dueños de proceso y CSI | Una vez al año y ante cambios | Informe en el repositorio documental de la OUIS | Informe |
+| CI-05 | Avance de los objetivos e indicadores | Jefe de la OUIS (coordinador del PIMS) | CSI y alta dirección | Cada semestre | Tablero e informe | Informe |
+| CI-06 | Plan y convocatorias de capacitación | Jefe de la Subdirección de Recursos Humanos | Personal convocado | Al inicio del año y 15 días antes de cada curso | Correo institucional y aula virtual | Lista de participantes |
+| CI-07 | Resultados de la revisión por la dirección | Secretaría técnica del CSI | Integrantes y unidades con acuerdos | 15 días después de la sesión | Correo institucional | Acta (SIM-PIMS-13) |
+| CI-08 | Reporte de incidentes | Cualquier trabajador | Mesa de ayuda de la OUIS | De inmediato | Formulario de la mesa de ayuda o teléfono | Ticket |
+
+## 3. Comunicaciones de la auditoría interna
+
+| N.° | Qué (E1) | Quién comunica | A quién (E3) | Cuándo (E2) | Cómo (E4) | Registro |
+|---|---|---|---|---|---|---|
+| CA-01 | Programa de auditoría | Responsable del programa (Oficina Universitaria de Calidad) | CSI y dueños de proceso | Al aprobarse (marzo) | Correo institucional | Programa (SIM-PIMS-12) |
+| CA-02 | Plan de auditoría y convocatoria a la reunión de apertura | Auditor líder | Dueños de los procesos del alcance y CSI | 10 días hábiles antes del inicio | Correo institucional con invitación de calendario | Plan y acta de apertura |
+| CA-03 | Solicitudes de evidencia y entrevistas | Equipo auditor | Dueños de proceso | Durante la auditoría, con plazo de respuesta | Correo institucional | Lista de verificación |
+| CA-04 | Respuestas y consultas de los auditados | Dueños de proceso | Equipo auditor | Durante la auditoría | Correo institucional del auditor líder | Correo |
+| CA-05 | Informe de auditoría y reunión de cierre | Auditor líder | CSI, alta dirección y responsables de hallazgos | Hasta 15 días después del cierre | Correo institucional e informe | Informe y acta de cierre |
+| CA-06 | No conformidades para el registro único | Auditor líder | Jefe de la OUIS (coordinador del PIMS) (registro SIM-PIMS-14) | 5 días hábiles después del informe | Correo institucional con la relación | SIM-PIMS-14 |
+| CA-07 | Recordatorio de planes de acción por vencer o vencidos | Jefe de la OUIS (coordinador del PIMS) | Responsables de los planes | Cada mes | Correo institucional | Registro de seguimiento |
+
+## 4. Comunicaciones externas
+
+| N.° | Qué (E1) | Quién comunica | A quién (E3) | Cuándo (E2) | Cómo (E4) | Registro |
+|---|---|---|---|---|---|---|
+| CE-01 | Aviso de privacidad (información al titular) | Dueños de proceso | Titulares de los datos | Al recoger los datos | Formularios, portal y avisos | Versión del aviso |
+| CE-02 | Respuesta a solicitudes ARCO-P | Unidad de Trámite Documentario y Atención al Usuario | Titulares solicitantes | Dentro de los plazos del D.S. N.° 003-2013-JUS (por verificar) | Correo o mesa de partes | Expediente |
+| CE-03 | Incidentes con datos personales | Jefe de la OUIS (coordinador del PIMS) con la Oficina Universitaria de Asesoría Legal | Titulares afectados | Cuando el incidente afecte sus derechos | Carta o correo; formulario de la autoridad | Expediente del incidente |
+| CE-04 | Requisitos de seguridad e incidentes con encargados (proveedores) | Jefa de la Oficina Universitaria de Asesoría Legal y Jefe de la OUIS | Encargados del tratamiento | Al contratar y ante un incidente | Contrato, adenda y correo | Contrato |
+
+## 5. Reglas
+
+- Solo se usa el correo institucional (@unsa-simulada.example); ningún dato personal en el asunto.
+- Las comunicaciones al titular usan lenguaje claro y se conservan en el expediente correspondiente.
+- La OUIS revisa esta matriz una vez al año y cuando cambian los roles o los procesos.

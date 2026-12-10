@@ -1,0 +1,702 @@
+{
+  "plan": {
+    "codigo": "AUD-2026-001",
+    "tipo": "I",
+    "nombre": "Auditoría interna del PIMS 2026",
+    "organizacion": "Universidad Nacional de San Agustín de Arequipa (evidencias de demostración simuladas)",
+    "objetivo": "Verificar la conformidad del PIMS con ISO/IEC 27701:2025 antes de la revisión por la dirección",
+    "alcance": "Procesos del alcance del PIMS (SIM-PIMS-01 v3.1): admisión, matrícula y registro académico, bienestar universitario, gestión de personal, gestión de la investigación, bolsa de trabajo y seguimiento de egresados, y exámenes del Centro de Idiomas para instituciones en convenio (rol de encargado); revisión documental y pruebas sobre los registros de la BD-PIMS-UNSA (corte 2026-10-15)",
+    "criterios": "Cláusulas 4 a 10 y controles del Anexo A de ISO/IEC 27701:2025 (los 78 controles); política SIM-PIMS-02",
+    "inicio": "2026-11-09",
+    "fin": "2026-11-20",
+    "corte_registros": "2026-10-15",
+    "auditor_lider": "Ing. Rosa Ficticia Mamani, Jefa de la OPDP (según SIM-PIMS-12 v3.1)",
+    "equipo": "Analista de la OPDP y un especialista de la OTI, con apoyo del agente de evidencias y auditoría",
+    "destinatarios": "Comité de Privacidad y Seguridad de la Información y dueños de proceso",
+    "anexo_a": "completo"
+  },
+  "modelo": "gemini-3.5-flash-lite",
+  "documentos": [
+    {
+      "codigo": "SIM-PIMS-01",
+      "titulo": "Contexto y alcance del Sistema de Gestión de Información de Privacidad (PIMS)",
+      "archivo": "SIM-PIMS-01_contexto_y_alcance_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-02",
+      "titulo": "Política de privacidad de la información",
+      "archivo": "SIM-PIMS-02_politica_de_privacidad_interna_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-03",
+      "titulo": "Roles, responsabilidades y autoridades del PIMS",
+      "archivo": "SIM-PIMS-03_roles_y_responsabilidades_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-04",
+      "titulo": "Metodología de evaluación de riesgos de privacidad",
+      "archivo": "SIM-PIMS-04_metodologia_riesgos_privacidad_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-05",
+      "titulo": "Plan de tratamiento de riesgos y declaración de aplicabilidad",
+      "archivo": "SIM-PIMS-05_tratamiento_riesgos_y_SoA_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-06",
+      "titulo": "Objetivos de privacidad 2026 e indicadores",
+      "archivo": "SIM-PIMS-06_objetivos_de_privacidad_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-07",
+      "titulo": "Programa de capacitación y concienciación en privacidad",
+      "archivo": "SIM-PIMS-07_capacitacion_y_concienciacion_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-08",
+      "titulo": "Procedimiento de control de la información documentada del PIMS",
+      "archivo": "SIM-PIMS-08_control_de_informacion_documentada_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-09",
+      "titulo": "Registro de actividades de tratamiento de datos personales",
+      "archivo": "SIM-PIMS-09_registro_de_actividades_de_tratamiento_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-10",
+      "titulo": "Procedimiento de atención de solicitudes ARCO-P",
+      "archivo": "SIM-PIMS-10_procedimiento_ARCO-P_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-11",
+      "titulo": "Procedimiento de gestión de incidentes de seguridad y privacidad",
+      "archivo": "SIM-PIMS-11_gestion_de_incidentes_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-12",
+      "titulo": "Programa de auditoría interna del PIMS 2026",
+      "archivo": "SIM-PIMS-12_programa_de_auditoria_interna_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-13",
+      "titulo": "Acta de revisión por la dirección del PIMS 2026",
+      "archivo": "SIM-PIMS-13_acta_revision_por_la_direccion_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-14",
+      "titulo": "Registro de no conformidades y acciones correctivas del PIMS",
+      "archivo": "SIM-PIMS-14_registro_no_conformidades_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-15",
+      "titulo": "Conformación del comité de privacidad y seguridad de la información",
+      "archivo": "SIM-PIMS-15_conformacion_del_comite_CPSI_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-16",
+      "titulo": "Matriz de responsabilidades (RACI) del PIMS",
+      "archivo": "SIM-PIMS-16_matriz_RACI_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-17",
+      "titulo": "Matriz de comunicaciones del PIMS",
+      "archivo": "SIM-PIMS-17_matriz_de_comunicaciones_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-18",
+      "titulo": "Registro de auditores calificados del PIMS",
+      "archivo": "SIM-PIMS-18_registro_de_auditores_calificados_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-19",
+      "titulo": "Actas de las reuniones de apertura y cierre de la auditoría interna 2026",
+      "archivo": "SIM-PIMS-19_actas_apertura_y_cierre_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-20",
+      "titulo": "Evaluación del programa de auditoría 2025",
+      "archivo": "SIM-PIMS-20_evaluacion_del_programa_de_auditoria_v3.0_2025.md"
+    },
+    {
+      "codigo": "SIM-PIMS-23",
+      "titulo": "Registro de encargados, corresponsables y convenios de tratamiento",
+      "archivo": "SIM-PIMS-23_registro_de_encargados_y_convenios_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-24",
+      "titulo": "Matriz de avisos de privacidad",
+      "archivo": "SIM-PIMS-24_matriz_de_avisos_de_privacidad_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-26",
+      "titulo": "Tabla de conservación y registro de eliminaciones de datos personales",
+      "archivo": "SIM-PIMS-26_conservacion_y_eliminacion_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-29",
+      "titulo": "Cuadros de evaluación y tratamiento de riesgos de privacidad — periodo 2026",
+      "archivo": "SIM-PIMS-29_evaluacion_y_tratamiento_de_riesgos_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-30",
+      "titulo": "Plan del proyecto y planificación de cambios del PIMS",
+      "archivo": "SIM-PIMS-30_plan_del_proyecto_y_cambios_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-31",
+      "titulo": "Registro de competencias del personal del PIMS",
+      "archivo": "SIM-PIMS-31_registro_de_competencias_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-32",
+      "titulo": "Registro de seguimiento y medición de indicadores del PIMS 2026",
+      "archivo": "SIM-PIMS-32_medicion_de_indicadores_v3.1_2026.md"
+    },
+    {
+      "codigo": "SIM-PIMS-33",
+      "titulo": "Lista de requisitos legales, reglamentarios y contractuales",
+      "archivo": "SIM-PIMS-33_requisitos_legales_v3.1_2026.md"
+    }
+  ],
+  "requisitos": 108,
+  "lotes": [
+    [
+      "Cláusulas 4 y 5",
+      [
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4",
+        "5.1",
+        "5.2",
+        "5.3"
+      ]
+    ],
+    [
+      "Cláusula 6",
+      [
+        "6.1.1",
+        "6.1.2",
+        "6.1.3",
+        "6.2",
+        "6.3"
+      ]
+    ],
+    [
+      "Cláusulas 7 y 8",
+      [
+        "7.1",
+        "7.2",
+        "7.3",
+        "7.4",
+        "7.5.1",
+        "7.5.2",
+        "7.5.3",
+        "8.1",
+        "8.2",
+        "8.3"
+      ]
+    ],
+    [
+      "Cláusulas 9 y 10",
+      [
+        "9.1",
+        "9.2.1",
+        "9.2.2",
+        "9.3.1",
+        "9.3.2",
+        "9.3.3",
+        "10.1",
+        "10.2"
+      ]
+    ],
+    [
+      "Anexo A — Tabla A.1 (2 y 3)",
+      [
+        "A.1.2.2",
+        "A.1.2.3",
+        "A.1.2.4",
+        "A.1.2.5",
+        "A.1.2.6",
+        "A.1.2.7",
+        "A.1.2.8",
+        "A.1.2.9",
+        "A.1.3.2",
+        "A.1.3.3",
+        "A.1.3.4",
+        "A.1.3.5",
+        "A.1.3.6",
+        "A.1.3.7",
+        "A.1.3.8",
+        "A.1.3.9",
+        "A.1.3.10",
+        "A.1.3.11"
+      ]
+    ],
+    [
+      "Anexo A — Tabla A.1 (4 y 5)",
+      [
+        "A.1.4.2",
+        "A.1.4.3",
+        "A.1.4.4",
+        "A.1.4.5",
+        "A.1.4.6",
+        "A.1.4.7",
+        "A.1.4.8",
+        "A.1.4.9",
+        "A.1.4.10",
+        "A.1.5.2",
+        "A.1.5.3",
+        "A.1.5.4",
+        "A.1.5.5"
+      ]
+    ],
+    [
+      "Anexo A — Tabla A.2",
+      [
+        "A.2.2.2",
+        "A.2.2.3",
+        "A.2.2.4",
+        "A.2.2.5",
+        "A.2.2.6",
+        "A.2.2.7",
+        "A.2.3.2",
+        "A.2.4.2",
+        "A.2.4.3",
+        "A.2.4.4",
+        "A.2.5.2",
+        "A.2.5.3",
+        "A.2.5.4",
+        "A.2.5.5",
+        "A.2.5.6",
+        "A.2.5.7",
+        "A.2.5.8",
+        "A.2.5.9"
+      ]
+    ],
+    [
+      "Anexo A — Tabla A.3 (3 a 17)",
+      [
+        "A.3.3",
+        "A.3.4",
+        "A.3.5",
+        "A.3.6",
+        "A.3.7",
+        "A.3.8",
+        "A.3.9",
+        "A.3.10",
+        "A.3.11",
+        "A.3.12",
+        "A.3.13",
+        "A.3.14",
+        "A.3.15",
+        "A.3.16",
+        "A.3.17"
+      ]
+    ],
+    [
+      "Anexo A — Tabla A.3 (18 a 31)",
+      [
+        "A.3.18",
+        "A.3.19",
+        "A.3.20",
+        "A.3.21",
+        "A.3.22",
+        "A.3.23",
+        "A.3.24",
+        "A.3.25",
+        "A.3.26",
+        "A.3.27",
+        "A.3.28",
+        "A.3.29",
+        "A.3.30",
+        "A.3.31"
+      ]
+    ]
+  ],
+  "llamadas": [
+    {
+      "n": 1,
+      "skill": "SK-02",
+      "lote": "Cláusulas 4 y 5",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 62220,
+        "salida": 2098,
+        "razonamiento": null,
+        "total": 64318
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 2,
+      "skill": "SK-02",
+      "lote": "Cláusula 6",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 62159,
+        "salida": 1996,
+        "razonamiento": null,
+        "total": 64155
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 3,
+      "skill": "SK-02",
+      "lote": "Cláusulas 7 y 8",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 64368,
+        "salida": 2484,
+        "razonamiento": null,
+        "total": 66852
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 4,
+      "skill": "SK-02",
+      "lote": "Cláusulas 9 y 10",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 65156,
+        "salida": 2189,
+        "razonamiento": null,
+        "total": 67345
+      },
+      "intentos_fallidos": [
+        "503 UNAVAILABLE"
+      ],
+      "error": null
+    },
+    {
+      "n": 5,
+      "skill": "SK-02",
+      "lote": "Anexo A — Tabla A.1 (2 y 3)",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 69194,
+        "salida": 3709,
+        "razonamiento": null,
+        "total": 72903
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 6,
+      "skill": "SK-02",
+      "lote": "Anexo A — Tabla A.1 (4 y 5)",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 64725,
+        "salida": 1727,
+        "razonamiento": null,
+        "total": 66452
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 7,
+      "skill": "SK-02",
+      "lote": "Anexo A — Tabla A.2",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 63021,
+        "salida": 2144,
+        "razonamiento": null,
+        "total": 65165
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 8,
+      "skill": "SK-02",
+      "lote": "Anexo A — Tabla A.3 (3 a 17)",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 62807,
+        "salida": 2996,
+        "razonamiento": null,
+        "total": 65803
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 9,
+      "skill": "SK-02",
+      "lote": "Anexo A — Tabla A.3 (18 a 31)",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 62532,
+        "salida": 1739,
+        "razonamiento": null,
+        "total": 64271
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 10,
+      "skill": "SK-02",
+      "lote": "seguimiento",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 62891,
+        "salida": 1219,
+        "razonamiento": null,
+        "total": 64110
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 11,
+      "skill": "SK-02",
+      "lote": "revision 1",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 71037,
+        "salida": 6023,
+        "razonamiento": null,
+        "total": 77060
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 12,
+      "skill": "SK-02",
+      "lote": "revision 2",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 68197,
+        "salida": 2859,
+        "razonamiento": null,
+        "total": 71056
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 13,
+      "skill": "SK-02",
+      "lote": "revision 3",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 63209,
+        "salida": 1195,
+        "razonamiento": null,
+        "total": 64404
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 14,
+      "skill": "SK-02",
+      "lote": "revision seguimiento",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 63511,
+        "salida": 684,
+        "razonamiento": null,
+        "total": 64195
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 15,
+      "skill": "SK-03",
+      "lote": "hallazgos",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 62064,
+        "salida": 7527,
+        "razonamiento": null,
+        "total": 69591
+      },
+      "intentos_fallidos": [],
+      "error": null
+    },
+    {
+      "n": 16,
+      "skill": "SK-04",
+      "lote": "conclusiones",
+      "finish_reason": "STOP",
+      "uso": {
+        "entrada": 4952,
+        "salida": 918,
+        "razonamiento": null,
+        "total": 5870
+      },
+      "intentos_fallidos": [],
+      "error": null
+    }
+  ],
+  "seco": false,
+  "fecha": "2026-12-09T18:01:54",
+  "agente_version": "0.7.1",
+  "anexo_a": "completo",
+  "versiones": {
+    "sk02": "0.5",
+    "sk03": "0.2",
+    "sk04": "0.1"
+  },
+  "bd": {
+    "archivos": [
+      "BD-PIMS-UNSA_esquema_y_semillas_PostgreSQL.sql",
+      "BD-PIMS-UNSA_datos_institucionales_PostgreSQL.sql",
+      "BD-PIMS-UNSA_simulacion_2019-2026_PostgreSQL.sql",
+      "BD-PIMS-UNSA_registros_anexo_A_PostgreSQL.sql"
+    ],
+    "por_verificar": [
+      "HAL-2025-001",
+      "HAL-2025-002",
+      "HAL-2025-003",
+      "HAL-2025-E01",
+      "HAL-2025-E02"
+    ],
+    "reglas": {
+      "HAL-2025-001": "EN PLAZO",
+      "HAL-2025-E02": "NO EFICAZ"
+    },
+    "documentos_comparados": 28
+  },
+  "registros": {
+    "corte": "2026-10-15",
+    "pruebas": {
+      "RG-01": {
+        "requisitos": [
+          "A.1.2.4",
+          "A.1.2.5"
+        ],
+        "excepciones": [
+          "C-017",
+          "C-020",
+          "C-022",
+          "C-024"
+        ]
+      },
+      "RG-02": {
+        "requisitos": [
+          "A.1.3.5"
+        ],
+        "excepciones": []
+      },
+      "RG-03": {
+        "requisitos": [
+          "A.1.2.6"
+        ],
+        "excepciones": [
+          "ACT-SRV-001",
+          "ACT-SRV-003"
+        ]
+      },
+      "RG-04": {
+        "requisitos": [
+          "A.1.2.2",
+          "A.1.2.9"
+        ],
+        "excepciones": [
+          "ACT-SRV-002",
+          "ACT-SRV-003"
+        ]
+      },
+      "RG-05": {
+        "requisitos": [
+          "A.1.4.8",
+          "A.1.4.9"
+        ],
+        "excepciones": [
+          "ACT-INF-005"
+        ]
+      },
+      "RG-06": {
+        "requisitos": [
+          "A.1.5.2",
+          "A.1.5.3"
+        ],
+        "excepciones": [
+          "ACT-SRV-001",
+          "OP-005"
+        ]
+      },
+      "RG-07": {
+        "requisitos": [
+          "A.1.5.4",
+          "A.1.5.5"
+        ],
+        "excepciones": []
+      },
+      "RG-08": {
+        "requisitos": [
+          "A.1.3.7",
+          "A.1.3.9",
+          "A.1.3.10",
+          "9.1"
+        ],
+        "excepciones": [
+          "ARCO-2026-0005"
+        ]
+      },
+      "RG-09": {
+        "requisitos": [
+          "7.5.2",
+          "7.5.3"
+        ],
+        "excepciones": [
+          "SIM-PIMS-05",
+          "SIM-PIMS-08"
+        ]
+      }
+    }
+  },
+  "temperatura": {
+    "SK-03": 0.2,
+    "SK-02 y SK-04": "la del modelo"
+  },
+  "segunda_pasada": {
+    "filas_revisadas": 39,
+    "cambiaron": 17
+  },
+  "sk03": {
+    "esperados": 37,
+    "redactados": 37,
+    "llamadas": 1
+  },
+  "seguimiento": {
+    "HAL-2025-001": "EN PLAZO",
+    "HAL-2025-002": "NO EFICAZ",
+    "HAL-2025-003": "NO EFICAZ",
+    "HAL-2025-E01": "NO EFICAZ",
+    "HAL-2025-E02": "NO EFICAZ"
+  },
+  "hallazgos_reabren": {
+    "HAL-2026-019": "HAL-2025-003",
+    "HAL-2026-035": "HAL-2025-002",
+    "HAL-2026-036": "HAL-2025-E01",
+    "HAL-2026-037": "HAL-2025-E02"
+  },
+  "conteos": {
+    "Conforme": 47,
+    "N": 17,
+    "O": 17,
+    "M": 0,
+    "Sin evidencia": 23
+  },
+  "hallazgos": {
+    "N": 17,
+    "O": 20,
+    "M": 0
+  },
+  "observaciones": 181
+}

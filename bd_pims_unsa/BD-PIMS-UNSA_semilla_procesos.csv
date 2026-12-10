@@ -1,0 +1,12 @@
+codigo,nombre,tipo,unidad,responsable_cargo,objetivo,creado_por_id,creado_en
+PR-E01,Gestión del PIMS,E,OPDP,Jefa de la OPDP (Oficial de Datos Personales),"Planificar, operar y mejorar el sistema de gestión de la información de privacidad (ISO/IEC 27701 cl. 4–10). Hasta 2022-06 lo coordinó la OUIS; de 2022-07 a 2025-03, el oficial de datos personales por encargo (Secretaría General).",1,2019-03-01
+PR-E02,Auditoría interna y mejora continua,E,CAL-ACR,Jefa de la Oficina de Gestión de la Calidad,Ejecutar el programa de auditoría del PIMS (cl. 9.2; ISO 19011) con independencia de los procesos auditados y dar seguimiento a las acciones correctivas (cl. 10.2).,1,2019-03-01
+PR-O01,Admisión,O,ADM,Directora de Admisión,Seleccionar a los postulantes y registrar sus datos personales con el consentimiento y la finalidad informados.,1,2019-03-01
+PR-O02,Matrícula y registro académico,O,SAC,Director de Servicios Académicos,Matricular a los estudiantes y mantener su historial académico íntegro y confidencial.,1,2019-03-01
+PR-O03,Bienestar y salud universitaria,O,BIE,Jefa de la Unidad de Salud y Psicopedagogía,"Brindar atención médica, psicológica y social a los estudiantes; trata datos sensibles de salud.",1,2019-03-01
+PR-O04,Seguimiento de egresados,O,EGR,"Jefa de la Unidad de Desarrollo Estudiantil, del Egresado y Graduado",Mantener el contacto con los egresados y graduados para la bolsa de trabajo y la acreditación.,1,2019-03-01
+PR-O05,Gestión de la investigación,O,INV,Director de Investigación,Registrar proyectos e investigadores y tratar los datos de los participantes de las investigaciones.,1,2019-03-01
+PR-O06,Trámite documentario y atención de solicitudes ARCO-P,O,SG-TDA,Jefa de la Unidad de Trámite Documentario y Atención al Usuario,Recibir y atender los trámites y las solicitudes de los titulares de datos personales en los plazos legales.,1,2019-03-01
+PR-S01,Gestión del personal,S,RRHH,Jefe de la Unidad de Recursos Humanos,"Administrar los legajos, la planilla y la capacitación del personal docente y administrativo.",1,2019-03-01
+PR-S02,Gestión de tecnologías de la información y seguridad,S,OTI,Jefe de la OTI,"Operar la infraestructura y los sistemas de información, gestionar los incidentes y aplicar los controles de seguridad (Anexo A, Tabla A.3).",1,2019-03-01
+PR-O07,Enseñanza de idiomas (Centro de Idiomas),O,CPBS,Director del Centro de Idiomas,"Dictar cursos de idiomas, incluidos los que se brindan a instituciones en convenio, para las que la UNSA trata datos como encargada (ISO/IEC 27701 Anexo A, Tabla A.2).",1,2019-03-01

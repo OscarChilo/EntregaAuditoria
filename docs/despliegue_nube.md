@@ -13,7 +13,12 @@ Streamlit Community Cloud es un servicio gratuito y no pide tarjeta. Publica la 
 
 ## 1. Antes de empezar
 
-- **Quién publica:** la cuenta de GitHub con la que se inicie sesión en Streamlit debe tener acceso al repositorio. La forma más simple es que publique el dueño (OscarChilo). Si el repositorio es privado, Streamlit pide permiso para leerlo. El nivel de permiso exacto que exige para un colaborador está **por verificar**.
+- **Quién publica:** Streamlit exige permisos de **administrador** sobre el repositorio, y el permiso de escritura de un colaborador no basta ([documentación](https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/connect-your-github-account)). Hay tres opciones:
+  - que publique el dueño (OscarChilo);
+  - que el dueño dé el rol **Admin** al integrante que publica, en GitHub → Settings → Collaborators;
+  - que ese integrante haga un **fork** en su cuenta y publique desde allí. En ese caso, la app solo se actualiza cuando sincroniza el fork.
+
+  Si el repositorio es privado, Streamlit pide además el permiso `repo` de GitHub. Se puede publicar desde cualquier rama, no hace falta `main`.
 - **Contraseña:** defina una contraseña (`APP_PASSWORD`). Sin ella, cualquiera con el enlace podría gastar la cuota de Gemini y enviar documentos al nivel gratuito.
 - **Repositorio público o privado:** el repositorio incluye la clave de la simulación (`simulacion/clave/`), con los vacíos sembrados. La app no la lee ni la muestra, pero si el repositorio es público, cualquiera puede verla. No incluye texto ni PDF de las normas ISO: los catálogos son paráfrasis con su referencia.
 

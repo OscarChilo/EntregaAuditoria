@@ -75,6 +75,7 @@ from agente.auditar import auditar  # noqa: E402
 from agente.bd import BD  # noqa: E402
 from conexion import correo  # noqa: E402
 from conexion.config import MODELOS, MODELO_ACTIVO  # noqa: E402
+from motor import vista  # noqa: E402
 from motor.evaluar import evaluar  # noqa: E402
 
 
@@ -143,8 +144,13 @@ tab1, tab2, tab3, tab5, tab4 = st.tabs(["📄 Evaluar política", "🔎 Auditor�
 
 with tab1:
     st.subheader("Evaluar una política de privacidad frente al Anexo A de ISO/IEC 27701:2025")
-    col_a, col_b = st.columns([1, 1])
-    with col_a:
+    st.markdown(
+        "**Skill SK-01.** Revisa un documento de privacidad **real y público** (aquí, las políticas publicadas por la "
+        "UNSA) frente a los 78 controles del Anexo A: qué evidencia contiene, qué falta y qué mejorar. Es lo único del "
+        "proyecto que trabaja sobre documentos reales; la auditoría usa la simulación. Sus resultados pueden servir como "
+        "evidencia de los controles de **información al titular** (A.1.3.x), que el PIMS registra en la matriz de "
+        "avisos de privacidad (FOR-PIMS-18). No evalúa el cumplimiento de la Ley N.° 29733 ni certifica nada.")
+    with st.expander("▶ Evaluar una política nueva (1 solicitud a Gemini)", expanded=False):
         origen = st.radio("Documento", ["Política de ejemplo", "Subir un archivo"], horizontal=True, key="sk01_origen")
         archivo = None
         if origen == "Política de ejemplo":
@@ -156,37 +162,84 @@ with tab1:
             if subido:
                 tmp = Path(tempfile.mkdtemp())
                 archivo = guardar_subidos([subido], tmp) / subido.name
-        nombre = st.text_input("Nombre del documento (opcional)")
-        fuente = st.text_input("Fuente (URL o procedencia)", value="no indicada")
+        e1, e2 = st.columns(2)
+        nombre = e1.text_input("Nombre del documento (opcional)")
+        fuente = e2.text_input("Fuente (URL o procedencia)", value="no indicada")
         redactar = st.text_area("Texto a ocultar antes del envío (uno por línea; p. ej., nombres de personas)")
         modelo1 = selector_modelo("modelo_sk01")
         st.info("Envíe solo políticas públicas: en el nivel gratuito, Google puede usar el contenido enviado.")
         if st.button("Evaluar (1 solicitud a Gemini)", disabled=not (clave and archivo), type="primary"):
-            with st.spinner("Evaluando…"):
+            with st.spinner("Evaluando… (unos 30 segundos)"):
                 r = evaluar(str(archivo), nombre or None, fuente, modelo1, redactar.splitlines(), "app")
             (st.success if r["ok"] else st.error)(r["mensaje"])
             if r["ok"]:
                 st.session_state["sk01_ver"] = r["carpeta"].name
-    with col_b:
-        ejec = carpetas(DIR_RES_SK01)
-        nombres = [p.name for p in ejec]
-        if nombres:
-            idx = nombres.index(st.session_state["sk01_ver"]) if st.session_state.get("sk01_ver") in nombres else 0
-            ver = st.selectbox("Ejecución guardada", nombres, index=idx, key="sk01_sel")
-            c = DIR_RES_SK01 / ver
-            meta = json.loads((c / "metadatos.json").read_text(encoding="utf-8"))
-            st.caption(f"{meta.get('documento')} · Skill v{meta.get('skill_version', '0.1')} · {meta.get('modelo')} · "
-                       f"{meta.get('fecha', '')}")
-            resultado = next((l for l in (c / "verificacion.md").read_text(encoding="utf-8").splitlines()
-                              if l.startswith("**Resultado:**")), "")
-            if resultado:
-                st.info("Verificación automática: " + resultado.removeprefix("**Resultado:**").strip())
-            b1, b2, b3 = st.columns(3)
-            b1.download_button("Informe (.md)", (c / "informe.md").read_bytes(), f"informe_{ver[:40]}.md",
-                               key="sk01_inf")
-            b2.download_button("Verificación (.md)", (c / "verificacion.md").read_bytes(),
-                               f"verificacion_{ver[:40]}.md", key="sk01_ver_md")
-            b3.download_button("Todo (.zip)", zip_de(c), f"{ver}.zip", key="sk01_zip")
+
+    ejec = carpetas(DIR_RES_SK01)
+    nombres = [p.name for p in ejec]
+    if not nombres:
+        st.info("Todavía no hay evaluaciones guardadas.")
+    else:
+        idx = nombres.index(st.session_state["sk01_ver"]) if st.session_state.get("sk01_ver") in nombres else 0
+        ver = st.selectbox("Evaluación guardada", nombres, index=idx, key="sk01_sel")
+        c = DIR_RES_SK01 / ver
+        meta = json.loads((c / "metadatos.json").read_text(encoding="utf-8"))
+        st.caption(f"**{meta.get('documento')}** · fuente: {meta.get('fuente', 'no indicada')} · "
+                   f"Skill v{meta.get('skill_version', '0.1')} · {meta.get('modelo')} · {meta.get('fecha', '')[:16]}")
+        texto_inf = (c / "informe.md").read_text(encoding="utf-8")
+        sec = vista.secciones(texto_inf)
+        cuenta = vista.estados(sec["resumen"])
+        if cuenta:
+            k = st.columns(5)
+            for col, (est, etq) in zip(k, [("Cumple", "Cumple"), ("Cumple parcialmente", "Cumple parcialmente"),
+                                           ("No evidenciado", "No evidenciado"), ("No determinado", "No determinado"),
+                                           ("No aplica", "No aplica")]):
+                col.metric(etq, cuenta.get(est, 0))
+            st.caption("Controles por estado (de 78). «No determinado» suele ser evidencia interna que una política "
+                       "pública no tiene por qué contener: no es un incumplimiento.")
+        resultado = next((l for l in (c / "verificacion.md").read_text(encoding="utf-8").splitlines()
+                          if l.startswith("**Resultado:**")), "")
+        if resultado:
+            st.info("Verificación automática: " + resultado.removeprefix("**Resultado:**").strip()
+                    + " (comprobaciones de forma: no confirman que los estados sean correctos)")
+        p1, p2, p3, p4, p5 = st.tabs(["Resumen", "Matriz de controles", "Información al titular",
+                                      "Recorrido y limitaciones", "Verificación"])
+        with p1:
+            st.markdown(vista.sin_tabla_estados(sec["resumen"]) or "—")
+            with st.expander("Datos de la evaluación"):
+                st.markdown(sec["datos"])
+        with p2:
+            filas_m = vista.tabla(sec["matriz"])
+            if filas_m:
+                estados_m = sorted({f.get("Estado", "") for f in filas_m})
+                q1, q2 = st.columns([2, 1])
+                filtro = q1.multiselect("Estado", estados_m, default=[x for x in estados_m if x not in ("No aplica",)],
+                                        key=f"sk01_est_{ver}")
+                tabla_q = q2.selectbox("Tabla del Anexo A", ["Todas", "A.1", "A.2", "A.3"], key=f"sk01_tab_{ver}")
+                vista_m = [f for f in filas_m if f.get("Estado", "") in filtro
+                           and (tabla_q == "Todas" or f.get("Referencia ISO", "").startswith(tabla_q))]
+                st.caption(f"{len(vista_m)} de {len(filas_m)} filas (los controles de evidencia interna van agrupados).")
+                st.dataframe(vista_m, use_container_width=True, hide_index=True)
+            else:
+                st.markdown(sec["matriz"] or "—")
+        with p3:
+            st.caption("Lo que el documento informa al titular, según los ejemplos de B.1.3.3 y B.1.3.4.")
+            filas_t = vista.tabla(sec["titular"])
+            if filas_t:
+                st.dataframe(filas_t, use_container_width=True, hide_index=True)
+            else:
+                st.markdown(sec["titular"] or "—")
+        with p4:
+            st.markdown(sec["recorrido"] or "—")
+            st.markdown("**Limitaciones**")
+            st.markdown(sec["limitaciones"] or "—")
+        with p5:
+            st.markdown((c / "verificacion.md").read_text(encoding="utf-8"))
+        b1, b2, b3 = st.columns(3)
+        b1.download_button("Informe (.md)", (c / "informe.md").read_bytes(), f"informe_{ver[:40]}.md", key="sk01_inf")
+        b2.download_button("Verificación (.md)", (c / "verificacion.md").read_bytes(), f"verificacion_{ver[:40]}.md",
+                           key="sk01_ver_md")
+        b3.download_button("Todo (.zip)", zip_de(c), f"{ver}.zip", key="sk01_zip")
 
 # ---------- 2. Agente de auditoría ----------
 

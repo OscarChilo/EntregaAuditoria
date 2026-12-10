@@ -57,6 +57,21 @@ if sel is not None and sel.options:
         sin_excepciones(at, f"ver {opcion}")
         sel = next(s for s in at.selectbox if s.label == "Ejecución")
 
+# pestaña Evaluar política (SK-01): el resultado guardado se ve en pantalla
+for p in ("Resumen", "Matriz de controles", "Información al titular", "Recorrido y limitaciones", "Verificación"):
+    comprobar(p in [t.label for t in at.tabs], f"SK-01: pestaña {p}")
+comprobar(any(m.label == "Cumple parcialmente" for m in at.metric), "SK-01: conteo por estado")
+from motor import vista  # noqa: E402
+inf = next(RAIZ.glob("resultados/ejecucion_guardada_*/informe.md")).read_text(encoding="utf-8")
+sec = vista.secciones(inf)
+comprobar(len(vista.tabla(sec["matriz"])) >= 30 and vista.estados(sec["resumen"]).get("Cumple", 0) > 0,
+          "SK-01: la matriz y los estados se leen del informe")
+comprobar(sum(vista.estados(sec["resumen"]).values()) == 78, "SK-01: los estados suman los 78 controles")
+est = next((m for m in at.multiselect if m.label == "Estado"), None)
+if est is not None:
+    est.set_value(["Cumple"]).run()
+    sin_excepciones(at, "SK-01: filtrar la matriz")
+
 # pestaña de formularios del PIMS (agente v0.8)
 comprobar("📋 Formularios del PIMS" in [t.label for t in at.tabs], "pestaña Formularios del PIMS")
 sel_f = next((s for s in at.selectbox if s.label == "Formulario"), None)
